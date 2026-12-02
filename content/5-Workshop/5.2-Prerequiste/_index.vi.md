@@ -32,11 +32,11 @@ Các công cụ được sử dụng bao gồm:
 |Bash|Thực thi các câu lệnh triển khai|
 
 Trong đó, AWS CLI được sử dụng để tương tác với AWS; Docker phục vụ quá trình đóng gói ứng dụng; còn kubectl và Helm được sử dụng để quản lý các thành phần Kubernetes.
-![Ảnh minh họa các bước chuẩn bị RideNow](/fcj-workshop-ridenow/images/5-Workshop/5.2/5.2-deployment-tools-overview.png)
+![Ảnh minh họa các bước chuẩn bị RideNow](/buildrathon-workshop-ridenow/images/5-Workshop/5.2/5.2-deployment-tools-overview.png)
 Việc chuẩn bị đầy đủ những công cụ này giúp quá trình triển khai diễn ra thống nhất và hạn chế các lỗi phát sinh do thiếu công cụ.
 
 **Kiểm tra các công cụ bằng lệnh:**
-![Ảnh minh họa các bước chuẩn bị RideNow](/fcj-workshop-ridenow/images/5-Workshop/5.2/5.2-check-tool-versions.png)
+![Ảnh minh họa các bước chuẩn bị RideNow](/buildrathon-workshop-ridenow/images/5-Workshop/5.2/5.2-check-tool-versions.png)
 
 ---
 ## 5.2.3. Thiết lập môi trường Bash trên Windows
@@ -44,8 +44,8 @@ Do các câu lệnh trong workshop sử dụng cú pháp Bash, trong khi máy t�
 WSL cho phép chạy môi trường Linux trực tiếp trên Windows mà không cần cài đặt hệ điều hành Linux riêng biệt.
 Trong workshop này, em sử dụng Ubuntu thông qua WSL để thực hiện các lệnh AWS CLI và các thao tác triển khai.
 Để cài đặt Ubuntu, em mở PowerShell với quyền Administrator và thực hiện:
-![Ảnh minh họa các bước chuẩn bị RideNow](/fcj-workshop-ridenow/images/5-Workshop/5.2/5.2-install-ubuntu-wsl.png)
+![Ảnh minh họa các bước chuẩn bị RideNow](/buildrathon-workshop-ridenow/images/5-Workshop/5.2/5.2-install-ubuntu-wsl.png)
 Sau khi cài đặt, em mở Ubuntu Terminal và kiểm tra môi trường bằng lệnh:
-![Ảnh minh họa các bước chuẩn bị RideNow](/fcj-workshop-ridenow/images/5-Workshop/5.2/5.2-verify-linux-bash-environment.png)
+![Ảnh minh họa các bước chuẩn bị RideNow](/buildrathon-workshop-ridenow/images/5-Workshop/5.2/5.2-verify-linux-bash-environment.png)
 Nếu kết quả hiển thị thông tin Linux thì môi trường Bash đã hoạt động.
 

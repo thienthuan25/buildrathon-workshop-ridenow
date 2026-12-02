@@ -140,6 +140,6 @@ Nhìn chung, FCAJ Community Day không chỉ giúp tôi củng cố kiến thứ
 
 ### Hình ảnh sự kiện
 
-![FCAJ Community Day Group Photo](/fcj-workshop-ridenow/images/4-EventParticipated/4.1-Event1/1.png)
+![FCAJ Community Day Group Photo](/buildrathon-workshop-ridenow/images/4-EventParticipated/4.1-Event1/1.png)
 
 Cảm ơn ban tổ chức FCAJ và toàn bộ speakers đã mang đến một buổi sáng thật bổ ích và đầy cảm hứng!

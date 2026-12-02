@@ -89,7 +89,7 @@ Policy này cho phép ghi trace vào X-Ray và đọc các sampling rule. Chỉ 
 
 **1.** Mở **IAM**, chọn **Policies** ở menu bên trái, rồi chọn **Create policy**.
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-policy.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-policy.png)
 
 **2.** Ở **Policy editor**, chọn `JSON`. Xoá toàn bộ JSON có sẵn, rồi dán policy sau:
 
@@ -113,7 +113,7 @@ Policy này cho phép ghi trace vào X-Ray và đọc các sampling rule. Chỉ 
 }
 ```
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-policy-json.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-policy-json.png)
 
 Các action ghi trace và sampling của X-Ray không hỗ trợ giới hạn theo resource, nên `Resource` bắt buộc là `*`.
 
@@ -122,11 +122,11 @@ Các action ghi trace và sampling của X-Ray không hỗ trợ giới hạn th
 - **Policy name**: `ridenow-prod-adot-collector-xray`
 - **Description**: `ADOT Collector writes traces to X-Ray and reads sampling rules.`
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-policy-click-button.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-policy-click-button.png)
 
 **4.** Chọn **Create policy**. Policy xuất hiện trong danh sách với **Type** là `Customer managed`.
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-created-policy.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-created-policy.png)
 
 ### 2. Tạo IAM role cho ADOT Collector
 
@@ -140,15 +140,15 @@ Role này dùng cơ chế **IRSA** (IAM Roles for Service Accounts): chỉ pod c
 - **Identity provider**: `oidc.eks.ap-southeast-1.amazonaws.com/id/<OIDC_ID>` (OIDC ID của cluster ở mục 5.8)
 - **Audience**: `sts.amazonaws.com`
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-role-for-adot.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-role-for-adot.png)
 
 **3.** Chọn **Next**. Ở **Add permissions**, đặt bộ lọc là `Customer managed`, tìm `ridenow-prod-adot-collector-xray`, đánh dấu policy đó, rồi chọn **Next**.
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-role-1.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-role-1.png)
 
 **4.** Đặt **Role name** là `ridenow-prod-adot-collector`, để trống **Description**, rồi chọn **Create role**.
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-role-2.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-role-2.png)
 
 **5.** Trong danh sách role, mở `ridenow-prod-adot-collector`, chọn tab **Trust relationships**, rồi chọn **Edit trust policy**. Xoá toàn bộ nội dung và dán policy dưới đây, sau khi thay `<ACCOUNT_ID>` và `<OIDC_ID>`:
 
@@ -171,11 +171,11 @@ Role này dùng cơ chế **IRSA** (IAM Roles for Service Accounts): chỉ pod c
 }
 ```
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-iam-role-list.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-iam-role-list.png)
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-edit-trust-policy.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-edit-trust-policy.png)
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-edit-trust-policy-2.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-edit-trust-policy-2.png)
 
 Trust policy mặc định do console tạo chỉ kiểm tra `aud`, nghĩa là mọi pod trong cluster đều assume được role. Điều kiện `sub` giới hạn role cho đúng ServiceAccount `adot-collector` trong namespace `ridenow`.
 
@@ -201,7 +201,7 @@ kubectl get svc adot-collector -n ridenow
 
 Kết quả mong đợi: năm tài nguyên `serviceaccount`, `configmap`, `deployment`, `service` và `poddisruptionbudget` tên `adot-collector` được `created`. Hai pod `1/1 Running`. Service có kiểu `ClusterIP` với cổng `4317/TCP,4318/TCP` và không có `EXTERNAL-IP`.
 
-![ADOT Collector](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-manifest-of-collector.png)
+![ADOT Collector](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-manifest-of-collector.png)
 
 ConfigMap của Collector có bốn phần chính:
 
@@ -218,7 +218,7 @@ ConfigMap của Collector có bốn phần chính:
 kubectl logs deploy/adot-collector -n ridenow --tail=30
 ```
 
-![Log](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-log-collector.png)
+![Log](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-log-collector.png)
 
 Kết quả mong đợi: có dòng `Everything is ready. Begin running and processing data.`, không có `AccessDenied` hay dòng `error`. Nếu thấy `AccessDenied`, hãy kiểm tra lại trust policy ở bước 2.
 
@@ -228,7 +228,7 @@ Kết quả mong đợi: có dòng `Everything is ready. Begin running and proce
 kubectl get pods -n ridenow
 ```
 
-![Log](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-check-pod-of-namespace.png)
+![Log](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-check-pod-of-namespace.png)
 
 Kết quả mong đợi: 15 pod `1/1 Running` (13 pod service cộng 2 pod `adot-collector`). Các service không cần khởi động lại: chúng tự gửi span tới Collector ngay khi Collector sẵn sàng.
 
@@ -255,13 +255,13 @@ HTTP/1.1 201
 X-Trace-Id: 1-02adf0dc-78251f93861bba0555970936
 ```
 
-![Request and first trace](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-request-and-first-trace.png)
+![Request and first trace](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-request-and-first-trace.png)
 
 Hãy ghi lại giá trị sau `X-Trace-Id`, đó là `TRACE_ID` dùng ở các bước sau. Nếu nhận `503` ở lần đầu, đó là do `payment-service` vừa khởi động (cold start): hãy gửi lại request.
 
 **2.** Trên console, gõ `CloudWatch` vào ô tìm kiếm và mở **CloudWatch**. Ở menu bên trái, chọn **Application Signals (APM)** -> **Trace Map**.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-trace-map.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-trace-map.png)
 
 **3.** Để mở đúng trace vừa tạo, dán địa chỉ sau vào trình duyệt (thay `<TRACE_ID>`):
 
@@ -296,7 +296,7 @@ start: HTTP/1.1 200  X-Trace-Id: 1-76720734-...
 complete: HTTP/1.1 200  X-Trace-Id: 1-a33861ef-...
 ```
 
-![Add traffic](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-add-traffic.png)
+![Add traffic](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-add-traffic.png)
 
 Hãy ghi lại trace id của dòng `complete`, dùng ở bước 10.
 
@@ -308,7 +308,7 @@ X-Ray giữ trace trong 30 ngày. Luôn kiểm tra region là `ap-southeast-1` t
 
 **1.** Mở **CloudWatch**, chọn **Application Signals →  Trace Map**. Đặt khoảng thời gian là **Last 30 minutes**.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-trace-service.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-trace-service.png)
 
 Cách đọc service map:
 
@@ -317,17 +317,17 @@ Cách đọc service map:
 
 **2.** Chọn node `trip-service`. Panel bên cạnh hiện biểu đồ độ trễ và tỉ lệ lỗi của node đó.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-trace-node-service.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-trace-node-service.png)
 
 **3.** Chọn **View traces** trong panel. Trang **Traces** mở ra với bộ lọc `service("trip-service")` đã điền sẵn.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-selected-trace-trip-service.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-selected-trace-trip-service.png)
 
 ### 6. Đọc danh sách trace
 
 **1.** Chọn **X-Ray traces → Traces**, đặt khoảng thời gian là **Last 30 minutes**, để trống ô lọc, rồi chọn **Run query**.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-list-trace.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-list-trace.png)
 
 Ý nghĩa các cột:
 
@@ -350,7 +350,7 @@ Cách đọc service map:
 
 **2.** Trang chi tiết có hai phần: **Trace details** ở trên (service map của riêng trace này) và **Segments timeline** ở dưới.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-selected-trace-status-ok.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-selected-trace-status-ok.png)
 
 Cách đọc timeline:
 
@@ -362,7 +362,7 @@ Một lần đặt chuyến gồm: `trip-service` `POST /api/trips`, lời gọi
 
 **3.** Chọn dòng của lời gọi tới `payment-service`. Panel bên cạnh có các tab **Overview**, **Resources**, **Annotations**, **Metadata** và **Exceptions**.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-trace-metadata.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-trace-metadata.png)
 
 ### 8. Lọc trace bằng filter expression
 
@@ -377,33 +377,33 @@ Một lần đặt chuyến gồm: `trip-service` `POST /api/trips`, lời gọi
 | `fault` | Các trace có lỗi 5xx hoặc exception |
 | `annotation.ridenow_event_type = "trip.completed"` | Các trace có sự kiện `trip.completed` |
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-run-query.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-run-query.png)
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-run-query-2.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-run-query-2.png)
 
 ### 9. Nhóm trace và tạo group
 
 **1.** Trên trang **Traces**, nhóm tạm thời bằng **Filter Expression** và **Query Refinner**. Nhập trực tiêp trên thanh tìm kiếm hoặc **Refine query by**, chọn và sau đó nhấn **Add to query**.
 
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-filter-query.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-filter-query.png)
 
 **2.** Để lưu một bộ lọc dùng lại nhiều lần, chúng ta sẽ tạo một **Group**. Vào **CloudWatch** -> **Settings** -> **X-Ray-traces** -> **View settings** của **Group**.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-1.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-1.png)
 
 **3.** Chọn **Create Group**.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-2.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-2.png)
 
 - **Group name**: `ridenow-faults`
 - **Filter expression**: `fault`
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-3.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-3.png)
 
 **4.** Chọn **Create group**. Group này có service map và số liệu riêng, và sẽ trống cho đến bước 11.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-4.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-4.png)
 
 ### 10. Theo dõi luồng thanh toán qua SNS và SQS
 
@@ -419,10 +419,10 @@ Một lần đặt chuyến gồm: `trip-service` `POST /api/trips`, lời gọi
 4. `payment.capture` và các lời gọi JDBC tới database của payment
 5. `notifications process trip.completed` trong `notification-worker`
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline.png)
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline-2.png)
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline-3.png)
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline-4.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline-2.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline-3.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline-4.png)
 
 ### 11. Mô phỏng lỗi: tắt payment-service
 
@@ -438,7 +438,7 @@ kubectl wait --for=delete pod -l app=payment-service -n ridenow --timeout=120s
 
 Kết quả mong đợi: lệnh đầu in `2`.
 
-![Close payment service](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service.png)
+![Close payment service](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service.png)
 
 **2.** Gửi một lần đặt chuyến:
 
@@ -450,17 +450,17 @@ curl -s -D - -o /dev/null -X POST "$BASE/api/trips" -H 'Content-Type: applicatio
 
 Kết quả mong đợi: `HTTP/1.1 503` và một dòng `X-Trace-Id`. Không giữ được tiền nên chuyến đi không được tạo.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-2.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-2.png)
 
 **3.** Trên trang **Traces**, lọc bằng `fault` với khoảng thời gian **Last 5 minutes**, rồi mở trace mới nhất. Chọn dòng màu đỏ của lời gọi tới `payment-service` và mở tab **Exceptions**: bạn thấy lỗi kết nối tới `payment-service:8083`.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-3.png)
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-4.png)
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-5.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-3.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-4.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-5.png)
 
 **4.** Mở **Trace map** với **Last 5 minutes**. Node `trip-service` có một phần màu đỏ, và lời gọi tới `payment-service` hiện màu đỏ. Group `ridenow-faults` ở bước 9 giờ cũng có dữ liệu.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-6.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-6.png)
 
 **5.** Khôi phục `payment-service`:
 
@@ -471,7 +471,7 @@ kubectl rollout status deployment/payment-service -n ridenow --timeout=900s
 
 Kết quả mong đợi: `deployment "payment-service" successfully rolled out`. Gửi lại request đặt chuyến ở bước 2, bạn sẽ nhận `201`. Chờ khoảng một phút và refresh service map với **Last 5 minutes**: các vòng tròn trở lại màu xanh.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-open-payment-service.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-open-payment-service.png)
 
 ### 12. Tìm log của một trace
 
@@ -487,7 +487,7 @@ done
 
 Kết quả mong đợi: các dòng log của những service đã xử lý request. Request thành công có thể không ghi log ở mức INFO, nhưng dòng lỗi luôn có trace id.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-find-log.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-find-log.png)
 
 ## Giá trị cần ghi lại
 
@@ -516,7 +516,7 @@ ClusterIP
 12
 ```
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-check.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-check.png)
 
 Có 15 pod đang chạy, Service `adot-collector` chỉ truy cập được bên trong cluster (`ClusterIP`), log Collector không có lỗi, và X-Ray có ít nhất một trace của `trip-service` trong 10 phút gần nhất (số trace của bạn có thể khác). Nếu số trace là `0`, hãy gửi lại request ở bước 4 rồi chờ một phút.
 

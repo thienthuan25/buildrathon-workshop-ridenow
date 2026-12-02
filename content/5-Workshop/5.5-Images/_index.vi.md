@@ -27,7 +27,7 @@ Tại mục Repository name, em nhập `ridenow/user-service` để tạo reposi
 Ngoài ra, em thiết lập **Image Tag Mutability là Immutable** nhằm ngăn chặn việc ghi đè các Docker Image đã sử dụng cùng một tag phiên bản.
 Ở phần Encryption Settings, em lựa chọn **KMS với khóa AWS Managed Key** `**aws/ecr**` để mã hóa dữ liệu image khi lưu trữ.
 Sau khi hoàn tất các thông số, em chọn Create repository để tiến hành tạo tài nguyên.
-![Ảnh minh họa cấu hình Amazon ECR](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-create-private-ecr-repository.png)
+![Ảnh minh họa cấu hình Amazon ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-create-private-ecr-repository.png)
 
 Sau khi tạo thành công repository đầu tiên, em tiếp tục thực hiện tương tự cho các service còn lại.
 Tổng cộng, hệ thống RideNow được chuẩn bị **7 ECR Repository**, bao gồm:
@@ -40,7 +40,7 @@ Tổng cộng, hệ thống RideNow được chuẩn bị **7 ECR Repository**, 
 - `ridenow/realtime-gateway`: Phục vụ các chức năng giao tiếp thời gian thực.
 Tất cả repository đều được cấu hình thống nhất với chế độ Private, Image Tag Immutable và mã hóa bằng AWS KMS.
 
-![Ảnh minh họa cấu hình Amazon ECR](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-ridenow-ecr-repositories-list.png)
+![Ảnh minh họa cấu hình Amazon ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-ridenow-ecr-repositories-list.png)
 
 Ở đây, em sử dụng quy ước đặt tên `ridenow/tên-service` để dễ dàng nhận biết các repository thuộc dự án RideNow.
 Việc tạo repository riêng cho từng service cũng phù hợp với **kiến trúc Microservices** mà hệ thống đang sử dụng.
@@ -108,7 +108,7 @@ Trong giao diện Amazon ECR, em truy cập vào phần **Private Registry**, sa
 Tại phần Scan Type, em lựa chọn **Basic Scanning**.
 Việc lựa chọn này có nghĩa là em sử dụng cơ chế quét cơ bản của Amazon ECR để kiểm tra những lỗ hổng bảo mật đã biết trong các thành phần phần mềm được hỗ trợ.
 Sau khi lựa chọn Basic Scanning, em tiếp tục cấu hình Scan on Push để quá trình quét được kích hoạt tự động khi có Docker Image mới được đẩy lên repository.
-![Ảnh minh họa cấu hình Amazon ECR](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-basic-scanning-configuration.png)
+![Ảnh minh họa cấu hình Amazon ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-basic-scanning-configuration.png)
 
 ### 3.4. Thiết lập Repository Filter cho hệ thống RideNow
 
@@ -118,7 +118,7 @@ Các repository này đều sử dụng một quy ước đặt tên chung là `
 Vì vậy, thay vì cấu hình quét riêng lẻ cho từng repository, em sử dụng **Repository Filter** để áp dụng chung một chính sách.
 Tại mục Scan on Push Filters, em thiết lập giá trị:
 `ridenow/*`
-![Ảnh minh họa cấu hình Amazon ECR](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-scan-on-push-repository-filter.png)
+![Ảnh minh họa cấu hình Amazon ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-scan-on-push-repository-filter.png)
 Trong đó, `ridenow/` là tiền tố chung của các repository thuộc hệ thống RideNow, còn ký tự `*` đại diện cho phần tên service phía sau.
 Chẳng hạn, bộ lọc này sẽ áp dụng cho `ridenow/user-service`, `ridenow/trip-service`, `ridenow/payment-service` và những repository khác có cùng tiền tố.
 Điểm quan trọng của cách cấu hình này là **chỉ cần một bộ lọc để áp dụng Scan on Push cho toàn bộ 7 repository**.
@@ -207,7 +207,7 @@ Như vậy, Lifecycle Rule hoạt động dựa trên hai điều kiện kết h
 Em vào danh sách Private Repositories và lựa chọn repository `ridenow/user-service`.
 Tại giao diện quản lý repository, em truy cập phần **Lifecycle Policy** để cấu hình quy tắc quản lý vòng đời Docker Image.
 Đây là nơi Amazon ECR cho phép người quản trị thiết lập những điều kiện tự động xác định image cần được xóa.
-![Ảnh minh họa cấu hình Amazon ECR](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-lifecycle-policy-untagged-14-days.png)
+![Ảnh minh họa cấu hình Amazon ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-lifecycle-policy-untagged-14-days.png)
 Sau đó, em chọn Create Rule để tạo quy tắc đầu tiên.
 Tại mục Rule Priority, em thiết lập giá trị là `1`.
 Rule Priority được sử dụng để xác định thứ tự ưu tiên giữa các quy tắc trong cùng một Lifecycle Policy.
@@ -294,7 +294,7 @@ Tại giao diện quản lý repository, em truy cập phần Lifecycle Policy.
 Để bổ sung quy tắc giới hạn số lượng image, em chọn Create Rule.
 
 Trong giao diện tạo Lifecycle Rule, đầu tiên em thiết lập **Rule Priority bằng 2**.
-![Ảnh minh họa cấu hình Amazon ECR](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-lifecycle-rule-keep-50-images.png)
+![Ảnh minh họa cấu hình Amazon ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-lifecycle-rule-keep-50-images.png)
 Rule Priority là mức độ ưu tiên của một quy tắc trong Lifecycle Policy.
 Giá trị càng nhỏ thì độ ưu tiên càng cao. Vì vậy, Rule 1 có độ ưu tiên cao hơn Rule 2.
 Ngoài ra, trong Amazon ECR, quy tắc sử dụng Image Status Any phải có mức ưu tiên thấp nhất trong cùng một Lifecycle Policy.
@@ -391,7 +391,7 @@ Việc sử dụng tag giúp quản lý các phiên bản ứng dụng rõ ràng
 
 Tại danh sách Private Repositories, em kiểm tra các repository đã được tạo cho 7 service của hệ thống.
 Ở phần thông tin repository, Amazon ECR cung cấp URI tương ứng để phục vụ quá trình Push và Pull Docker Image.
-![Ảnh minh họa cấu hình Amazon ECR](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-repository-uri.png)
+![Ảnh minh họa cấu hình Amazon ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-repository-uri.png)
 
 Ngoài việc kiểm tra trực tiếp trên Console, em còn sử dụng AWS CLI để truy xuất các thông tin này.
 AWS CLI là công cụ dòng lệnh cho phép tương tác với những dịch vụ AWS thông qua các câu lệnh.
@@ -429,13 +429,13 @@ Sau khi xác định đúng Dockerfile và Build Context, em sử dụng lệnh 
 Trong đó, tham số `--platform linux/amd64` được sử dụng để chỉ định kiến trúc nền tảng mục tiêu là Linux AMD64.
 Tham số `-t` cho phép gắn tên và phiên bản cho image.
 
-![Ảnh minh họa cấu hình Amazon ECR](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-build-service-docker-images.png)
+![Ảnh minh họa cấu hình Amazon ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-build-service-docker-images.png)
 
 Sau khi image đầu tiên được xây dựng thành công, em tiếp tục thực hiện tương tự đối với 6 service còn lại, bao gồm Driver Service, Trip Service, Payment Service, Matching Service, Notification Worker và Realtime Gateway.
 
 Mỗi service được xây dựng thành một Docker Image riêng biệt.
 Sau quá trình build, em sử dụng lệnh `docker images` để kiểm tra danh sách các image đã có trong môi trường Docker cục bộ.
-![Ảnh minh họa cấu hình Amazon ECR](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-verify-local-docker-images.png)
+![Ảnh minh họa cấu hình Amazon ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-verify-local-docker-images.png)
 
 Như vậy, sau giai đoạn này, các thành phần của RideNow đã được đóng gói thành những Container Image, sẵn sàng để đưa lên Amazon ECR.
 
@@ -444,7 +444,7 @@ Như vậy, sau giai đoạn này, các thành phần của RideNow đã đượ
 Trước khi thực hiện Push Docker Image, em cần thiết lập kết nối xác thực giữa Docker và Amazon ECR.
 Do các repository của RideNow được cấu hình ở chế độ Private, Docker không thể tự do đẩy hoặc tải image nếu không có quyền truy cập phù hợp.
 Amazon ECR sử dụng cơ chế phân quyền của AWS, trong đó IAM được sử dụng để quản lý những hành động mà một danh tính AWS được phép thực hiện.
-![Ảnh minh họa cấu hình Amazon ECR](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-docker-authenticate-with-ecr.png)
+![Ảnh minh họa cấu hình Amazon ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-docker-authenticate-with-ecr.png)
 
 Để Docker có thể đăng nhập vào Amazon ECR, em sử dụng AWS CLI với lệnh `aws ecr get-login-password`.
 Lệnh này lấy mật khẩu xác thực tạm thời từ Amazon ECR dựa trên thông tin đăng nhập AWS hiện tại.
@@ -464,7 +464,7 @@ Docker Image được cấu thành từ các layer. Trong quá trình push, Dock
 Để push đúng repository, image cần được gắn tên đầy đủ dựa trên Repository URI và Image Tag.
 Ví dụ, với `user-service`, em sử dụng URI của repository `ridenow/user-service` và tag `v1.0.0`.
 Sau đó, em thực hiện lệnh `docker push` để đưa image lên Amazon ECR.
-![Ảnh minh họa cấu hình Amazon ECR](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-push-docker-images-to-ecr.png)
+![Ảnh minh họa cấu hình Amazon ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-push-docker-images-to-ecr.png)
 
 Sau khi push thành công image đầu tiên, em thực hiện tương tự cho 6 image còn lại.
 Mỗi image được đẩy lên repository tương ứng với service của mình.
@@ -481,7 +481,7 @@ Sau khi đẩy Docker Image lên Amazon ECR, em tiến hành kiểm tra kết qu
 Tại danh sách Private Repositories, em lần lượt truy cập từng repository của hệ thống RideNow.
 Trong phần Images, Amazon ECR cung cấp thông tin về những image đang được lưu trữ.
 Các thông tin quan trọng bao gồm Image Tag, thời gian push, dung lượng image và Image Digest.
-![Ảnh minh họa cấu hình Amazon ECR](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-verify-pushed-images-in-ecr.png)
+![Ảnh minh họa cấu hình Amazon ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-verify-pushed-images-in-ecr.png)
 
 Trong đó, **Image Tag** được sử dụng để đặt tên và quản lý phiên bản image.
 Còn **Image Digest** là giá trị định danh nội dung của image, thường được biểu diễn dưới dạng mã băm SHA-256.
@@ -500,7 +500,7 @@ Với cấu hình này, khi Docker Image mới được đẩy lên repository p
 Để kiểm tra kết quả, em truy cập vào repository trên AWS Console, lựa chọn image vừa được push, sau đó mở phần Scan Results hoặc Image Scan Findings.
 Tại đây, hệ thống cung cấp thông tin về những lỗ hổng được phát hiện trong các thành phần phần mềm được hỗ trợ của image.
 Kết quả có thể được phân loại theo các mức độ nghiêm trọng như Critical, High, Medium và Low.
-![Ảnh minh họa cấu hình Amazon ECR](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-image-scan-findings.png)
+![Ảnh minh họa cấu hình Amazon ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-image-scan-findings.png)
 
 Ví dụ, nếu một Docker Image sử dụng phiên bản thư viện có lỗ hổng đã được công bố, công cụ quét có thể ghi nhận thông tin lỗ hổng để người phát triển đánh giá.
 

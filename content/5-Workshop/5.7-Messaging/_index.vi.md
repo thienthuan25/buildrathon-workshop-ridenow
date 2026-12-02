@@ -36,7 +36,7 @@ Mở AWS console và chọn region **Asia Pacific (Singapore)** `ap-southeast-1`
 
 **1.** Mở **Amazon SNS**, chọn **Topics** ở menu bên trái, rồi chọn **Create topic**.
 
-![SNS](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/01-01-sns-topics-list.png)
+![SNS](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/01-01-sns-topics-list.png)
 
 **2.** Điền form như sau:
 
@@ -45,13 +45,13 @@ Mở AWS console và chọn region **Asia Pacific (Singapore)** `ap-southeast-1`
 - **Encryption**: để **tắt**
 - **Access policy**: giữ mặc định
 
-![SNS](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/01-02-sns-create-form_1.png)
+![SNS](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/01-02-sns-create-form_1.png)
 
 Chúng ta chọn `Standard` vì các consumer không cần thứ tự tuyệt đối và cần thông lượng cao. Encryption phải tắt vì khoá mặc định `aws/sns` không cho SNS gửi message sang SQS: nếu bật, các queue sẽ không nhận được gì mà console cũng không báo lỗi.
 
 **3.** Chọn **Create topic**. Trang chi tiết hiện ra với **ARN** có dạng `arn:aws:sns:ap-southeast-1:123456789012:ridenow-prod-events`.
 
-![SNS](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/01-03-sns-topic-created.png)
+![SNS](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/01-03-sns-topic-created.png)
 
 ### 2. Tạo ba dead-letter queue
 
@@ -59,7 +59,7 @@ Chúng ta tạo DLQ trước, vì khi tạo work queue ở bước 3, mỗi queu
 
 **1.** Mở **Amazon SQS**, chọn **Queues**, rồi chọn **Create queue**.
 
-![SQS](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-01-sqs-queues-list.png)
+![SQS](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-01-sqs-queues-list.png)
 
 **2.** Điền phần **Details** và **Configuration**:
 
@@ -68,7 +68,7 @@ Chúng ta tạo DLQ trước, vì khi tạo work queue ở bước 3, mỗi queu
 - **Visibility timeout**: `30` **Seconds** (mặc định)
 - **Message retention period**: `14` **Days**
 
-![DLQ](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-02-dlq-notifications.png)
+![DLQ](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-02-dlq-notifications.png)
 
 Mặc định SQS chỉ giữ message 4 ngày. Với DLQ, chúng ta tăng lên mức tối đa 14 ngày để có đủ thời gian điều tra những message lỗi trước khi chúng bị xoá.
 
@@ -76,18 +76,18 @@ Mặc định SQS chỉ giữ message 4 ngày. Với DLQ, chúng ta tăng lên m
 
 **3.** Trong phần **Encryption**, đặt **Server-side encryption** là `Enabled` và **Encryption key type** là `Amazon SQS key (SSE-SQS)`.
 
-![DLQ](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-03-dlq-encryption.png)
+![DLQ](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-03-dlq-encryption.png)
 
 SSE-SQS mã hoá message khi lưu trữ bằng khoá do SQS quản lý, không tốn thêm chi phí và không cần cấu hình quyền KMS.
 
 **4.** Giữ **Access policy** ở `Basic`, đặt **Dead-letter queue** là `Disabled`, rồi chọn **Create queue**. Bản thân DLQ không cần một DLQ khác.
 
-![DLQ](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-04-dlq-created_1.png)
-![DLQ](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-04-dlq-created_2.png)
+![DLQ](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-04-dlq-created_1.png)
+![DLQ](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-04-dlq-created_2.png)
 
 **5.** Lặp lại bước 1 đến bước 4 thêm hai lần, với tên `ridenow-prod-matching-dlq` và `ridenow-prod-payment-dlq`. Danh sách **Queues** giờ có ba DLQ:
 
-![DLQ](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-05-dlq-list.png)
+![DLQ](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-05-dlq-list.png)
 
 ### 3. Tạo ba work queue
 
@@ -100,7 +100,7 @@ Work queue là nơi các service thật sự đọc sự kiện. Mỗi queue c�
 - **Visibility timeout**: `1` **Minutes**
 - **Message retention period**: `4` **Days** (mặc định)
 
-![queue](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-01-queue-configuration.png)
+![queue](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-01-queue-configuration.png)
 
 Visibility timeout 60 giây là khoảng thời gian một message bị ẩn khỏi các consumer khác trong lúc một consumer đang xử lý nó. Nếu consumer không xử lý xong trong 60 giây, message sẽ hiện lại để được thử lại.
 
@@ -124,19 +124,19 @@ Visibility timeout 60 giây là khoảng thời gian một message bị ẩn kh�
 }
 ```
 
-![queue](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-02-queue-access-policy.png)
+![queue](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-02-queue-access-policy.png)
 
 > **Lưu ý:** dòng `Resource` trong policy phải kết thúc bằng đúng tên queue đang tạo. Nếu dán nhầm policy của queue khác, console vẫn tạo queue mà không báo lỗi, nhưng SNS sẽ không gửi được message vào queue này.
 
 **4.** Trong phần **Dead-letter queue**, đặt nó là `Enabled`, chọn `ridenow-prod-matching-dlq` ở **Choose queue**, và đặt **Maximum receives** là `5`.
 
-![queue](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-03-queue-dlq-setting.png)
+![queue](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-03-queue-dlq-setting.png)
 
 Với cấu hình này, một message bị nhận 5 lần mà vẫn chưa được xoá (tức là xử lý thất bại 5 lần) sẽ được SQS tự động chuyển sang `ridenow-prod-matching-dlq`.
 
 **5.** Chọn **Create queue**.
 
-![queue](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-04-queue-created.png)
+![queue](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-04-queue-created.png)
 
 **6.** Lặp lại bước 2 đến bước 6 cho hai queue còn lại, mỗi queue dùng policy và DLQ của chính nó:
 
@@ -148,7 +148,7 @@ Với cấu hình này, một message bị nhận 5 lần mà vẫn chưa đư�
 Danh sách **Queues** giờ có đủ sáu queue:
 
 <!-- IMAGE: 03-05-queue-list.png | danh sách Queues với sáu queue | path gợi ý: /images/5-Workshop/5.7-Messaging/03-05-queue-list.png -->
-![queue](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-05-queue-list.png)
+![queue](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-05-queue-list.png)
 
 ### 4. Tạo ba subscription
 
@@ -164,7 +164,7 @@ done
 
 **2.** Mở **Amazon SNS**, chọn **Topics**, chọn `ridenow-prod-events`, mở tab **Subscriptions**, rồi chọn **Create subscription**.
 
-![topic](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-01-topic-subscription-click-create.png)
+![topic](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-01-topic-subscription-click-create.png)
 
 **3.** Điền form cho subscription **matching**:
 
@@ -180,13 +180,13 @@ done
 }
 ```
 
-![topic](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-01-topic-subscriptions-settings.png)
-![topic](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-02-matching-sub-form.png)
+![topic](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-01-topic-subscriptions-settings.png)
+![topic](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-02-matching-sub-form.png)
 
 **Raw message delivery** giúp body của message trong SQS chính là JSON của sự kiện, không bị bọc trong lớp vỏ SNS, nên service đọc được ngay. **Filter policy scope** phải là `Message body` vì bộ lọc so sánh trường `type` trong body. Nếu để mặc định `Message attributes`, bộ lọc sẽ tìm trong attribute (mà publisher không gửi), và queue sẽ không bao giờ nhận được message nào.
 
 **4.** Để **Redrive policy (dead-letter queue)** tắt, rồi chọn **Create subscription**. **Status** của subscription phải là `Confirmed`.
-![topic](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-03-matching-sub-created.png)
+![topic](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-03-matching-sub-created.png)
 
 **5.** Lặp lại bước 2 đến bước 4 cho subscription **payment**. Đặt **Endpoint** là ARN của `ridenow-prod-payment`, và dùng bộ lọc sau (scope vẫn là `Message body`):
 
@@ -200,7 +200,7 @@ done
 
 Tab **Subscriptions** giờ có ba dòng, tất cả ở trạng thái `Confirmed`:
 
-![topic](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-04-topic-subscriptions.png)
+![topic](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-04-topic-subscriptions.png)
 
 Nếu có subscription hiện `Pending confirmation`, hãy kiểm tra lại access policy của queue đó ở bước 3.
 
@@ -210,7 +210,7 @@ Subnet group cho ElastiCache biết được đặt các node Valkey vào nhữn
 
 **1.** Mở **Amazon ElastiCache**, chọn **Subnet groups**, rồi chọn **Create subnet group**.
 
-![subnet](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/05-01-subnet-groups-list.png)
+![subnet](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/05-01-subnet-groups-list.png)
 
 **2.** Điền form như sau:
 
@@ -219,13 +219,13 @@ Subnet group cho ElastiCache biết được đặt các node Valkey vào nhữn
 - **VPC ID**: `ridenow-prod-vpc`
 - **Selected subnets**: chọn **Manage**, chỉ giữ `ridenow-prod-private-1` (`ap-southeast-1a`) và `ridenow-prod-private-2` (`ap-southeast-1b`)
 
-![topic](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/05-02-subnet-group-form.png)
+![topic](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/05-02-subnet-group-form.png)
 
 Console có thể tự chọn sẵn mọi subnet trong VPC. Hãy bỏ các subnet public nếu có, vì Valkey không được phép truy cập từ internet.
 
 **3.** Chọn **Create**.
 
-![topic](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/05-03-subnet-group-created.png)
+![topic](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/05-03-subnet-group-created.png)
 
 ### 6. Tạo security group cho Valkey
 
@@ -248,17 +248,17 @@ Security group này đóng vai trò tường lửa cho Valkey: chỉ mở cổng
 
 Giữ **Outbound rules** ở mặc định (`All traffic`, `0.0.0.0/0`).
 
-![security](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/06-01-redis-sg-form_1.png)
+![security](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/06-01-redis-sg-form_1.png)
 
 **4.** Trong **Tags**, chọn **Add new tag**, đặt **Key** là `Name` và **Value** là `ridenow-prod-redis-sg`. Khối lệnh tra cứu biến tìm security group theo tag này.
 
-![security](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/06-01-redis-sg-form_2.png)
+![security](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/06-01-redis-sg-form_2.png)
 
 Chúng ta dùng **một security group** làm source thay vì dải CIDR như `10.30.0.0/16`. Như vậy chỉ những tài nguyên mang `ridenow-prod-cluster-sg` mới kết nối được, chứ không phải mọi máy trong VPC.
 
 **5.** Chọn **Create security group**.
 
-![security](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/06-02-redis-sg-created.png)
+![security](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/06-02-redis-sg-created.png)
 
 ### 7. Tạo Valkey replication group
 
@@ -266,7 +266,7 @@ Chúng ta dùng **một security group** làm source thay vì dải CIDR như `1
 
 **1.** Mở **Amazon ElastiCache**, chọn **Valkey caches**, rồi chọn **Create Valkey cache**.
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-01-valkey-caches-list.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-01-valkey-caches-list.png)
 
 **2.** Chọn kiểu triển khai:
 
@@ -275,7 +275,7 @@ Chúng ta dùng **một security group** làm source thay vì dải CIDR như `1
 - **Creation method**: `Cluster cache` (không chọn `Easy create`)
 - **Cluster mode**: `Disabled`
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-02-valkey-deployment-options.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-02-valkey-deployment-options.png)
 
 Chúng ta tắt cluster mode vì dữ liệu của RideNow nhỏ, một shard là đủ, và client không cần hỗ trợ chế độ cluster.
 
@@ -287,8 +287,8 @@ Chúng ta tắt cluster mode vì dữ liệu của RideNow nhỏ, một shard l�
 - **Multi-AZ**: `Enable`
 - **Auto-failover**: kiểm tra đã được bật
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-03-valkey-cluster-info.png)
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-03-valkey-cluster-settings-locations.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-03-valkey-cluster-info.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-03-valkey-cluster-settings-locations.png)
 
 Multi-AZ bắt buộc phải có auto-failover, nên console tự bật ô **Auto-failover** và có thể khoá nó lại. Ô này chỉ bật được khi có ít nhất một replica. Nếu ô bị mờ và đang tắt, hãy đặt **Number of replicas** ở bước tiếp theo trước, rồi quay lại kiểm tra.
 
@@ -300,13 +300,13 @@ Multi-AZ bắt buộc phải có auto-failover, nên console tự bật ô **Aut
 - **Node type**: `cache.t4g.small`
 - **Number of replicas**: `1`
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-03-valkey-cluster-settings-cache.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-03-valkey-cluster-settings-cache.png)
 
 Với một replica, chúng ta có hai node: primary ở một Availability Zone và replica ở AZ còn lại. Khi primary gặp sự cố, replica được tự động nâng lên làm primary.
 
 **5.** Trong phần **Connectivity**, chọn **Choose existing subnet group**, chọn `ridenow-prod-redis-subnets`, và để **Availability Zone placements** là `No preference`.
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-04-valkey-connectivity.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-04-valkey-connectivity.png)
 
 **6.** Điền phần **Security**:
 
@@ -316,26 +316,26 @@ Với một replica, chúng ta có hai node: primary ở một Availability Zone
 - **Access control**: `No access control`
 - **Selected security groups**: chọn **Manage**, đánh dấu `ridenow-prod-redis-sg` và bỏ `default`
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security.png)
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-manage.png)
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-choose.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-manage.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-choose.png)
 
 Khi bật **Encryption in transit**, mọi client phải kết nối bằng TLS. Các service của RideNow đã được cấu hình sẵn cho việc này ở 5.9.
 
 **7.** Trong phần **Backup**, bỏ đánh dấu **Enable automatic backups**. Dữ liệu trong Valkey là trạng thái tạm thời và được ghi lại liên tục, nên không cần backup. Phần **Maintenance** để mặc định.
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-backup.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-backup.png)
 
 **8.** Trong phần **Tags**, chọn **Add new tag**, đặt **Key** là `Environment` và **Value** là `prod`.
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-tag.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-tag.png)
 
 **9.** Xem lại trang tóm tắt, rồi chọn **Create**.
 
 **10.** Chờ khoảng 10 đến 15 phút cho đến khi **Status** chuyển từ `Creating` sang `Available`.
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-07-valkey-creating.png)
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-08-valkey-available.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-07-valkey-creating.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-08-valkey-available.png)
 
 ### 8. Kiểm tra luồng sự kiện
 
@@ -347,8 +347,8 @@ Trước khi chuyển sang phần tiếp theo, chúng ta publish thử hai sự 
 {"type":"trip.requested","tripId":"test-001"}
 ```
 
-![check](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/check.png)
-![check](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/check-message-body.png)
+![check](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/check.png)
+![check](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/check-message-body.png)
 
 **2.** Chọn **Publish message**. Sau đó lặp lại bước 1 với một sự kiện thứ hai:
 
@@ -356,7 +356,7 @@ Trước khi chuyển sang phần tiếp theo, chúng ta publish thử hai sự 
 {"type":"trip.completed","tripId":"test-001"}
 ```
 
-![check](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/check-message-body-2.png)
+![check](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/check-message-body-2.png)
 
 **3.** Mở **Amazon SQS**, chọn **Queues**, và xem cột **Messages available** (chọn nút refresh nếu số chưa cập nhật):
 
@@ -367,7 +367,7 @@ Trước khi chuyển sang phần tiếp theo, chúng ta publish thử hai sự 
 | `ridenow-prod-notifications` | `2` | nhận mọi sự kiện |
 | Ba DLQ | `0` | chưa có message nào bị lỗi |
 
-![check](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/check-queue-message-available.png)
+![check](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/check-queue-message-available.png)
 
 Kết quả này cho thấy mỗi queue chỉ nhận đúng loại sự kiện mà service của nó xử lý. Nếu `ridenow-prod-matching` hoặc `ridenow-prod-payment` có `0`, hãy kiểm tra **Filter policy scope** là `Message body`. Nếu cả ba queue đều có `0`, hãy kiểm tra access policy ở bước 3 và Encryption của topic ở bước 1.
 

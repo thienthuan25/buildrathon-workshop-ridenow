@@ -169,4 +169,4 @@ Sự kiện cũng giúp mình nhận ra rằng hành trình phát triển trong 
 
 ### Hình ảnh sự kiện
 
-![AWS Cloud & AI Day Watch Party](/fcj-workshop-ridenow/images/4-EventParticipated/4.2-Event2/1.png)
+![AWS Cloud & AI Day Watch Party](/buildrathon-workshop-ridenow/images/4-EventParticipated/4.2-Event2/1.png)

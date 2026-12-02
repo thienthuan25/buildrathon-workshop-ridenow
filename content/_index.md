@@ -26,7 +26,7 @@ chapter: false
 
 &emsp; **Internship Duration:** From 12/10/2026 to 05/12/2026
 
-![Phuong Anh's profile picture](/fcj-workshop-ridenow/images/phuonganh_avatar.jpg)
+![Phuong Anh's profile picture](/buildrathon-workshop-ridenow/images/phuonganh_avatar.jpg)
 
 ### Report Content
 

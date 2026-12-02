@@ -24,11 +24,11 @@ Trước tiên, cần lấy OIDC Issuer URL của cluster `ridenow-prod`:
 - Chọn cluster `ridenow-prod` tại region `ap-southeast-1`.
 
 
-![Danh sách EKS Clusters](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-eks-cluster-list.png)
+![Danh sách EKS Clusters](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-eks-cluster-list.png)
 
 - Trong tab **Overview**, tìm phần **OpenID Connect provider URL**
 
-![OpenID Connect provider URL trong EKS](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-eks-oidc-url.png)
+![OpenID Connect provider URL trong EKS](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-eks-oidc-url.png)
 OIDC Issuer URL có dạng:
 
 ```text
@@ -40,7 +40,7 @@ Sao chép URL này để sử dụng trong bước tiếp theo.
 
 - Truy cập **AWS Console → IAM → Identity providers → Add provider**.
 
-![Trang Identity providers trong IAM](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-iam-identity-providers.png)
+![Trang Identity providers trong IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-iam-identity-providers.png)
 
 
 - Cấu hình các thông tin:
@@ -49,7 +49,7 @@ Sao chép URL này để sử dụng trong bước tiếp theo.
   - **Audience:** `sts.amazonaws.com`.
 - Chọn **Add provider** để tạo Identity Provider.
 
-![Cấu hình OIDC Identity Provider](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-oidc-provider-config.png)
+![Cấu hình OIDC Identity Provider](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-oidc-provider-config.png)
 
 
 Sau khi tạo thành công, IAM đã có OIDC Identity Provider tương ứng với EKS Cluster `ridenow-prod`. Provider này sẽ được sử dụng trong Trust Policy của các IAM Role ở bước cấu hình IRSA.
@@ -65,7 +65,7 @@ Mỗi IAM Role sẽ đại diện cho một Service Account và được cấp q
 
 Truy cập **AWS Console → IAM → Roles → Create role**.
 
-![Trang IAM Roles](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-iam-roles-page.png)
+![Trang IAM Roles](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-iam-roles-page.png)
 
 
 Cấu hình Trusted entity:
@@ -76,11 +76,11 @@ Cấu hình Trusted entity:
 
 Chọn **Next**.
 
-![Cấu hình Trusted entity với Web identity](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-role-trusted-entity.png)
+![Cấu hình Trusted entity với Web identity](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-role-trusted-entity.png)
 
 Tại bước **Add permissions**, chọn **Next** để tiếp tục.
 
-![Bước Add permissions cho IAM Role](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-role-add-permissions.png)
+![Bước Add permissions cho IAM Role](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-role-add-permissions.png)
 
 
 Tại bước đặt tên Role, cấu hình:
@@ -104,8 +104,8 @@ Tại bước **Add permissions**, tạo một Inline Policy để cho phép Ext
 Chọn **Add permissions → Create inline policy**, chuyển sang tab **JSON** và nhập policy sau:
 
 
-![Chọn Create inline policy](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-create-inline-policy.png)
-![Nhập JSON cho inline policy](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-inline-policy-json.png)
+![Chọn Create inline policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-create-inline-policy.png)
+![Nhập JSON cho inline policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-inline-policy-json.png)
 
 
 ```json
@@ -181,11 +181,11 @@ Ví dụ, với Role `ridenow-prod-trip-service`, giá trị `sub` phải là:
 system:serviceaccount:ridenow:trip-service
 ```
 
-![Chọn IAM Role cần cập nhật Trust Policy](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-select-role-trust-policy.png)
+![Chọn IAM Role cần cập nhật Trust Policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-select-role-trust-policy.png)
 
-![Mở tab Trust relationships](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-trust-relationships-tab.png)
-![Chọn Edit trust policy](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-edit-trust-policy.png)
-![Cập nhật Trust Policy JSON](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-update-trust-policy-json.png)
+![Mở tab Trust relationships](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-trust-relationships-tab.png)
+![Chọn Edit trust policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-edit-trust-policy.png)
+![Cập nhật Trust Policy JSON](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-update-trust-policy-json.png)
 
 
 ```json
@@ -221,7 +221,7 @@ payment-service	system:serviceaccount:ridenow:payment-service
 matching-service	system:serviceaccount:ridenow:matching-service
 notification-worker	system:serviceaccount:ridenow:notification-worker
 
-![Trust Policy đã được cập nhật](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-trust-policy-updated.png)
+![Trust Policy đã được cập nhật](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-trust-policy-updated.png)
 
 
 **Lưu ý:** OIDC Provider, Audience và Service Account trong Trust Policy phải khớp chính xác. Nếu cấu hình sai, Pod sẽ không thể sử dụng IAM Role thông qua IRSA.

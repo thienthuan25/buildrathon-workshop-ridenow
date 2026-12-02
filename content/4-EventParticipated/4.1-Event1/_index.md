@@ -177,5 +177,5 @@ Connecting with people who share the same passion for technology and are willing
 
 ### Event Photos
 
-![AWS Cloud & AI Day Watch Party](/fcj-workshop-ridenow/images/4-EventParticipated/4.2-Event2/1.png)
+![AWS Cloud & AI Day Watch Party](/buildrathon-workshop-ridenow/images/4-EventParticipated/4.2-Event2/1.png)
 

@@ -34,7 +34,7 @@ Why choose Valkey over Redis OSS on ElastiCache?
 
 Valkey does not just store key-value pairs. It offers many data structures, and each one solves a different problem. Below are the five ways our team used it in the project.
 
-![One Amazon ElastiCache for Valkey cluster, five roles](/fcj-workshop-ridenow/images/3-BlogsPosted/3.1-Blog1/valkey-five-roles.png)
+![One Amazon ElastiCache for Valkey cluster, five roles](/buildrathon-workshop-ridenow/images/3-BlogsPosted/3.1-Blog1/valkey-five-roles.png)
 
 *Figure 1. The five roles of Valkey in our project.*
 
@@ -115,7 +115,7 @@ Otherwise, the default is **do not cache**. For example, our team does not cache
 * **Node-based clusters are billed by the hour** from the moment they are created, even when there is no traffic. If you are only practicing, delete the cluster when you are done.
 * **Always place it in a private subnet** and restrict the security group to specific sources.
 
-![A dedicated security group for Valkey](/fcj-workshop-ridenow/images/3-BlogsPosted/3.1-Blog1/valkey-security-group.png)
+![A dedicated security group for Valkey](/buildrathon-workshop-ridenow/images/3-BlogsPosted/3.1-Blog1/valkey-security-group.png)
 
 *Figure 2. Attaching a dedicated security group to Valkey (`ridenow-prod-redis-sg`), separate from the EKS cluster's security group.*
 * **Think about backups.** If the data is only temporary state that can be recreated, you can turn off automatic backups to save cost. If Valkey holds important data, turn them on.

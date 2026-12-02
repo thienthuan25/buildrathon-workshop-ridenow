@@ -14,11 +14,11 @@ AWS Key Management Service (AWS KMS) is AWS's encryption key management service.
 
 Access Key Management Service in the AWS Console.
 
-![Access Key Management Service in AWS Console](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-console.png)
+![Access Key Management Service in AWS Console](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-console.png)
 
 This is the interface for managing KMS Keys in AWS.
 
-![KMS Keys management interface](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-keys-list.png)
+![KMS Keys management interface](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-keys-list.png)
 
 We will create a new KMS Key with the following settings:
 
@@ -30,17 +30,17 @@ We will create a new KMS Key with the following settings:
 | Description | `ridenow-prod EKS secrets encryption key` |
 
 
-![Select Key type as Symmetric](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-key-type.png)
+![Select Key type as Symmetric](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-key-type.png)
 
-![Select Key usage as Encrypt and decrypt](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-key-usage.png)
+![Select Key usage as Encrypt and decrypt](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-key-usage.png)
 
-![Enter Alias for KMS key](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-alias.png)
+![Enter Alias for KMS key](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-alias.png)
 
-![Configure Key administrators](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-key-admins.png)
+![Configure Key administrators](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-key-admins.png)
 
-![Configure Key usage permissions](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-key-users.png)
+![Configure Key usage permissions](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-key-users.png)
 
-![Review and create KMS key](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-review.png)
+![Review and create KMS key](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-review.png)
 
 After creating the Key, we need to configure the Key Policy to define which IAM Principals are allowed to use and manage the KMS Key.
 
@@ -66,11 +66,11 @@ Use the following JSON policy:
 This policy grants KMS Key management at the account level. IAM Users and Roles still need appropriate IAM permissions to perform corresponding operations.
 
 
-![Edit Key Policy](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-edit-policy.png)
+![Edit Key Policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-edit-policy.png)
 
-![Update Key Policy JSON](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-policy-json.png)
+![Update Key Policy JSON](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-policy-json.png)
 
-![Save Key Policy changes](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-save-policy.png)
+![Save Key Policy changes](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-save-policy.png)
 
 Next, enable Automatic Key Rotation for the KMS Key.
 
@@ -80,13 +80,13 @@ Key rotation does not affect the ability to decrypt data encrypted with older ke
 
 Enable Automatic Key Rotation in the KMS Key configuration section.
 
-![Access Key rotation tab](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-rotation-tab.png)
+![Access Key rotation tab](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-rotation-tab.png)
 
-![Edit Key rotation configuration](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-edit-rotation.png)
+![Edit Key rotation configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-edit-rotation.png)
 
-![Enable Automatic key rotation](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-enable-rotation.png)
+![Enable Automatic key rotation](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-enable-rotation.png)
 
-![Confirm Key rotation is enabled](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-rotation-enabled.png)
+![Confirm Key rotation is enabled](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-kms-rotation-enabled.png)
 
 ## 5.8.2 Create EKS Cluster
 
@@ -96,7 +96,7 @@ In this section, we will create an EKS Cluster named ridenow-prod, using Kuberne
 
 Access Amazon Elastic Kubernetes Service (EKS) in the AWS Console and select Create Cluster.
 
-![Access Amazon EKS Console](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-console.png)
+![Access Amazon EKS Console](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-console.png)
 
 
 Configure the following settings:
@@ -115,7 +115,7 @@ Next, configure the Cluster information:
 
 **Cluster IAM role** is the IAM Role that allows EKS Control Plane to call necessary AWS APIs to manage resources and operate the Cluster.
 
-![Configure Cluster name and IAM role](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-name-role.png)
+![Configure Cluster name and IAM role](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-name-role.png)
 
 Configure the following settings:
 
@@ -124,7 +124,7 @@ Configure the following settings:
 | Kubernetes version | `1.34` |
 | Upgrade policy | `Standard` |
 
-![Select Kubernetes version and Upgrade policy](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-k8s-version.png)
+![Select Kubernetes version and Upgrade policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-k8s-version.png)
 
 
 Next, configure access and encryption:
@@ -136,7 +136,7 @@ Next, configure access and encryption:
 
 After completion, select **Next**.
 
-![Configure Authentication and Encryption with KMS](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-auth-encryption.png)
+![Configure Authentication and Encryption with KMS](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-auth-encryption.png)
 
 
 Networking determines how the EKS Cluster connects to the VPC, Subnets, and sources that can access the Kubernetes API Server.
@@ -155,7 +155,7 @@ In the **Subnets** section, deselect all Subnets except:
 - `ridenow-prod-private-1`
 - `ridenow-prod-private-2`
 
-![Select VPC, Subnets and Security groups](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-networking.png)
+![Select VPC, Subnets and Security groups](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-networking.png)
 
 Next, configure **Cluster endpoint access**:
 
@@ -168,7 +168,7 @@ Expand **Advanced settings** and keep **Public access source allowlist** at `0.0
 
 After completion, select **Next**.
 
-![Configure Cluster endpoint access](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-endpoint-access.png)
+![Configure Cluster endpoint access](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-endpoint-access.png)
 
 
 
@@ -180,7 +180,7 @@ In this Lab environment, we disable these logs to avoid unnecessary CloudWatch L
 
 Then, select **Next**.
 
-![Disable Control Plane Logging](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-logging.png)
+![Disable Control Plane Logging](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-logging.png)
 
 
 EKS Add-ons are extension components that help the Kubernetes Cluster perform basic functions such as DNS management, networking, and network proxy.
@@ -201,27 +201,27 @@ These are important components for the Cluster to operate Kubernetes Workloads.
 
 After completion, select **Next**.
 
-![Select EKS Add-ons](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-addons.png)
+![Select EKS Add-ons](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-addons.png)
 
 
 In the **Configure selected add-ons settings** section, keep the default configurations for all three Add-ons.
 
 Select **Next** to continue.
 
-![Configure settings for Add-ons](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-addons-settings.png)
+![Configure settings for Add-ons](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-addons-settings.png)
 
 Review all the configured settings. If the parameters are correct, select **Create** to start creating the EKS Cluster.
 
-![Review and Create EKS Cluster](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-review-create.png)
+![Review and Create EKS Cluster](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-review-create.png)
 
 AWS will proceed to create the necessary resources for the Kubernetes Control Plane and configure related components.
 
-![EKS Cluster is being created](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-creating.png)
-![EKS Cluster creation process](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-creating-progress.png)
+![EKS Cluster is being created](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-creating.png)
+![EKS Cluster creation process](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-creating-progress.png)
 
 The creation process typically takes about 10–15 minutes. Wait until the **Status** changes to `Active`.
 
-![EKS Cluster in Active status](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-active.png)
+![EKS Cluster in Active status](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-active.png)
 
 
 Once the Cluster has `Active` status, we have completed the EKS Control Plane initialization.
@@ -249,11 +249,11 @@ Navigate to:
 
 **EKS → Clusters → `ridenow-prod` → Compute → Fargate profiles → Add Fargate profile**.
 
-![Access Compute tab in EKS Cluster](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-compute-tab.png)
+![Access Compute tab in EKS Cluster](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-eks-compute-tab.png)
 
-![Select Add Fargate profile](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-fargate-add.png)
+![Select Add Fargate profile](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-fargate-add.png)
 
-![Fargate profile creation page](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-fargate-create-page.png)
+![Fargate profile creation page](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-fargate-create-page.png)
 
 
 Configure the following settings:
@@ -267,7 +267,7 @@ Configure the following settings:
 
 After completion, select **Next**.
 
-![Configure system Fargate profile](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-fargate-system-config.png)
+![Configure system Fargate profile](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-fargate-system-config.png)
 
 
 Next, configure **Pod selectors**.
@@ -282,18 +282,18 @@ We will add two Selectors:
 Select **Add selector** to add the `external-secrets` Namespace, then select **Next**.
 
 
-![Configure Pod selectors for system profile](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-fargate-system-selectors.png)
+![Configure Pod selectors for system profile](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-fargate-system-selectors.png)
 
 Select **Create** to create the Fargate Profile.
 
-![Review and Create Fargate profile](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-fargate-system-review.png)
+![Review and Create Fargate profile](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-fargate-system-review.png)
 
 
 Wait about 1–2 minutes until the **Status** changes to `Active`.
 
 Only proceed to create the next Fargate Profile after the current Profile has reached `Active` status.
 
-![Fargate profile in Active status](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-fargate-system-active.png)
+![Fargate profile in Active status](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.1-fargate-system-active.png)
 
 **Create Fargate Profile `ridenow-prod-app`**
 

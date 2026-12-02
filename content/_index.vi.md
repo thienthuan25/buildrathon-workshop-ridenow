@@ -25,7 +25,7 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 12/10/2026 đến ngày 05/12/2026
 
-![Ảnh đại diện của Phương Anh](/fcj-workshop-ridenow/images/phuonganh_avatar.jpg)
+![Ảnh đại diện của Phương Anh](/buildrathon-workshop-ridenow/images/phuonganh_avatar.jpg)
 
 ### Nội dung báo cáo
 

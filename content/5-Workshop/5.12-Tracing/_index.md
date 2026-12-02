@@ -89,7 +89,7 @@ This policy allows writing traces to X-Ray and reading the sampling rules. Only 
 
 **1.** Open **IAM**, choose **Policies** in the left menu, and then choose **Create policy**.
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-policy.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-policy.png)
 
 **2.** In **Policy editor**, choose `JSON`. Delete all the existing JSON, and then paste the following policy:
 
@@ -113,7 +113,7 @@ This policy allows writing traces to X-Ray and reading the sampling rules. Only 
 }
 ```
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-policy-json.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-policy-json.png)
 
 The X-Ray actions for writing traces and sampling do not support resource-level restrictions, so `Resource` must be `*`.
 
@@ -122,11 +122,11 @@ The X-Ray actions for writing traces and sampling do not support resource-level 
 - **Policy name**: `ridenow-prod-adot-collector-xray`
 - **Description**: `ADOT Collector writes traces to X-Ray and reads sampling rules.`
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-policy-click-button.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-policy-click-button.png)
 
 **4.** Choose **Create policy**. The policy appears in the list with **Type** `Customer managed`.
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-created-policy.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-created-policy.png)
 
 ### 2. Create the IAM role for the ADOT Collector
 
@@ -140,15 +140,15 @@ This role uses **IRSA** (IAM Roles for Service Accounts): only a pod that runs w
 - **Identity provider**: `oidc.eks.ap-southeast-1.amazonaws.com/id/<OIDC_ID>` (the OIDC ID of your cluster from 5.8)
 - **Audience**: `sts.amazonaws.com`
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-role-for-adot.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-role-for-adot.png)
 
 **3.** Choose **Next**. In **Add permissions**, set the filter to `Customer managed`, search for `ridenow-prod-adot-collector-xray`, select that policy, and then choose **Next**.
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-role-1.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-role-1.png)
 
 **4.** Set **Role name** to `ridenow-prod-adot-collector`, leave **Description** empty, and then choose **Create role**.
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-role-2.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-iam-role-2.png)
 
 **5.** In the role list, open `ridenow-prod-adot-collector`, choose the **Trust relationships** tab, and then choose **Edit trust policy**. Delete all the content and paste the policy below, after replacing `<ACCOUNT_ID>` and `<OIDC_ID>`:
 
@@ -171,11 +171,11 @@ This role uses **IRSA** (IAM Roles for Service Accounts): only a pod that runs w
 }
 ```
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-iam-role-list.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-iam-role-list.png)
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-edit-trust-policy.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-edit-trust-policy.png)
 
-![IAM](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-edit-trust-policy-2.png)
+![IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-edit-trust-policy-2.png)
 
 The default trust policy created by the console only checks `aud`, which means any pod in the cluster can assume the role. The `sub` condition limits the role to exactly the ServiceAccount `adot-collector` in the `ridenow` namespace.
 
@@ -201,7 +201,7 @@ kubectl get svc adot-collector -n ridenow
 
 Expected result: five resources named `adot-collector` (`serviceaccount`, `configmap`, `deployment`, `service` and `poddisruptionbudget`) are `created`. Two pods are `1/1 Running`. The Service is of type `ClusterIP` with ports `4317/TCP,4318/TCP` and has no `EXTERNAL-IP`.
 
-![ADOT Collector](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-manifest-of-collector.png)
+![ADOT Collector](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-manifest-of-collector.png)
 
 The Collector's ConfigMap has four main parts:
 
@@ -218,7 +218,7 @@ The Collector's ConfigMap has four main parts:
 kubectl logs deploy/adot-collector -n ridenow --tail=30
 ```
 
-![Log](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-log-collector.png)
+![Log](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-log-collector.png)
 
 Expected result: there is a line `Everything is ready. Begin running and processing data.`, and there is no `AccessDenied` or `error` line. If you see `AccessDenied`, check the trust policy in step 2 again.
 
@@ -228,7 +228,7 @@ Expected result: there is a line `Everything is ready. Begin running and process
 kubectl get pods -n ridenow
 ```
 
-![Log](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-check-pod-of-namespace.png)
+![Log](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-check-pod-of-namespace.png)
 
 Expected result: 15 pods `1/1 Running` (13 service pods plus 2 `adot-collector` pods). The services do not need to be restarted: they send spans to the Collector as soon as it is ready.
 
@@ -255,13 +255,13 @@ HTTP/1.1 201
 X-Trace-Id: 1-02adf0dc-78251f93861bba0555970936
 ```
 
-![Request and first trace](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-request-and-first-trace.png)
+![Request and first trace](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-request-and-first-trace.png)
 
 Write down the value after `X-Trace-Id`. This is the `TRACE_ID` used in the later steps. If you get `503` on the first try, it is because `payment-service` has just started (cold start): send the request again.
 
 **2.** In the console, type `CloudWatch` in the search box and open **CloudWatch**. In the left menu, choose **Application Signals (APM)** -> **Trace Map**.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-trace-map.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-trace-map.png)
 
 **3.** To open exactly the trace you just created, paste the following address into your browser (replace `<TRACE_ID>`):
 
@@ -296,7 +296,7 @@ start: HTTP/1.1 200  X-Trace-Id: 1-76720734-...
 complete: HTTP/1.1 200  X-Trace-Id: 1-a33861ef-...
 ```
 
-![Add traffic](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-add-traffic.png)
+![Add traffic](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-add-traffic.png)
 
 Write down the trace id of the `complete` line. It is used in step 10.
 
@@ -308,7 +308,7 @@ X-Ray keeps traces for 30 days. Always check that the region is `ap-southeast-1`
 
 **1.** Open **CloudWatch** and choose **Application Signals → Trace Map**. Set the time range to **Last 30 minutes**.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-trace-service.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-trace-service.png)
 
 How to read the service map:
 
@@ -317,17 +317,17 @@ How to read the service map:
 
 **2.** Choose the `trip-service` node. The side panel shows the latency chart and the error rate of that node.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-trace-node-service.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-trace-node-service.png)
 
 **3.** Choose **View traces** in the panel. The **Traces** page opens with the filter `service("trip-service")` already filled in.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-selected-trace-trip-service.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-selected-trace-trip-service.png)
 
 ### 6. Read the trace list
 
 **1.** Choose **X-Ray traces → Traces**, set the time range to **Last 30 minutes**, leave the filter box empty, and then choose **Run query**.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-list-trace.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-list-trace.png)
 
 Meaning of the columns:
 
@@ -350,7 +350,7 @@ Meaning of the columns:
 
 **2.** The details page has two parts: **Trace details** at the top (the service map of this trace only) and **Segments timeline** at the bottom.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-selected-trace-status-ok.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-selected-trace-status-ok.png)
 
 How to read the timeline:
 
@@ -362,7 +362,7 @@ A trip booking consists of: `trip-service` `POST /api/trips`, the call to `payme
 
 **3.** Choose the row of the call to `payment-service`. The side panel has the tabs **Overview**, **Resources**, **Annotations**, **Metadata** and **Exceptions**.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-trace-metadata.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-view-trace-metadata.png)
 
 ### 8. Filter traces with filter expressions
 
@@ -377,32 +377,32 @@ A trip booking consists of: `trip-service` `POST /api/trips`, the call to `payme
 | `fault` | Traces with 5xx errors or exceptions |
 | `annotation.ridenow_event_type = "trip.completed"` | Traces with a `trip.completed` event |
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-run-query.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-run-query.png)
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-run-query-2.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-run-query-2.png)
 
 ### 9. Group traces and create a group
 
 **1.** On the **Traces** page, group traces temporarily with **Filter Expression** and **Query Refiner**. Type directly in the search bar, or use **Refine query by**, make your selection, and then choose **Add to query**.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-filter-query.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-filter-query.png)
 
 **2.** To save a filter that you will reuse many times, we create a **Group**. Go to **CloudWatch** -> **Settings** -> **X-Ray traces** -> **View settings** of **Group**.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-1.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-1.png)
 
 **3.** Choose **Create Group**.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-2.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-2.png)
 
 - **Group name**: `ridenow-faults`
 - **Filter expression**: `fault`
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-3.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-3.png)
 
 **4.** Choose **Create group**. This group has its own service map and metrics, and it stays empty until step 11.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-4.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-create-group-4.png)
 
 ### 10. Follow the payment flow through SNS and SQS
 
@@ -418,10 +418,10 @@ This part shows the value of distributed tracing most clearly. When a trip is co
 4. `payment.capture` and the JDBC calls to the payment database
 5. `notifications process trip.completed` in `notification-worker`
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline.png)
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline-2.png)
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline-3.png)
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline-4.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline-2.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline-3.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-read-timeline-4.png)
 
 ### 11. Simulate a failure: stop payment-service
 
@@ -437,7 +437,7 @@ kubectl wait --for=delete pod -l app=payment-service -n ridenow --timeout=120s
 
 Expected result: the first command prints `2`.
 
-![Close payment service](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service.png)
+![Close payment service](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service.png)
 
 **2.** Send a trip booking:
 
@@ -449,17 +449,17 @@ curl -s -D - -o /dev/null -X POST "$BASE/api/trips" -H 'Content-Type: applicatio
 
 Expected result: `HTTP/1.1 503` and one `X-Trace-Id` line. The money cannot be held, so the trip is not created.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-2.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-2.png)
 
 **3.** On the **Traces** page, filter with `fault` and the time range **Last 5 minutes**, and then open the latest trace. Choose the red row of the call to `payment-service` and open the **Exceptions** tab: you see the connection error to `payment-service:8083`.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-3.png)
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-4.png)
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-5.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-3.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-4.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-5.png)
 
 **4.** Open **Trace map** with **Last 5 minutes**. The `trip-service` node has a red part, and the call to `payment-service` is shown in red. The `ridenow-faults` group from step 9 now has data too.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-6.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-close-payment-service-6.png)
 
 **5.** Restore `payment-service`:
 
@@ -470,7 +470,7 @@ kubectl rollout status deployment/payment-service -n ridenow --timeout=900s
 
 Expected result: `deployment "payment-service" successfully rolled out`. Send the trip booking request from step 2 again and you should get `201`. Wait about one minute and refresh the service map with **Last 5 minutes**: the circles turn green again.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-open-payment-service.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-open-payment-service.png)
 
 ### 12. Find the logs of a trace
 
@@ -486,7 +486,7 @@ done
 
 Expected result: the log lines of the services that processed the request. A successful request may not write logs at INFO level, but error lines always have the trace id.
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-find-log.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-find-log.png)
 
 ## Values to record
 
@@ -515,7 +515,7 @@ ClusterIP
 12
 ```
 
-![X-Ray](/fcj-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-check.png)
+![X-Ray](/buildrathon-workshop-ridenow/images/5-Workshop/5.12-Tracing/5.12-check.png)
 
 There are 15 running pods, the `adot-collector` Service is reachable only inside the cluster (`ClusterIP`), the Collector log has no errors, and X-Ray has at least one `trip-service` trace in the last 10 minutes (your number of traces may differ). If the number of traces is `0`, send the request from step 4 again and wait one minute.
 

@@ -27,7 +27,7 @@ Under Repository name, I entered `ridenow/user-service` to create the first repo
 I also set **Image Tag Mutability to Immutable** to prevent Docker images associated with an existing version tag from being overwritten.
 Under Encryption Settings, I selected **KMS with the AWS Managed Key** `**aws/ecr**` to encrypt image data at rest.
 After completing the settings, I selected Create repository to create the resource.
-![Amazon ECR configuration illustration](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-create-private-ecr-repository.png)
+![Amazon ECR configuration illustration](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-create-private-ecr-repository.png)
 
 After successfully creating the first repository, I repeated the process for the remaining services.
 In total, **7 ECR repositories** were prepared for the RideNow system:
@@ -40,7 +40,7 @@ In total, **7 ECR repositories** were prepared for the RideNow system:
 - `ridenow/realtime-gateway`: Supports real-time communication functions.
 All repositories were consistently configured as Private, with Immutable image tags and encryption using AWS KMS.
 
-![Amazon ECR configuration illustration](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-ridenow-ecr-repositories-list.png)
+![Amazon ECR configuration illustration](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-ridenow-ecr-repositories-list.png)
 
 Here, I used the naming convention `ridenow/service-name` to make it easy to identify repositories belonging to the RideNow project.
 Creating a separate repository for each service also aligns with the system's **Microservices architecture**.
@@ -108,7 +108,7 @@ This is where AWS allows security scanning to be configured for container images
 Under Scan Type, I selected **Basic Scanning**.
 This means I use Amazon ECR's basic scanning mechanism to check for known vulnerabilities in supported software components.
 After selecting Basic Scanning, I configured Scan on Push so that a scan is automatically triggered when a new Docker image is pushed to a repository.
-![Amazon ECR configuration illustration](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-basic-scanning-configuration.png)
+![Amazon ECR configuration illustration](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-basic-scanning-configuration.png)
 
 ### 3.4. Setting Up Repository Filters for the RideNow System
 
@@ -118,7 +118,7 @@ These repositories share the naming convention `ridenow/service-name`.
 Therefore, instead of setting up scanning individually for each repository, I used a **Repository Filter** to apply one common policy.
 Under Scan on Push Filters, I entered:
 `ridenow/*`
-![Amazon ECR configuration illustration](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-scan-on-push-repository-filter.png)
+![Amazon ECR configuration illustration](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-scan-on-push-repository-filter.png)
 Here, `ridenow/` is the common prefix for RideNow repositories, while `*` represents the service-name portion that follows.
 For example, this filter applies to `ridenow/user-service`, `ridenow/trip-service`, `ridenow/payment-service`, and other repositories with the same prefix.
 The key advantage is that **one filter is enough to enable Scan on Push for all 7 repositories**.
@@ -207,7 +207,7 @@ Therefore, the Lifecycle Rule uses two combined conditions: **the image must be 
 I opened the Private Repositories list and selected `ridenow/user-service`.
 Within the repository management interface, I opened **Lifecycle Policy** to configure Docker image lifecycle management rules.
 Here, Amazon ECR allows administrators to define conditions that automatically identify images for deletion.
-![Amazon ECR configuration illustration](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-lifecycle-policy-untagged-14-days.png)
+![Amazon ECR configuration illustration](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-lifecycle-policy-untagged-14-days.png)
 I then selected Create Rule to create the first rule.
 Under Rule Priority, I entered `1`.
 Rule Priority determines the priority order of rules within the same Lifecycle Policy.
@@ -294,7 +294,7 @@ Here, the first Lifecycle Rule already exists with Priority 1, deleting untagged
 To add a rule limiting the image count, I selected Create Rule.
 
 In the rule creation interface, I first set **Rule Priority to 2**.
-![Amazon ECR configuration illustration](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-lifecycle-rule-keep-50-images.png)
+![Amazon ECR configuration illustration](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-lifecycle-rule-keep-50-images.png)
 Rule Priority indicates a rule's priority within a Lifecycle Policy.
 A lower number has a higher priority, so Rule 1 takes precedence over Rule 2.
 In addition, Amazon ECR requires a rule using Image Status Any to have the lowest priority in its Lifecycle Policy.
@@ -391,7 +391,7 @@ Using tags makes application version management clearer and supports deploying o
 
 In the Private Repositories list, I checked the repositories created for all 7 services.
 Amazon ECR displays the corresponding URI in each repository's information so that Docker can push and pull images.
-![Amazon ECR configuration illustration](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-repository-uri.png)
+![Amazon ECR configuration illustration](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-repository-uri.png)
 
 In addition to checking directly in the Console, I used AWS CLI to retrieve this information.
 AWS CLI is a command-line tool for interacting with AWS services.
@@ -429,13 +429,13 @@ After identifying the correct Dockerfile and Build Context, I used `docker build
 The `--platform linux/amd64` parameter specifies Linux AMD64 as the target platform architecture.
 The `-t` parameter assigns a name and version tag to the image.
 
-![Amazon ECR configuration illustration](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-build-service-docker-images.png)
+![Amazon ECR configuration illustration](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-build-service-docker-images.png)
 
 After successfully building the first image, I repeated the process for the remaining 6 services: Driver Service, Trip Service, Payment Service, Matching Service, Notification Worker, and Realtime Gateway.
 
 Each service was built as a separate Docker image.
 After building, I used `docker images` to check the images available in the local Docker environment.
-![Amazon ECR configuration illustration](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-verify-local-docker-images.png)
+![Amazon ECR configuration illustration](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-verify-local-docker-images.png)
 
 At this stage, the RideNow components had been packaged into container images and were ready to be uploaded to Amazon ECR.
 
@@ -444,7 +444,7 @@ At this stage, the RideNow components had been packaged into container images an
 Before pushing Docker images, I needed to establish authentication between Docker and Amazon ECR.
 Because RideNow repositories are configured as Private, Docker cannot freely push or pull images without appropriate access permissions.
 Amazon ECR uses the AWS permission system, in which IAM manages the actions an AWS identity is allowed to perform.
-![Amazon ECR configuration illustration](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-docker-authenticate-with-ecr.png)
+![Amazon ECR configuration illustration](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-docker-authenticate-with-ecr.png)
 
 To log Docker in to Amazon ECR, I used the AWS CLI command `aws ecr get-login-password`.
 This command retrieves a temporary authentication password from Amazon ECR using the current AWS credentials.
@@ -464,7 +464,7 @@ Docker images consist of layers. During a push, Docker checks and uploads the la
 To push to the correct repository, the image must be tagged with the full name based on its Repository URI and Image Tag.
 For example, for `user-service`, I used the URI of `ridenow/user-service` and the `v1.0.0` tag.
 I then ran `docker push` to upload the image to Amazon ECR.
-![Amazon ECR configuration illustration](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-push-docker-images-to-ecr.png)
+![Amazon ECR configuration illustration](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-push-docker-images-to-ecr.png)
 
 After successfully pushing the first image, I repeated the process for the remaining 6 images.
 Each image was pushed to the repository corresponding to its service.
@@ -481,7 +481,7 @@ First, I opened the AWS Management Console and navigated to Amazon ECR.
 From the Private Repositories list, I opened each RideNow repository in turn.
 In the Images section, Amazon ECR displays information about the stored images.
 Important details include Image Tag, push time, image size, and Image Digest.
-![Amazon ECR configuration illustration](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-verify-pushed-images-in-ecr.png)
+![Amazon ECR configuration illustration](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-verify-pushed-images-in-ecr.png)
 
 An **Image Tag** is used to name and manage image versions.
 An **Image Digest**, by contrast, is an identifier derived from image content, typically represented as a SHA-256 hash.
@@ -500,7 +500,7 @@ With this configuration, pushing a new Docker image to a matching repository aut
 To review the results, I opened a repository in the AWS Console, selected the recently pushed image, and opened Scan Results or Image Scan Findings.
 Here, the system provides information about vulnerabilities detected in supported software components of the image.
 Findings may be categorized by severity levels such as Critical, High, Medium, and Low.
-![Amazon ECR configuration illustration](/fcj-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-image-scan-findings.png)
+![Amazon ECR configuration illustration](/buildrathon-workshop-ridenow/images/5-Workshop/5.5/5.5-ecr-image-scan-findings.png)
 
 For example, if a Docker image uses a library version with a publicly disclosed vulnerability, the scanner may record that finding for developers to evaluate.
 

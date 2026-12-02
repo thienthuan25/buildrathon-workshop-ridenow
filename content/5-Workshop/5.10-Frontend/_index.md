@@ -17,57 +17,57 @@ Open the AWS console in Region Asia Pacific (Singapore) `ap-southeast-1`. Create
 **Create bucket**
 
 1. Go to **S3 -> Buckets -> Create bucket**.
-![S3 console](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-buckets-console.png)
-![Create bucket button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-create-bucket-button.png)
+![S3 console](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-buckets-console.png)
+![Create bucket button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-create-bucket-button.png)
 2. Set **Bucket type** to `General purpose`.
 3. Set **Bucket name** to the value of `BUCKET` (run `echo "$BUCKET"` to print it).
 4. Set **AWS Region** to `Asia Pacific (Singapore) ap-southeast-1`.
 5. Under **Object Ownership**, select `ACLs disabled (recommended)`.
-![Object Ownership configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-object-ownership.png)
+![Object Ownership configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-object-ownership.png)
 6. Under **Block Public Access settings for this bucket**, check **Block all public access** (enable all four boxes).
 7. Set **Bucket Versioning** to `Enable`.
-![Block Public Access and Bucket Versioning settings](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-versioning-settings.png)
+![Block Public Access and Bucket Versioning settings](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-versioning-settings.png)
 8. Under **Default encryption**, select `Server-side encryption with Amazon S3 managed keys (SSE-S3)`. Keep **Bucket Key** as default.
-![Default encryption configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-encryption-settings.png)
+![Default encryption configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-encryption-settings.png)
 9.  Select **Create bucket**.  
-![Create bucket final button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-create-bucket-final.png)
+![Create bucket final button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-create-bucket-final.png)
 
 **Add lifecycle rule**
 
 1. Open the bucket, select the **Management** tab -> **Lifecycle rules** -> **Create lifecycle rule**.
-![Management tab and Lifecycle rules](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-lifecycle-rules.png)
+![Management tab and Lifecycle rules](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-lifecycle-rules.png)
 2. Set **Lifecycle rule name** to `expire-old-versions`.
 3. Under **Choose a rule scope**, select **Apply to all objects in the bucket**.
 4. Check **I acknowledge that this rule will apply to all objects in the bucket**.
 5. Under **Lifecycle rule actions**, check **Permanently delete noncurrent versions of objects**.
-![Lifecycle rule actions configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-lifecycle-actions.png)
+![Lifecycle rule actions configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-lifecycle-actions.png)
 6. Set **Days after objects become noncurrent** to `30`.
-![Days setting for deleting old versions](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-lifecycle-days.png)
+![Days setting for deleting old versions](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-lifecycle-days.png)
 7. Select **Create rule**.
-![Create rule button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-create-rule.png)
+![Create rule button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-create-rule.png)
 
 ### 2. Origin access control (`OriginAccessControl`)
 
 1. Go to **CloudFront -> Security -> Origin access -> Create control setting**.
-![CloudFront Origin access control interface](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origin-access-control.png)
+![CloudFront Origin access control interface](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origin-access-control.png)
 2. Set **Name** to `ridenow-prod-frontend-oac`.
 3. Leave **Description** empty.
 4. Set **Origin type** to `S3`.
 5. Set **Signing behavior** to `Sign requests (recommended)`.
-![Origin access control configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-oac-signing.png)
+![Origin access control configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-oac-signing.png)
 6. Select **Create**.
-![Create origin access control button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-oac-create.png)
+![Create origin access control button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-oac-create.png)
 
 ### 3. SPA rewrite function (`SpaRewriteFunction`)
 
 1. Go to **CloudFront -> Functions -> Create function**.
-![CloudFront Functions interface](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-functions-console.png)
+![CloudFront Functions interface](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-functions-console.png)
 2. Set **Name** to `ridenow-prod-spa-rewrite`.
 3. Set **Description** to `Rewrite extensionless paths to /index.html for the SPA router`.
 4. Set **Runtime** to `cloudfront-js-2.0`.
-![CloudFront Function configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-runtime.png)
+![CloudFront Function configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-runtime.png)
 5. Select **Create function**.
-![Create function button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-function.png)
+![Create function button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-function.png)
 6. In the **Build** tab, under **Function code**, select all, delete, and paste the code below.
 ```javascript
 function handler(event) {
@@ -79,50 +79,50 @@ function handler(event) {
   return request;
 }
 ```
-![Enter JavaScript code for function](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-code.png)
+![Enter JavaScript code for function](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-code.png)
 7. Select **Save changes**.
-![Save changes button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-save.png)
+![Save changes button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-save.png)
 8. Open the **Publish** tab and select **Publish function**. The distribution can only use the function after you publish it.
-![Publish tab](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-publish-tab.png)
-![Publish function button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-publish-button.png)
+![Publish tab](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-publish-tab.png)
+![Publish function button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-publish-button.png)
 
 ### 4. CloudFront distribution (`Distribution`)
 
 **Create distribution**
 
 1. Go to **CloudFront -> Distributions -> Create distribution**.
-  ![CloudFront Distributions interface](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-distributions-console.png) 
-  ![Create distribution button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-distribution-button.png)
+  ![CloudFront Distributions interface](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-distributions-console.png) 
+  ![Create distribution button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-distribution-button.png)
 2. Set **Distribution name** to `ridenow-prod-frontend-cdn`.
 3. Set **Distribution type** to `Single website or app`, then select **Next**.
-![Distribution type configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-distribution-type.png)
+![Distribution type configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-distribution-type.png)
 4. Set **Origin type** to `Amazon S3`.
 5. Under **S3 origin**, select **Browse S3** and choose your frontend bucket (select the bucket, not the website endpoint).
 6. Under **Origin settings**, keep `Use recommended origin settings`. The wizard will create an origin access control for you. Select **Next**.
-![S3 origin configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-s3-origin-settings.png)
+![S3 origin configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-s3-origin-settings.png)
 7.  Under **Enable security**, do not enable AWS WAF protections. Select **Next**.
-![Enable security protections page](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-waf-security.png)
-![Next button after Enable security](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-security-next.png)
+![Enable security protections page](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-waf-security.png)
+![Next button after Enable security](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-security-next.png)
 8. On the review page, select **Create distribution**.
-![Review page and Create distribution button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-distribution-review.png)
+![Review page and Create distribution button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-distribution-review.png)
 
 The wizard creates its own origin access control and may overwrite the bucket policy. You'll fix both below. The distribution needs 5 to 10 minutes to deploy, and you can edit it while waiting.
 
 **Edit S3 origin**
 
 1. Open the distribution, select the **Origins** tab. Select the S3 origin and select **Edit**.
-![Origins tab and Edit button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origins-tab.png)
+![Origins tab and Edit button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origins-tab.png)
 2. Set **Name** to `site`.
 3. Set **Origin access** to `Origin access control settings (recommended)`.
 4. Set **Origin access control** to `ridenow-prod-frontend-oac` (from step 2).
-![Origin access control configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origin-access-settings.png)
+![Origin access control configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origin-access-settings.png)
 5. Select **Save changes**.
-![Save changes button for origin](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origin-save.png)
+![Save changes button for origin](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origin-save.png)
 
 **Add ALB origin**
 
 1. Under the **Origins** tab, select **Create origin**.
-![Create origin button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-origin.png)
+![Create origin button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-origin.png)
 2. Set **Origin domain** to the value of `ALB_DNS_NAME` (plain DNS name, no `http://`, no path).
 3. Set **Protocol** to `HTTP only`.
 4. Set **HTTP port** to `80`.
@@ -131,12 +131,12 @@ The wizard creates its own origin access control and may overwrite the bucket po
 7. Under **Additional settings**, set **Response timeout** to `60`.
 8. Set **Keep-alive timeout** to `60`.
 9. Select **Create origin**.
-![ALB origin backend configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-alb-origin-config.png)
+![ALB origin backend configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-alb-origin-config.png)
 
 **Edit default behavior**
 
 1. Open the **Behaviors** tab, select **Default (*)** and select **Edit**.
-![Behaviors tab](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-behaviors-tab.png)
+![Behaviors tab](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-behaviors-tab.png)
 2. Set **Origin and origin groups** to `site`.
 3. Set **Compress objects automatically** to `Yes`.
 4. Set **Viewer protocol policy** to `Redirect HTTP to HTTPS`.
@@ -146,14 +146,14 @@ The wizard creates its own origin access control and may overwrite the bucket po
 8. Leave **Origin request policy** empty.
 9.  Under **Function associations**, set **Viewer request** with **Function type** to `CloudFront Functions` and **Function ARN / name** to `ridenow-prod-spa-rewrite`.
 10. Leave all other function associations empty.
-![Default behavior configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-default-behavior-config.png)
-![Function associations configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-associations.png)
+![Default behavior configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-default-behavior-config.png)
+![Function associations configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-associations.png)
 11. Select **Save changes**.
 
 **Create behavior `/api/*`**
 
 1. Under the **Behaviors** tab, select **Create behavior**.
-![Create behavior button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-behavior.png)
+![Create behavior button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-behavior.png)
 2. Set **Path pattern** to `/api/*`.
 3. Set **Origin and origin groups** to `backend`.
 4. Set **Compress objects automatically** to `No`.
@@ -164,13 +164,13 @@ The wizard creates its own origin access control and may overwrite the bucket po
 9.  Set **Origin request policy** to `AllViewerExceptHostHeader` (Managed).
 10. Leave **Function associations** empty.
 11. Select **Create behavior**.
-![API behavior configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-api-behavior-config.png)
+![API behavior configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-api-behavior-config.png)
 
 **Create behavior `/live*`** (server-sent events from `realtime-gateway`)
 
 1. Under the **Behaviors** tab, select **Create behavior**.
 2. Set **Path pattern** to `/live*`.
-![Live behavior pattern form](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-live-behavior-pattern.png)
+![Live behavior pattern form](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-live-behavior-pattern.png)
 3. Set **Origin and origin groups** to `backend`.
 4. Set **Compress objects automatically** to `No`.
 5. Set **Viewer protocol policy** to `Redirect HTTP to HTTPS`.
@@ -181,22 +181,22 @@ The wizard creates its own origin access control and may overwrite the bucket po
 10. Leave **Function associations** empty.
 11. Select **Create behavior**.
 12. Check the order in the **Behaviors** list: `/api/*` first, `/live*` second, **Default (*)** last.
-![Behaviors list with correct order](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-behaviors-order.png)
+![Behaviors list with correct order](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-behaviors-order.png)
 
 **Edit general settings**
 
 1. Open the **General** tab, select **Settings -> Edit**.
-![General tab and Settings](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-general-settings.png)
+![General tab and Settings](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-general-settings.png)
 2. Set **Description** to `RideNow prod frontend`.
 3. Set **Price class** to `Use only North America and Europe`.
 4. Set **Supported HTTP versions** to `HTTP/2` and `HTTP/3` (check both).
-![Price class and HTTP versions configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-price-class-http.png)
+![Price class and HTTP versions configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-price-class-http.png)
 5. Set **IPv6** to `On`.
 6. Set **Default root object** to `index.html`.
 7. Set **Standard logging** to `Off`.
 8. Leave **AWS WAF web ACL** empty.
 9.  Set **Distribution state** to `Enabled`.
-![Logging and distribution state configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-logging-state.png)
+![Logging and distribution state configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-logging-state.png)
 10. Select **Save changes**.
 11. Leave the **Error pages** tab empty, because the function already handles single-page app routes.
 
@@ -258,13 +258,13 @@ EOF
 ```
 
 1. Go to **S3 -> Buckets** and open your frontend bucket.
-![S3 buckets list](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-list.png)
+![S3 buckets list](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-list.png)
 2. Open the **Permissions** tab, select **Bucket policy -> Edit**.
-![Permissions tab and Bucket policy](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-policy-edit.png)
+![Permissions tab and Bucket policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-policy-edit.png)
 3. Select all, delete, and paste the JSON that the command block just printed.
-![Bucket policy edit form](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-policy-json.png)
+![Bucket policy edit form](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-policy-json.png)
 4. Select **Save changes**.
-![Save changes button for bucket policy](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-policy-save.png)
+![Save changes button for bucket policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-policy-save.png)
 
 ### 6. GitHub OIDC provider (optional, only when publishing via GitHub)
 
@@ -277,13 +277,13 @@ aws iam list-open-id-connect-providers --query "OpenIDConnectProviderList[?conta
 Expected result: an ARN if the provider already exists, or an empty line if not. If there's an ARN, skip to step 7. If not, create the provider:
 
 1. Go to **IAM -> Identity providers -> Add provider**.
-![IAM Identity providers interface](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-identity-providers.png)
+![IAM Identity providers interface](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-identity-providers.png)
 2. Set **Provider type** to `OpenID Connect`.
 3. Set **Provider URL** to `https://token.actions.githubusercontent.com`. Select **Get thumbprint** if shown.
 4. Set **Audience** to `sts.amazonaws.com`.
-![OIDC provider configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-oidc-configuration.png)
+![OIDC provider configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-oidc-configuration.png)
 5. Select **Add provider**.
-![Add provider button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-add-provider.png)
+![Add provider button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-add-provider.png)
 
 ### 7. Deploy role (`DeployRole`, optional)
 
@@ -342,35 +342,35 @@ The first document is the trust policy, the second document is the permissions p
 **Create role**
 
 1. Go to **IAM -> Roles -> Create role**.
-![IAM Roles interface](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-roles-console.png)
+![IAM Roles interface](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-roles-console.png)
 2. Set **Trusted entity type** to `Custom trust policy`.
 3. Paste the first document (trust policy). Select **Next**.
-![Enter Custom trust policy](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-custom-trust-policy.png)
+![Enter Custom trust policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-custom-trust-policy.png)
 4. Under **Add permissions**, don't select anything. Select **Next**.
-![Add permissions page](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-add-permissions.png)
+![Add permissions page](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-add-permissions.png)
 5. Set **Role name** to `ridenow-prod-frontend-deploy`.
 6. Set **Description** to `Assumed by GitHub Actions (OIDC) to publish the RideNow frontend.`
-![Role name and Description configuration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-role-name-description.png)
+![Role name and Description configuration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-role-name-description.png)
 7. Select **Create role**.
-![Create role button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-create-role.png)
+![Create role button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-create-role.png)
 
 **Add inline policy**
 
 1. Open the role, select the **Permissions** tab -> **Add permissions -> Create inline policy** -> **JSON**.
-![Role Permissions tab](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-role-permissions-tab.png)
-![Add permissions menu and Create inline policy](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-create-inline-policy.png)
+![Role Permissions tab](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-role-permissions-tab.png)
+![Add permissions menu and Create inline policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-create-inline-policy.png)
 2. Paste the second document (permissions policy). Select **Next**.
-![Enter JSON for inline policy](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-inline-policy-json.png)
+![Enter JSON for inline policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-inline-policy-json.png)
 3. Set **Policy name** to `publish-frontend`.
 4. Select **Create policy**.
-![Policy name and Create policy button](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-policy-name-create.png)
+![Policy name and Create policy button](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-policy-name-create.png)
 
 **Set session duration**
 
 1. Under the role **Summary**, select **Maximum session duration -> Edit**.
-![Role Summary and Maximum session duration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-role-session-duration.png)
+![Role Summary and Maximum session duration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-role-session-duration.png)
 2. Set to `1 hour`.
-![Maximum session duration setting](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-session-duration-edit.png)
+![Maximum session duration setting](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-session-duration-edit.png)
 3. Select **Save changes**.
 
 ## Values to record
@@ -488,6 +488,6 @@ Expected result: `HTTP 200` for the website, `HTTP 200` for `/api/drivers`, list
 - `HTTP 000` means the distribution is still deploying. Wait a few minutes.
 - `502` or `504` on `/api/drivers` means CloudFront cannot reach the ALB. Open the distribution, select **Origins**, edit `backend` and set **Origin domain** to the current `ALB_DNS_NAME`.
 - The page shows an old version means the cache still holds the previous `index.html`. Wait for the invalidation to complete.
-![Website verification result](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/website-verification-result.png)
+![Website verification result](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/website-verification-result.png)
 
 The next page is 5.11 Cleanup.

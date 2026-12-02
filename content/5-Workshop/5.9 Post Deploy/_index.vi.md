@@ -14,7 +14,7 @@ kiểm tra đã đăng nhập aws
 
 aws sts get-caller-identity
 ```
-![Kết quả kiểm tra AWS caller identity](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-aws-caller-identity.png)
+![Kết quả kiểm tra AWS caller identity](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-aws-caller-identity.png)
 1. Cấu hình tới Kubeconfig
 ```bash
 aws eks update-kubeconfig --name ridenow-prod --region ap-southeast-1
@@ -22,7 +22,7 @@ aws eks update-kubeconfig --name ridenow-prod --region ap-southeast-1
 kubectl get svc kubernetes
 ```
 
-![Kết nối thành công với Kubernetes cluster](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kubectl-connect.png)
+![Kết nối thành công với Kubernetes cluster](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kubectl-connect.png)
 
 như vậy là đã kết nối tới kubernetes
 
@@ -30,7 +30,7 @@ như vậy là đã kết nối tới kubernetes
 
 CoreDNS là DNS server nội bộ của Kubernetes. Nó giúp các Pod tìm thấy nhau thông qua tên Service, ví dụ backend.default.svc.cluster.local.
 
-![CoreDNS deployment trong kube-system](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-coredns-deployment.png)
+![CoreDNS deployment trong kube-system](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-coredns-deployment.png)
 
 Mục tiêu của bước CoreDNS on Fargate là chuyển các Pod CoreDNS đang chạy trên EC2 sang chạy trên AWS Fargate.
 
@@ -49,9 +49,9 @@ kubectl rollout status  deployment coredns -n kube-system
 
 ```
 
-![Restart CoreDNS deployment](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-coredns-restart.png)
+![Restart CoreDNS deployment](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-coredns-restart.png)
 
-![CoreDNS Pods chạy trên Fargate](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-coredns-fargate.png)
+![CoreDNS Pods chạy trên Fargate](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-coredns-fargate.png)
 
 1. cài AWS Load Balancer Controller vào EKS để Kubernetes có thể tự động tạo và quản lý AWS Application Load Balancer (ALB).
 
@@ -66,7 +66,7 @@ Cài đặt công cụ
 ```bash
 helm repo add eks https://aws.github.io/eks-charts && helm repo update
 ```
-![Thêm Helm repo cho AWS Load Balancer Controller](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-helm-add-repo.png)
+![Thêm Helm repo cho AWS Load Balancer Controller](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-helm-add-repo.png)
 ```bash
 helm install aws-load-balancer-controller eks/aws-load-balancer-controller \
   -n kube-system \
@@ -90,7 +90,7 @@ Region	ap-southeast-1	Region trên AWS Console
 
 VPC ID	vpc-07fb2f19095f49f95	VPC → Your VPCs
 
-![Cài đặt AWS Load Balancer Controller bằng Helm](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-alb-controller-install.png)
+![Cài đặt AWS Load Balancer Controller bằng Helm](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-alb-controller-install.png)
 
 Hiện tại bạn đã cài Controller bằng Helm, nhưng Controller cần quyền gọi AWS API để tạo và quản lý Application Load Balancer (ALB), Target Group, Listener và các tài nguyên liên quan.
 
@@ -115,25 +115,25 @@ curl -fsSL -o .tmp/alb-controller-iam-policy.json \
 
 Kết quả mong đợi: một dòng `controller version: v...` và tệp `.tmp/alb-controller-iam-policy.json`.
 
-![Download IAM policy cho ALB Controller](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-download-iam-policy.png)
+![Download IAM policy cho ALB Controller](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-download-iam-policy.png)
 
 Tạo và gắn policy trong IAM console:
 
 1. Vào **IAM -> Policies -> Create policy -> JSON** tab. Dán nội dung của `.tmp/alb-controller-iam-policy.json`.
-![Trang IAM Policies](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-iam-policies-page.png)
-![Chọn Create policy](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-create-policy-button.png)
-![Dán JSON policy cho ALB Controller](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-paste-policy-json.png)
+![Trang IAM Policies](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-iam-policies-page.png)
+![Chọn Create policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-create-policy-button.png)
+![Dán JSON policy cho ALB Controller](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-paste-policy-json.png)
 
 1. Đặt tên policy là `AWSLoadBalancerControllerIAMPolicy`, rồi tạo.
-![Đặt tên policy](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-name-policy.png)
-![Review và tạo policy](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-review-create-policy.png)
+![Đặt tên policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-name-policy.png)
+![Review và tạo policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-review-create-policy.png)
 1. Vào **IAM -> Roles -> `ridenow-prod-alb-controller` -> Add permissions -> Attach policies**.
 
-![Chọn Add permissions cho Role](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-role-add-permissions.png)
-![Chọn Attach policies](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-attach-policies.png)
+![Chọn Add permissions cho Role](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-role-add-permissions.png)
+![Chọn Attach policies](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-attach-policies.png)
 
 4. Chọn `AWSLoadBalancerControllerIAMPolicy`, rồi chọn **Add permissions**.
-![Chọn AWSLoadBalancerControllerIAMPolicy](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-select-alb-policy.png)
+![Chọn AWSLoadBalancerControllerIAMPolicy](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-select-alb-policy.png)
 Sau đó restart controller để nó nhận quyền:
 
 ```bash
@@ -143,7 +143,7 @@ kubectl get deploy -n kube-system aws-load-balancer-controller
 ```
 
 Kết quả ở cột đã READY.
-![AWS Load Balancer Controller deployment đã sẵn sàng](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-alb-controller-ready.png)
+![AWS Load Balancer Controller deployment đã sẵn sàng](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-alb-controller-ready.png)
 
 
 ### 4. External Secrets Operator
@@ -151,10 +151,10 @@ Kết quả ở cột đã READY.
 
 Chúng ta cần lấy ARN:
 - Mở AWS KMS → Customer managed keys.
-![Danh sách Customer managed keys trong KMS](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kms-keys-list.png)
+![Danh sách Customer managed keys trong KMS](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kms-keys-list.png)
 - Chọn alias ridenow-prod-rds.
 - Sao chép Key ARN.
-![Chi tiết KMS key và ARN](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kms-key-arn.png)
+![Chi tiết KMS key và ARN](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kms-key-arn.png)
 Cấp quyền KMS Decrypt cho IAM Role
 
 Truy cập AWS Console → IAM → Roles.
@@ -163,12 +163,12 @@ Tìm role:
 
 ridenow-prod-external-secrets
 
-![Tìm IAM Role external-secrets](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-find-external-secrets-role.png)
+![Tìm IAM Role external-secrets](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-find-external-secrets-role.png)
 
 Thực hiện:
 - Chọn tab Permissions.
 - Chọn Add permissions → Create inline policy.
-![Chọn Create inline policy cho External Secrets](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-inline-policy.png)
+![Chọn Create inline policy cho External Secrets](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-inline-policy.png)
 - Chuyển sang tab JSON.
 - Dán policy sau:
 
@@ -188,7 +188,7 @@ Thực hiện:
 
 Thay YOUR_RDS_KMS_KEY_ARN bằng ARN của khóa KMS RDS.
 
-![Dán JSON policy cho KMS decrypt](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kms-decrypt-policy-json.png)
+![Dán JSON policy cho KMS decrypt](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kms-decrypt-policy-json.png)
 
 Tiếp tục:
 - Chọn Next.
@@ -197,11 +197,11 @@ Tiếp tục:
 Sau bước này, role External Secrets đã có quyền giải mã secret bằng KMS.
 
 
-![Đặt tên và tạo inline policy](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-create-kms-policy.png)
+![Đặt tên và tạo inline policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-create-kms-policy.png)
 
 Sau khi tạo xong chúng ta lấy ARN của IAM Role ridenow-prod-external-secrets.
 
-![Lấy ARN của External Secrets Role](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-role-arn.png)
+![Lấy ARN của External Secrets Role](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-role-arn.png)
 
 
 Đây là một CLI exception: operator được phát hành dưới dạng Helm chart.
@@ -225,7 +225,7 @@ serviceAccount.annotations."eks\.amazonaws\.com/role-arn"="$EXTERNAL_SECRETS_ROL
 Kết quả mong đợi: ba pod `Running` và các CRD `external-secrets.io` được liệt kê.
 
 
-![External Secrets Pods và CRDs](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-pods.png)
+![External Secrets Pods và CRDs](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-pods.png)
 
 ### 5. Namespace
 
@@ -238,7 +238,7 @@ kubectl get namespace ridenow
 
 Kết quả mong đợi: namespace `ridenow` có trạng thái `Active`.
 
-![Namespace ridenow đã được tạo](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-namespace-ridenow.png)
+![Namespace ridenow đã được tạo](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-namespace-ridenow.png)
 ### 6. Pod networking (per-pod security groups)
 
 Bước 1: Tạo sáu Security Group
@@ -246,7 +246,7 @@ Bước 1: Tạo sáu Security Group
 Truy cập:
 
 EC2 → Security Groups → Create security group
-![Trang Security Groups trong EC2](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-security-groups-page.png)
+![Trang Security Groups trong EC2](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-security-groups-page.png)
 
 Tạo lần lượt sáu group:
 
@@ -270,15 +270,15 @@ Cấu hình chung:
 - Outbound rules: giữ mặc định All traffic.
 - Tags: Name = tên Security Group tương ứng.
 
-![Tạo Security Group cho service](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-create-service-sg.png)
-![Review Security Group đã tạo](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-service-sg-created.png)
+![Tạo Security Group cho service](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-create-service-sg.png)
+![Review Security Group đã tạo](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-service-sg-created.png)
 Bước 2: Cho phép truy cập Database
 
 Truy cập:
 
 EC2 → Security Groups → ridenow-prod-db-sg → Inbound rules → Edit inbound rules
-![Chọn database Security Group](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-select-db-sg.png)
-![Chỉnh sửa Inbound rules của database SG](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-edit-db-inbound-rules.png)
+![Chọn database Security Group](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-select-db-sg.png)
+![Chỉnh sửa Inbound rules của database SG](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-edit-db-inbound-rules.png)
 Thêm sáu rule:
 Type	Port	Source
 PostgreSQL	5432	user-service SG
@@ -290,8 +290,8 @@ PostgreSQL	5432	notification-service SG
 
 Lưu ý: Source phải chọn Security Group tương ứng, không nhập địa chỉ IP.
 
-![Thêm Inbound rules cho database](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-add-db-inbound-rules.png)
-![Lưu Inbound rules đã cập nhật](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-save-db-rules.png)
+![Thêm Inbound rules cho database](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-add-db-inbound-rules.png)
+![Lưu Inbound rules đã cập nhật](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-save-db-rules.png)
 Đây là một CLI exception: `SecurityGroupPolicy` là đối tượng Kubernetes. Khối này đọc sáu group id và áp dụng các policy. `EKS_CLUSTER_SG_ID` vẫn nằm trên mọi pod vì DNS và Redis cần nó:
 
 thay VPC_ID bằnng vpc thực
@@ -371,7 +371,7 @@ kubectl get securitygrouppolicy -n ridenow
 ```
 Kết quả mong đợi: sáu dòng `<name> -> sg-...` và sáu dòng `SecurityGroupPolicy`.
 
-![SecurityGroupPolicy được tạo cho các service](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-security-group-policies.png)
+![SecurityGroupPolicy được tạo cho các service](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-security-group-policies.png)
 
 ### 7. Fargate log router
 
@@ -405,10 +405,10 @@ EOF
 ```
 
 Kết quả mong đợi: `namespace/aws-observability created` và `configmap/aws-logging created`.
-![Tạo namespace và ConfigMap cho Fargate logging](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-fargate-logging-config.png)
+![Tạo namespace và ConfigMap cho Fargate logging](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-fargate-logging-config.png)
 
 ### 8. Database secrets (ExternalSecrets)
-![Lấy ARN của các RDS secrets từ Secrets Manager](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-rds-secrets-arn.png)
+![Lấy ARN của các RDS secrets từ Secrets Manager](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-rds-secrets-arn.png)
 
 ```bash
 export ENV=prod
@@ -448,7 +448,7 @@ Kết quả mong đợi: sáu dòng có `SecretSynced` và READY `True`. Nếu m
 ```bash
 kubectl logs -n external-secrets deploy/external-secrets --tail=50 | grep -i "error\|denied"
 ```
-![ExternalSecret đã đồng bộ thành công](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-synced.png)
+![ExternalSecret đã đồng bộ thành công](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-synced.png)
 
 ### 9. Build và push các image
 ``` bash
@@ -471,7 +471,7 @@ for ROLE in alb-controller external-secrets trip-service payment-service matchin
 done
 
 ```
-![Kiểm tra Trust Policy của các IAM Roles](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-check-trust-policies.png)
+![Kiểm tra Trust Policy của các IAM Roles](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-check-trust-policies.png)
 
 Nếu bạn đã push image ở mục 5.5 với cùng `IMAGE_TAG`, hãy bỏ qua bước này. Nếu chưa, chạy khối lệnh này khi Docker đang chạy:
 
@@ -498,7 +498,7 @@ done
 ```
 
 Kết quả mong đợi: `Login Succeeded`, rồi bảy lần push thành công.
-![Build và push Docker images lên ECR](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-docker-push-images.png)
+![Build và push Docker images lên ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-docker-push-images.png)
 
 ### 10. Đặt các biến cho workload
 
@@ -639,7 +639,7 @@ else
   echo "SUCCESS: All workload variables are ready."
   echo "SUBST has been created."
 fi
-![Kiểm tra và thiết lập các biến môi trường](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-workload-variables.png)
+![Kiểm tra và thiết lập các biến môi trường](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-workload-variables.png)
 
 ```
 ```bash
@@ -692,12 +692,12 @@ done
 ```
 
 Kết quả mong đợi: bảy dòng `deployment "<service>" successfully rolled out`. Nếu một rollout lỗi, hãy chạy `kubectl describe pod -n ridenow -l app=<service>` và `kubectl logs -n ridenow deployment/<service> --tail=50`. Timeout tới PostgreSQL hoặc Redis nghĩa là thiếu các inbound rule ở bước 1 và 2, hoặc thiếu phần pod networking ở mục 5.8.
-![Triển khai payment-service](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-payment-service.png)
-![Triển khai user-service và driver-service](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-user-driver-services.png)
+![Triển khai payment-service](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-payment-service.png)
+![Triển khai user-service và driver-service](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-user-driver-services.png)
 
-![Triển khai trip-service và matching-service](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-trip-matching-services.png)
+![Triển khai trip-service và matching-service](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-trip-matching-services.png)
 
-![Triển khai notification-worker và realtime-gateway](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-notification-realtime.png)
+![Triển khai notification-worker và realtime-gateway](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-notification-realtime.png)
 ### 12. ALB ingress and smoke test
 
 Hãy triển khai bảy service từ 5.9 trước. Lệnh kiểm tra HTTP 200 bên dưới chỉ thành công sau khi các service đang chạy. Payment phải chạy trước, vì trip-service gọi nó khi tạo chuyến đi. Đây là một CLI exception: Ingress là đối tượng Kubernetes, và controller ở bước 3 tạo load balancer từ nó.
@@ -707,7 +707,7 @@ kubectl apply -f iac/k8s/30-ingress.yaml
 kubectl get ingress ridenow -n ridenow
 ```
 Chạy lại lệnh thứ hai cho đến khi cột ADDRESS hiển thị một host name. Sau đó chạy smoke test:
-![Ingress đã được tạo với ALB DNS name](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-ingress-alb-dns.png)
+![Ingress đã được tạo với ALB DNS name](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-ingress-alb-dns.png)
 
 
 ```bash
@@ -722,5 +722,5 @@ Kết quả mong đợi: một host name, `HTTP 200`, và log của matching và
 
 `503` nghĩa là load balancer không có target khỏe. Chạy `kubectl get pods -n ridenow` và chờ đến khi mọi pod `Ready`. Một pod kẹt ở `0/1` thường do sai database endpoint, secret, security group hoặc Redis endpoint. Chạy `kubectl describe pod` trên pod đó để xem lý do.
 
-![Smoke test thành công - HTTP 200](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-smoke-test-success.png)
+![Smoke test thành công - HTTP 200](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-smoke-test-success.png)
 Trang tiếp theo là 5.10 Frontend. Hãy làm sau khi Ingress `ridenow` đã có địa chỉ ALB.

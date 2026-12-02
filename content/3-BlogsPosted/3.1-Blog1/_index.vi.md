@@ -34,7 +34,7 @@ Vì sao nên chọn Valkey thay vì Redis OSS trên ElastiCache?
 
 Valkey không chỉ lưu cặp key-value. Nó có nhiều cấu trúc dữ liệu, mỗi cấu trúc giải quyết một bài toán riêng. Dưới đây là năm cách nhóm mình đã dùng trong project.
 
-![Một cụm Amazon ElastiCache for Valkey, năm vai trò](/fcj-workshop-ridenow/images/3-BlogsPosted/3.1-Blog1/valkey-five-roles.png)
+![Một cụm Amazon ElastiCache for Valkey, năm vai trò](/buildrathon-workshop-ridenow/images/3-BlogsPosted/3.1-Blog1/valkey-five-roles.png)
 
 *Hình 1. Năm vai trò của Valkey trong project của nhóm.*
 
@@ -115,7 +115,7 @@ Nếu không, mặc định là **không cache**. Ví dụ, nhóm mình không c
 * **Node-based tính tiền theo giờ** ngay từ khi tạo, kể cả khi không có traffic. Nếu chỉ thực hành, hãy xoá cluster khi xong.
 * **Luôn đặt trong private subnet** và giới hạn security group theo nguồn cụ thể.
 
-![Security group riêng cho Valkey](/fcj-workshop-ridenow/images/3-BlogsPosted/3.1-Blog1/valkey-security-group.png)
+![Security group riêng cho Valkey](/buildrathon-workshop-ridenow/images/3-BlogsPosted/3.1-Blog1/valkey-security-group.png)
 
 *Hình 2. Gắn security group riêng cho Valkey (`ridenow-prod-redis-sg`), tách khỏi security group của cluster EKS.*
 * **Cân nhắc backup.** Nếu dữ liệu chỉ là trạng thái tạm có thể tạo lại, có thể tắt automatic backup để tiết kiệm. Nếu Valkey giữ dữ liệu quan trọng, hãy bật.

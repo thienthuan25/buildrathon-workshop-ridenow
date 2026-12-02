@@ -141,6 +141,6 @@ Overall, FCAJ Community Day not only strengthened my understanding of AWS techno
 
 ### Event Photos
 
-![FCAJ Community Day Group Photo](/fcj-workshop-ridenow/images/4-EventParticipated/4.1-Event1/1.png)
+![FCAJ Community Day Group Photo](/buildrathon-workshop-ridenow/images/4-EventParticipated/4.1-Event1/1.png)
 
 Special thanks to the FCAJ organizing team and all the speakers for delivering such an informative and inspiring morning!

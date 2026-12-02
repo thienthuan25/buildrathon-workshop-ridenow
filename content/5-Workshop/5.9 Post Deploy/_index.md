@@ -14,7 +14,7 @@ Verify AWS login
 
 aws sts get-caller-identity
 ```
-![AWS caller identity verification result](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-aws-caller-identity.png)
+![AWS caller identity verification result](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-aws-caller-identity.png)
 
 1. Configure Kubeconfig
 ```bash
@@ -23,7 +23,7 @@ aws eks update-kubeconfig --name ridenow-prod --region ap-southeast-1
 kubectl get svc kubernetes
 ```
 
-![Successfully connected to Kubernetes cluster](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kubectl-connect.png)
+![Successfully connected to Kubernetes cluster](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kubectl-connect.png)
 
 You are now connected to Kubernetes.
 
@@ -31,7 +31,7 @@ You are now connected to Kubernetes.
 
 CoreDNS is the internal DNS server for Kubernetes. It helps Pods find each other through Service names, for example backend.default.svc.cluster.local.
 
-![CoreDNS deployment in kube-system](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-coredns-deployment.png)
+![CoreDNS deployment in kube-system](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-coredns-deployment.png)
 
 The goal of this CoreDNS on Fargate step is to migrate CoreDNS Pods from running on EC2 to running on AWS Fargate.
 
@@ -50,9 +50,9 @@ kubectl rollout status  deployment coredns -n kube-system
 
 ```
 
-![Restart CoreDNS deployment](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-coredns-restart.png)
+![Restart CoreDNS deployment](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-coredns-restart.png)
 
-![CoreDNS Pods running on Fargate](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-coredns-fargate.png)
+![CoreDNS Pods running on Fargate](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-coredns-fargate.png)
 
 3. Install AWS Load Balancer Controller into EKS so Kubernetes can automatically create and manage AWS Application Load Balancer (ALB).
 
@@ -67,7 +67,7 @@ Install the tool
 ```bash
 helm repo add eks https://aws.github.io/eks-charts && helm repo update
 ```
-![Add Helm repo for AWS Load Balancer Controller](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-helm-add-repo.png)
+![Add Helm repo for AWS Load Balancer Controller](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-helm-add-repo.png)
 ```bash
 helm install aws-load-balancer-controller eks/aws-load-balancer-controller \
   -n kube-system \
@@ -91,7 +91,7 @@ Region	ap-southeast-1	Region in AWS Console
 
 VPC ID	vpc-07fb2f19095f49f95	VPC → Your VPCs
 
-![Install AWS Load Balancer Controller using Helm](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-alb-controller-install.png)
+![Install AWS Load Balancer Controller using Helm](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-alb-controller-install.png)
 
 You have now installed the Controller using Helm, but the Controller needs permissions to call AWS APIs to create and manage Application Load Balancer (ALB), Target Groups, Listeners and related resources.
 
@@ -116,25 +116,25 @@ curl -fsSL -o .tmp/alb-controller-iam-policy.json \
 
 Expected result: one line `controller version: v...` and the file `.tmp/alb-controller-iam-policy.json`.
 
-![Download IAM policy for ALB Controller](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-download-iam-policy.png)
+![Download IAM policy for ALB Controller](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-download-iam-policy.png)
 
 Create and attach policy in IAM console:
 
 1. Go to **IAM -> Policies -> Create policy -> JSON** tab. Paste the content of `.tmp/alb-controller-iam-policy.json`.
-![IAM Policies page](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-iam-policies-page.png)
-![Select Create policy](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-create-policy-button.png)
-![Paste JSON policy for ALB Controller](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-paste-policy-json.png)
+![IAM Policies page](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-iam-policies-page.png)
+![Select Create policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-create-policy-button.png)
+![Paste JSON policy for ALB Controller](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-paste-policy-json.png)
 
 2. Name the policy `AWSLoadBalancerControllerIAMPolicy`, then create it.
-![Name the policy](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-name-policy.png)
-![Review and create policy](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-review-create-policy.png)
+![Name the policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-name-policy.png)
+![Review and create policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-review-create-policy.png)
 3. Go to **IAM -> Roles -> `ridenow-prod-alb-controller` -> Add permissions -> Attach policies**.
 
-![Select Add permissions for Role](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-role-add-permissions.png)
-![Select Attach policies](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-attach-policies.png)
+![Select Add permissions for Role](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-role-add-permissions.png)
+![Select Attach policies](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-attach-policies.png)
 
 4. Select `AWSLoadBalancerControllerIAMPolicy`, then choose **Add permissions**.
-![Select AWSLoadBalancerControllerIAMPolicy](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-select-alb-policy.png)
+![Select AWSLoadBalancerControllerIAMPolicy](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-select-alb-policy.png)
 Then restart the controller to pick up the permissions:
 
 ```bash
@@ -144,7 +144,7 @@ kubectl get deploy -n kube-system aws-load-balancer-controller
 ```
 
 The result should show READY in the column.
-![AWS Load Balancer Controller deployment is ready](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-alb-controller-ready.png)
+![AWS Load Balancer Controller deployment is ready](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-alb-controller-ready.png)
 
 
 ### 4. External Secrets Operator
@@ -152,10 +152,10 @@ The result should show READY in the column.
 
 We need to get the ARN:
 - Open AWS KMS → Customer managed keys.
-![List of Customer managed keys in KMS](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kms-keys-list.png)
+![List of Customer managed keys in KMS](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kms-keys-list.png)
 - Select alias ridenow-prod-rds.
 - Copy the Key ARN.
-![KMS key details and ARN](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kms-key-arn.png)
+![KMS key details and ARN](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kms-key-arn.png)
 Grant KMS Decrypt permission to IAM Role
 
 Access AWS Console → IAM → Roles.
@@ -164,12 +164,12 @@ Find role:
 
 ridenow-prod-external-secrets
 
-![Find IAM Role external-secrets](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-find-external-secrets-role.png)
+![Find IAM Role external-secrets](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-find-external-secrets-role.png)
 
 Perform:
 - Select the Permissions tab.
 - Select Add permissions → Create inline policy.
-![Select Create inline policy for External Secrets](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-inline-policy.png)
+![Select Create inline policy for External Secrets](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-inline-policy.png)
 - Switch to the JSON tab.
 - Paste the following policy:
 
@@ -189,7 +189,7 @@ Perform:
 
 Replace YOUR_RDS_KMS_KEY_ARN with the ARN of the RDS KMS key.
 
-![Paste JSON policy for KMS decrypt](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kms-decrypt-policy-json.png)
+![Paste JSON policy for KMS decrypt](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-kms-decrypt-policy-json.png)
 
 Continue:
 - Select Next.
@@ -198,11 +198,11 @@ Continue:
 After this step, the External Secrets role has permission to decrypt secrets using KMS.
 
 
-![Name and create inline policy](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-create-kms-policy.png)
+![Name and create inline policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-create-kms-policy.png)
 
 After creating it, we get the ARN of the IAM Role ridenow-prod-external-secrets.
 
-![Get ARN of External Secrets Role](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-role-arn.png)
+![Get ARN of External Secrets Role](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-role-arn.png)
 
 
 This is a CLI exception: the operator is released as a Helm chart.
@@ -226,7 +226,7 @@ serviceAccount.annotations."eks\.amazonaws\.com/role-arn"="$EXTERNAL_SECRETS_ROL
 Expected result: three `Running` pods and `external-secrets.io` CRDs listed.
 
 
-![External Secrets Pods and CRDs](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-pods.png)
+![External Secrets Pods and CRDs](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-pods.png)
 
 ### 5. Namespace
 
@@ -239,7 +239,7 @@ kubectl get namespace ridenow
 
 Expected result: namespace `ridenow` with `Active` status.
 
-![Namespace ridenow has been created](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-namespace-ridenow.png)
+![Namespace ridenow has been created](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-namespace-ridenow.png)
 ### 6. Pod networking (per-pod security groups)
 
 Step 1: Create six Security Groups
@@ -247,7 +247,7 @@ Step 1: Create six Security Groups
 Access:
 
 EC2 → Security Groups → Create security group
-![Security Groups page in EC2](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-security-groups-page.png)
+![Security Groups page in EC2](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-security-groups-page.png)
 
 Create six groups sequentially:
 
@@ -271,15 +271,15 @@ Common configuration:
 - Outbound rules: keep default All traffic.
 - Tags: Name = corresponding Security Group name.
 
-![Create Security Group for service](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-create-service-sg.png)
-![Review created Security Group](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-service-sg-created.png)
+![Create Security Group for service](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-create-service-sg.png)
+![Review created Security Group](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-service-sg-created.png)
 Step 2: Allow Database Access
 
 Access:
 
 EC2 → Security Groups → ridenow-prod-db-sg → Inbound rules → Edit inbound rules
-![Select database Security Group](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-select-db-sg.png)
-![Edit Inbound rules of database SG](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-edit-db-inbound-rules.png)
+![Select database Security Group](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-select-db-sg.png)
+![Edit Inbound rules of database SG](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-edit-db-inbound-rules.png)
 Add six rules:
 Type	Port	Source
 PostgreSQL	5432	user-service SG
@@ -291,8 +291,8 @@ PostgreSQL	5432	notification-service SG
 
 Note: Source must select the corresponding Security Group, do not enter IP address.
 
-![Add Inbound rules for database](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-add-db-inbound-rules.png)
-![Save updated Inbound rules](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-save-db-rules.png)
+![Add Inbound rules for database](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-add-db-inbound-rules.png)
+![Save updated Inbound rules](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-save-db-rules.png)
 This is a CLI exception: `SecurityGroupPolicy` is a Kubernetes object. This block reads six group IDs and applies the policies. `EKS_CLUSTER_SG_ID` remains on all pods because DNS and Redis need it:
 
 Replace VPC_ID with your actual VPC
@@ -372,7 +372,7 @@ kubectl get securitygrouppolicy -n ridenow
 ```
 Expected result: six lines `<name> -> sg-...` and six lines `SecurityGroupPolicy`.
 
-![SecurityGroupPolicy created for services](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-security-group-policies.png)
+![SecurityGroupPolicy created for services](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-security-group-policies.png)
 
 ### 7. Fargate log router
 
@@ -406,10 +406,10 @@ EOF
 ```
 
 Expected result: `namespace/aws-observability created` and `configmap/aws-logging created`.
-![Create namespace and ConfigMap for Fargate logging](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-fargate-logging-config.png)
+![Create namespace and ConfigMap for Fargate logging](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-fargate-logging-config.png)
 
 ### 8. Database secrets (ExternalSecrets)
-![Get ARN of RDS secrets from Secrets Manager](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-rds-secrets-arn.png)
+![Get ARN of RDS secrets from Secrets Manager](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-rds-secrets-arn.png)
 
 ```bash
 export ENV=prod
@@ -449,7 +449,7 @@ Expected result: six lines with `SecretSynced` and READY `True`. If a line shows
 ```bash
 kubectl logs -n external-secrets deploy/external-secrets --tail=50 | grep -i "error\|denied"
 ```
-![ExternalSecret successfully synced](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-synced.png)
+![ExternalSecret successfully synced](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-external-secrets-synced.png)
 
 ### 9. Build and push images
 ``` bash
@@ -472,7 +472,7 @@ for ROLE in alb-controller external-secrets trip-service payment-service matchin
 done
 
 ```
-![Check Trust Policy of IAM Roles](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-check-trust-policies.png)
+![Check Trust Policy of IAM Roles](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-check-trust-policies.png)
 
 If you have already pushed images in section 5.5 with the same `IMAGE_TAG`, skip this step. If not, run this command block when Docker is running:
 
@@ -499,7 +499,7 @@ done
 ```
 
 Expected result: `Login Succeeded`, followed by seven successful pushes.
-![Build and push Docker images to ECR](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-docker-push-images.png)
+![Build and push Docker images to ECR](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-docker-push-images.png)
 
 ### 10. Set workload variables
 
@@ -640,7 +640,7 @@ else
   echo "SUCCESS: All workload variables are ready."
   echo "SUBST has been created."
 fi
-![Verify and set environment variables](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-workload-variables.png)
+![Verify and set environment variables](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-workload-variables.png)
 
 ```
 ```bash
@@ -693,12 +693,12 @@ done
 ```
 
 Expected result: seven lines `deployment "<service>" successfully rolled out`. If a rollout fails, run `kubectl describe pod -n ridenow -l app=<service>` and `kubectl logs -n ridenow deployment/<service> --tail=50`. Timeout to PostgreSQL or Redis means missing inbound rules in steps 1 and 2, or missing pod networking in section 5.8.
-![Deploy payment-service](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-payment-service.png)
-![Deploy user-service and driver-service](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-user-driver-services.png)
+![Deploy payment-service](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-payment-service.png)
+![Deploy user-service and driver-service](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-user-driver-services.png)
 
-![Deploy trip-service and matching-service](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-trip-matching-services.png)
+![Deploy trip-service and matching-service](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-trip-matching-services.png)
 
-![Deploy notification-worker and realtime-gateway](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-notification-realtime.png)
+![Deploy notification-worker and realtime-gateway](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-deploy-notification-realtime.png)
 ### 12. ALB ingress and smoke test
 
 Deploy the seven services from 5.9 first. The HTTP 200 check command below only succeeds after the services are running. Payment must run first, because trip-service calls it when creating trips. This is a CLI exception: Ingress is a Kubernetes object, and the controller in step 3 creates the load balancer from it.
@@ -708,7 +708,7 @@ kubectl apply -f iac/k8s/30-ingress.yaml
 kubectl get ingress ridenow -n ridenow
 ```
 Rerun the second command until the ADDRESS column shows a host name. Then run the smoke test:
-![Ingress created with ALB DNS name](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-ingress-alb-dns.png)
+![Ingress created with ALB DNS name](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-ingress-alb-dns.png)
 
 
 ```bash
@@ -723,5 +723,5 @@ Expected result: a host name, `HTTP 200`, and logs from matching and notificatio
 
 `503` means the load balancer has no healthy targets. Run `kubectl get pods -n ridenow` and wait until all pods are `Ready`. A pod stuck at `0/1` is usually due to incorrect database endpoint, secret, security group, or Redis endpoint. Run `kubectl describe pod` on that pod to see the reason.
 
-![Smoke test successful - HTTP 200](/fcj-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-smoke-test-success.png)
+![Smoke test successful - HTTP 200](/buildrathon-workshop-ridenow/images/5-Workshop/5.9-PostDeploy/5.9-smoke-test-success.png)
 The next page is 5.10 Frontend. Do this after Ingress `ridenow` has an ALB address.

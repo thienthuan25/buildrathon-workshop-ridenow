@@ -185,4 +185,4 @@ Looking forward to seeing all Builders on the next journey ahead! 🚀
 
 ### Event Photos
 
-![AWS Student Community Day Vietnam 2026](/fcj-workshop-ridenow/images/4-EventParticipated/4.3-Event3/1.png)
+![AWS Student Community Day Vietnam 2026](/buildrathon-workshop-ridenow/images/4-EventParticipated/4.3-Event3/1.png)

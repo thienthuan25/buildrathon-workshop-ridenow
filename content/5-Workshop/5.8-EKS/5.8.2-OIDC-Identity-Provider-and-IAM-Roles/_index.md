@@ -24,11 +24,11 @@ First, we need to retrieve the OIDC Issuer URL of the `ridenow-prod` cluster:
 - Select the `ridenow-prod` cluster in the `ap-southeast-1` region.
 
 
-![EKS Clusters List](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-eks-cluster-list.png)
+![EKS Clusters List](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-eks-cluster-list.png)
 
 - In the **Overview** tab, find the **OpenID Connect provider URL** section
 
-![OpenID Connect provider URL in EKS](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-eks-oidc-url.png)
+![OpenID Connect provider URL in EKS](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-eks-oidc-url.png)
 The OIDC Issuer URL has the format:
 
 ```text
@@ -40,7 +40,7 @@ Copy this URL to use in the next step.
 
 - Navigate to **AWS Console → IAM → Identity providers → Add provider**.
 
-![Identity providers page in IAM](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-iam-identity-providers.png)
+![Identity providers page in IAM](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-iam-identity-providers.png)
 
 
 - Configure the following information:
@@ -49,7 +49,7 @@ Copy this URL to use in the next step.
   - **Audience:** `sts.amazonaws.com`.
 - Select **Add provider** to create the Identity Provider.
 
-![Configure OIDC Identity Provider](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-oidc-provider-config.png)
+![Configure OIDC Identity Provider](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-oidc-provider-config.png)
 
 
 After successful creation, IAM now has an OIDC Identity Provider corresponding to the EKS Cluster `ridenow-prod`. This provider will be used in the Trust Policy of IAM Roles in the IRSA configuration step.
@@ -65,7 +65,7 @@ Each IAM Role will represent a Service Account and be granted AWS access permiss
 
 Navigate to **AWS Console → IAM → Roles → Create role**.
 
-![IAM Roles page](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-iam-roles-page.png)
+![IAM Roles page](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-iam-roles-page.png)
 
 
 Configure Trusted entity:
@@ -76,11 +76,11 @@ Configure Trusted entity:
 
 Select **Next**.
 
-![Configure Trusted entity with Web identity](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-role-trusted-entity.png)
+![Configure Trusted entity with Web identity](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-role-trusted-entity.png)
 
 At the **Add permissions** step, select **Next** to continue.
 
-![Add permissions step for IAM Role](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-role-add-permissions.png)
+![Add permissions step for IAM Role](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-role-add-permissions.png)
 
 
 At the Role naming step, configure:
@@ -104,8 +104,8 @@ At the **Add permissions** step, create an Inline Policy to allow External Secre
 Select **Add permissions → Create inline policy**, switch to the **JSON** tab and enter the following policy:
 
 
-![Select Create inline policy](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-create-inline-policy.png)
-![Enter JSON for inline policy](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-inline-policy-json.png)
+![Select Create inline policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-create-inline-policy.png)
+![Enter JSON for inline policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-inline-policy-json.png)
 
 
 ```json
@@ -181,11 +181,11 @@ For example, with the Role `ridenow-prod-trip-service`, the `sub` value must be:
 system:serviceaccount:ridenow:trip-service
 ```
 
-![Select IAM Role to update Trust Policy](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-select-role-trust-policy.png)
+![Select IAM Role to update Trust Policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-select-role-trust-policy.png)
 
-![Open Trust relationships tab](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-trust-relationships-tab.png)
-![Select Edit trust policy](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-edit-trust-policy.png)
-![Update Trust Policy JSON](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-update-trust-policy-json.png)
+![Open Trust relationships tab](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-trust-relationships-tab.png)
+![Select Edit trust policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-edit-trust-policy.png)
+![Update Trust Policy JSON](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-update-trust-policy-json.png)
 
 
 ```json
@@ -221,7 +221,7 @@ payment-service	system:serviceaccount:ridenow:payment-service
 matching-service	system:serviceaccount:ridenow:matching-service
 notification-worker	system:serviceaccount:ridenow:notification-worker
 
-![Trust Policy updated](/fcj-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-trust-policy-updated.png)
+![Trust Policy updated](/buildrathon-workshop-ridenow/images/5-Workshop/5.8-Eks/5.8.2-trust-policy-updated.png)
 
 
 **Note:** The OIDC Provider, Audience, and Service Account in the Trust Policy must match exactly. If configured incorrectly, Pods will not be able to use the IAM Role through IRSA.

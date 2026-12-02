@@ -17,56 +17,56 @@ Mở AWS console ở Region Asia Pacific (Singapore) `ap-southeast-1`. Tạo cá
 **Tạo bucket**
 
 1. Vào **S3 -> Buckets -> Create bucket**.
-![Giao diện S3 console](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-buckets-console.png)
-![Nút Create bucket](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-create-bucket-button.png)
+![Giao diện S3 console](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-buckets-console.png)
+![Nút Create bucket](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-create-bucket-button.png)
 2. Đặt **Bucket type** là `General purpose`.
 3. Đặt **Bucket name** là giá trị của `BUCKET` (chạy `echo "$BUCKET"` để in ra).
 4. Đặt **AWS Region** là `Asia Pacific (Singapore) ap-southeast-1`.
 5. Ở **Object Ownership**, chọn `ACLs disabled (recommended)`.
-![Cấu hình Object Ownership](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-object-ownership.png)
+![Cấu hình Object Ownership](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-object-ownership.png)
 6. Ở **Block Public Access settings for this bucket**, đánh dấu **Block all public access** (bật cả bốn ô).
 7. Đặt **Bucket Versioning** là `Enable`.
-![Cài đặt Block Public Access và Bucket Versioning](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-versioning-settings.png)
+![Cài đặt Block Public Access và Bucket Versioning](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-versioning-settings.png)
 8. Ở **Default encryption**, chọn `Server-side encryption with Amazon S3 managed keys (SSE-S3)`. Giữ nguyên **Bucket Key**.
-![Cấu hình Default encryption](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-encryption-settings.png)
+![Cấu hình Default encryption](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-encryption-settings.png)
 9.  Chọn **Create bucket**.  
-![Nút Create bucket](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-create-bucket-final.png)
+![Nút Create bucket](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-create-bucket-final.png)
 **Thêm lifecycle rule**
 
 1. Mở bucket, chọn tab **Management** -> **Lifecycle rules** -> **Create lifecycle rule**.
-![Tab Management và Lifecycle rules](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-lifecycle-rules.png)
+![Tab Management và Lifecycle rules](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-lifecycle-rules.png)
 2. Đặt **Lifecycle rule name** là `expire-old-versions`.
 
 3. Ở **Choose a rule scope**, chọn **Apply to all objects in the bucket**.
 4. Đánh dấu **I acknowledge that this rule will apply to all objects in the bucket**.
 5. Ở **Lifecycle rule actions**, đánh dấu **Permanently delete noncurrent versions of objects**.
-![Cấu hình Lifecycle rule actions](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-lifecycle-actions.png)
+![Cấu hình Lifecycle rule actions](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-lifecycle-actions.png)
 6. Đặt **Days after objects become noncurrent** là `30`.
-![Cài đặt số ngày xóa phiên bản cũ](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-lifecycle-days.png)
+![Cài đặt số ngày xóa phiên bản cũ](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-lifecycle-days.png)
 7. Chọn **Create rule**.
-![Nút Create rule](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-create-rule.png)
+![Nút Create rule](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-create-rule.png)
 
 ### 2. Origin access control (`OriginAccessControl`)
 
 1. Vào **CloudFront -> Security -> Origin access -> Create control setting**.
-![Giao diện CloudFront Origin access control](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origin-access-control.png)
+![Giao diện CloudFront Origin access control](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origin-access-control.png)
 2. Đặt **Name** là `ridenow-prod-frontend-oac`.
 3. Để trống **Description**.
 4. Đặt **Origin type** là `S3`.
 5. Đặt **Signing behavior** là `Sign requests (recommended)`.
-![Cấu hình Origin access control](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-oac-signing.png)
+![Cấu hình Origin access control](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-oac-signing.png)
 6. Chọn **Create**.
-![Nút Create origin access control](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-oac-create.png)
+![Nút Create origin access control](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-oac-create.png)
 ### 3. SPA rewrite function (`SpaRewriteFunction`)
 
 1. Vào **CloudFront -> Functions -> Create function**.
-![Giao diện CloudFront Functions](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-functions-console.png)
+![Giao diện CloudFront Functions](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-functions-console.png)
 2. Đặt **Name** là `ridenow-prod-spa-rewrite`.
 3. Đặt **Description** là `Rewrite extensionless paths to /index.html for the SPA router`.
 4. Đặt **Runtime** là `cloudfront-js-2.0`.
-![Cấu hình CloudFront Function](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-runtime.png)
+![Cấu hình CloudFront Function](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-runtime.png)
 5. Chọn **Create function**.
-![Nút Create function](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-function.png)
+![Nút Create function](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-function.png)
 6. Ở tab **Build**, trong **Function code**, chọn tất cả, xóa, rồi dán đoạn mã bên dưới.
 ```javascript
 function handler(event) {
@@ -78,49 +78,49 @@ function handler(event) {
   return request;
 }
 ```
-![Nhập mã JavaScript cho function](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-code.png)
+![Nhập mã JavaScript cho function](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-code.png)
 1. Chọn **Save changes**.
-![Nút Save changes](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-save.png)
+![Nút Save changes](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-save.png)
 
 2. Mở tab **Publish** và chọn **Publish function**. Distribution chỉ dùng được function sau khi bạn publish nó.
 
-![Tab Publish](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-publish-tab.png)
-![Nút Publish function](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-publish-button.png)
+![Tab Publish](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-publish-tab.png)
+![Nút Publish function](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-publish-button.png)
 ### 4. CloudFront distribution (`Distribution`)
 
 **Tạo distribution**
 
 1. Vào **CloudFront -> Distributions -> Create distribution**.
-  ![Giao diện CloudFront Distributions](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-distributions-console.png) 
-  ![Nút Create distribution](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-distribution-button.png)
+  ![Giao diện CloudFront Distributions](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-distributions-console.png) 
+  ![Nút Create distribution](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-distribution-button.png)
 4. Đặt **Distribution name** là `ridenow-prod-frontend-cdn`.
 5. Đặt **Distribution type** là `Single website or app`, rồi chọn **Next**.
-![Cấu hình Distribution type](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-distribution-type.png)
+![Cấu hình Distribution type](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-distribution-type.png)
 6. Đặt **Origin type** là `Amazon S3`.
 7. Ở **S3 origin**, chọn **Browse S3** và chọn bucket frontend của bạn (chọn bucket, không chọn website endpoint).
 8. Ở **Origin settings**, giữ `Use recommended origin settings`. Wizard tự tạo một origin access control cho bạn. Chọn **Next**.
-![Cấu hình S3 origin](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-s3-origin-settings.png)
+![Cấu hình S3 origin](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-s3-origin-settings.png)
 9.  Ở **Enable security**, không bật AWS WAF protections. Chọn **Next**.
-![Trang Enable security protections](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-waf-security.png)
-![Nút Next sau Enable security](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-security-next.png)
+![Trang Enable security protections](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-waf-security.png)
+![Nút Next sau Enable security](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-security-next.png)
 10. Ở trang xem lại, chọn **Create distribution**.
-![Trang review và nút Create distribution](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-distribution-review.png)
+![Trang review và nút Create distribution](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-distribution-review.png)
 Wizard tạo origin access control riêng và có thể ghi đè bucket policy. Bạn sửa cả hai ở dưới. Distribution cần 5 đến 10 phút để triển khai, và bạn có thể sửa nó trong lúc chờ.
 
 **Sửa S3 origin**
 
 1. Mở distribution, chọn tab **Origins**. Chọn S3 origin và chọn **Edit**.
-![Tab Origins và nút Edit](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origins-tab.png)
+![Tab Origins và nút Edit](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origins-tab.png)
 2. Đặt **Name** là `site`.
 3. Đặt **Origin access** là `Origin access control settings (recommended)`.
 4. Đặt **Origin access control** là `ridenow-prod-frontend-oac` (từ bước 2).
-![Cấu hình Origin access control](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origin-access-settings.png)
+![Cấu hình Origin access control](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origin-access-settings.png)
 5. Chọn **Save changes**.
-![Nút Save changes cho origin](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origin-save.png)
+![Nút Save changes cho origin](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-origin-save.png)
 **Thêm ALB origin**
 
 1. Ở tab **Origins**, chọn **Create origin**.
-![Nút Create origin](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-origin.png)
+![Nút Create origin](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-origin.png)
 2. Đặt **Origin domain** là giá trị của `ALB_DNS_NAME` (tên DNS thuần, không có `http://`, không có đường dẫn).
 3. Đặt **Protocol** là `HTTP only`.
 4. Đặt **HTTP port** là `80`.
@@ -129,10 +129,10 @@ Wizard tạo origin access control riêng và có thể ghi đè bucket policy. 
 8. Ở **Additional settings**, đặt **Response timeout** là `60`.
 9. Đặt **Keep-alive timeout** là `60`.
 10. Chọn **Create origin**.
-5. ![Cấu hình ALB origin backend](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-alb-origin-config.png)
+5. ![Cấu hình ALB origin backend](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-alb-origin-config.png)
 
 **Sửa default behavior**
-![Tab Behaviors](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-behaviors-tab.png)
+![Tab Behaviors](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-behaviors-tab.png)
 1. Mở tab **Behaviors**, chọn **Default (*)** và chọn **Edit**.
 2. Đặt **Origin and origin groups** là `site`.
 3. Đặt **Compress objects automatically** là `Yes`.
@@ -143,14 +143,14 @@ Wizard tạo origin access control riêng và có thể ghi đè bucket policy. 
 8. Để trống **Origin request policy**.
 9.  Ở **Function associations**, đặt **Viewer request** với **Function type** là `CloudFront Functions` và **Function ARN / name** là `ridenow-prod-spa-rewrite`.
 10. Để trống mọi function association còn lại.
-![Cấu hình default behavior](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-default-behavior-config.png)
-![Cấu hình Function associations](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-associations.png)
+![Cấu hình default behavior](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-default-behavior-config.png)
+![Cấu hình Function associations](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-function-associations.png)
 11. Chọn **Save changes**.
 
 **Tạo behavior `/api/*`**
 
 1. Ở tab **Behaviors**, chọn **Create behavior**.
-![Nút Create behavior](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-behavior.png)
+![Nút Create behavior](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-create-behavior.png)
 2. Đặt **Path pattern** là `/api/*`.
 3. Đặt **Origin and origin groups** là `backend`.
 4. Đặt **Compress objects automatically** là `No`.
@@ -161,12 +161,12 @@ Wizard tạo origin access control riêng và có thể ghi đè bucket policy. 
 9.  Đặt **Origin request policy** là `AllViewerExceptHostHeader` (Managed).
 10. Để trống **Function associations**.
 11. Chọn **Create behavior**.
-![Cấu hình behavior cho /api/*](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-api-behavior-config.png)
+![Cấu hình behavior cho /api/*](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-api-behavior-config.png)
 **Tạo behavior `/live*`** (server-sent events từ `realtime-gateway`)
 
 1. Ở tab **Behaviors**, chọn **Create behavior**.
 2. Đặt **Path pattern** là `/live*`.
-![Form tạo behavior cho /live*](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-live-behavior-pattern.png)
+![Form tạo behavior cho /live*](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-live-behavior-pattern.png)
 3. Đặt **Origin and origin groups** là `backend`.
 4. Đặt **Compress objects automatically** là `No`.
 5. Đặt **Viewer protocol policy** là `Redirect HTTP to HTTPS`.
@@ -177,21 +177,21 @@ Wizard tạo origin access control riêng và có thể ghi đè bucket policy. 
 10. Để trống **Function associations**.
 11. Chọn **Create behavior**.
 12. Kiểm tra thứ tự trong danh sách **Behaviors**: `/api/*` đầu tiên, `/live*` thứ hai, **Default (*)** cuối cùng.
-![Danh sách behaviors với thứ tự đúng](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-behaviors-order.png)
+![Danh sách behaviors với thứ tự đúng](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-behaviors-order.png)
 **Sửa general settings**
 
 1. Mở tab **General**, chọn **Settings -> Edit**.
-![Tab General và Settings](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-general-settings.png)
+![Tab General và Settings](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-general-settings.png)
 2. Đặt **Description** là `RideNow prod frontend`.
 3. Đặt **Price class** là `Use only North America and Europe`.
 4. Đặt **Supported HTTP versions** là `HTTP/2` và `HTTP/3` (đánh dấu cả hai).
-![Cấu hình Price class và HTTP versions](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-price-class-http.png)
+![Cấu hình Price class và HTTP versions](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-price-class-http.png)
 5. Đặt **IPv6** là `On`.
 6. Đặt **Default root object** là `index.html`.
 7. Đặt **Standard logging** là `Off`.
 8. Để trống **AWS WAF web ACL**.
 9.  Đặt **Distribution state** là `Enabled`.
-![Cấu hình logging và distribution state](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-logging-state.png)
+![Cấu hình logging và distribution state](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/cloudfront-logging-state.png)
 10. Chọn **Save changes**.
 11. Để trống tab **Error pages**, vì function đã xử lý các route của single-page app.
 Bây giờ hãy tra ID và domain name của distribution. Các bước sau dùng chúng:
@@ -252,13 +252,13 @@ EOF
 ```
 
 1. Vào **S3 -> Buckets** và mở bucket frontend của bạn.
-![Danh sách S3 buckets](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-list.png)
+![Danh sách S3 buckets](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-list.png)
 2. Mở tab **Permissions**, chọn **Bucket policy -> Edit**.
-![Tab Permissions và Bucket policy](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-policy-edit.png)
+![Tab Permissions và Bucket policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-policy-edit.png)
 3. Chọn tất cả, xóa, rồi dán JSON mà khối lệnh vừa in.
-![Form chỉnh sửa Bucket policy](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-policy-json.png)
+![Form chỉnh sửa Bucket policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-policy-json.png)
 4. Chọn **Save changes**.
-![Nút Save changes cho bucket policy](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-policy-save.png)
+![Nút Save changes cho bucket policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/s3-bucket-policy-save.png)
 ### 6. GitHub OIDC provider (tùy chọn, chỉ khi xuất bản bằng GitHub)
 
 Kiểm tra provider đã có trong tài khoản chưa:
@@ -270,13 +270,13 @@ aws iam list-open-id-connect-providers --query "OpenIDConnectProviderList[?conta
 Kết quả mong đợi: một ARN nếu provider đã tồn tại, hoặc một dòng trống nếu chưa. Nếu có ARN, hãy chuyển sang bước 7. Nếu không, hãy tạo provider:
 
 1. Vào **IAM -> Identity providers -> Add provider**.
-![Giao diện IAM Identity providers](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-identity-providers.png)
+![Giao diện IAM Identity providers](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-identity-providers.png)
 2. Đặt **Provider type** là `OpenID Connect`.
 3. Đặt **Provider URL** là `https://token.actions.githubusercontent.com`. Chọn **Get thumbprint** nếu có hiện.
 4. Đặt **Audience** là `sts.amazonaws.com`.
-![Cấu hình OIDC provider](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-oidc-configuration.png)
+![Cấu hình OIDC provider](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-oidc-configuration.png)
 5. Chọn **Add provider**.
-![Nút Add provider](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-add-provider.png)
+![Nút Add provider](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-add-provider.png)
 ### 7. Deploy role (`DeployRole`, tùy chọn)
 
 Hãy sao chép `<GITHUB_REPO>` từ địa chỉ repository GitHub của bạn (xem Set variables) trước khi chạy khối lệnh tiếp theo. Trust policy chỉ cho phép các job của repository đó chạy trong GitHub Environment `prod`. In cả hai policy:
@@ -334,34 +334,34 @@ Tài liệu đầu tiên là trust policy, tài liệu thứ hai là permissions
 **Tạo role**
 
 1. Vào **IAM -> Roles -> Create role**.
-![Giao diện IAM Roles](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-roles-console.png)
+![Giao diện IAM Roles](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-roles-console.png)
 2. Đặt **Trusted entity type** là `Custom trust policy`.
 3. Dán tài liệu đầu tiên (trust policy). Chọn **Next**.
-![Nhập Custom trust policy](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-custom-trust-policy.png)
+![Nhập Custom trust policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-custom-trust-policy.png)
 4. Ở **Add permissions**, không chọn gì. Chọn **Next**.
-![Trang Add permissions](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-add-permissions.png)
+![Trang Add permissions](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-add-permissions.png)
 5. Đặt **Role name** là `ridenow-prod-frontend-deploy`.
 6. Đặt **Description** là `Assumed by GitHub Actions (OIDC) to publish the RideNow frontend.`
-![Cấu hình Role name và Description](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-role-name-description.png)
+![Cấu hình Role name và Description](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-role-name-description.png)
 7. Chọn **Create role**.
-![Nút Create role](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-create-role.png)
+![Nút Create role](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-create-role.png)
 **Thêm inline policy**
 
 1. Mở role, chọn tab **Permissions** -> **Add permissions -> Create inline policy** -> **JSON**.
-![Tab Permissions của role](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-role-permissions-tab.png)
-![Menu Add permissions và Create inline policy](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-create-inline-policy.png)
+![Tab Permissions của role](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-role-permissions-tab.png)
+![Menu Add permissions và Create inline policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-create-inline-policy.png)
 2. Dán tài liệu thứ hai (permissions policy). Chọn **Next**.
-![Nhập JSON cho inline policy](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-inline-policy-json.png)
+![Nhập JSON cho inline policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-inline-policy-json.png)
 3. Đặt **Policy name** là `publish-frontend`.
 
 4. Chọn **Create policy**.
-![Đặt tên policy và nút Create policy](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-policy-name-create.png)
+![Đặt tên policy và nút Create policy](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-policy-name-create.png)
 **Đặt thời lượng phiên**
 
 1. Ở **Summary** của role, chọn **Maximum session duration -> Edit**.
-![Summary của role và Maximum session duration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-role-session-duration.png)
+![Summary của role và Maximum session duration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-role-session-duration.png)
 2. Đặt là `1 hour`.
-![Cài đặt Maximum session duration](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-session-duration-edit.png)
+![Cài đặt Maximum session duration](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/iam-session-duration-edit.png)
 3. Chọn **Save changes**.
 
 ## Values to record
@@ -478,6 +478,6 @@ Kết quả mong đợi: `HTTP 200` cho website, `HTTP 200` cho `/api/drivers`, 
 - `HTTP 000` nghĩa là distribution vẫn đang triển khai. Hãy chờ vài phút.
 - `502` hoặc `504` ở `/api/drivers` nghĩa là CloudFront không tới được ALB. Mở distribution, chọn **Origins**, sửa `backend` và đặt **Origin domain** là `ALB_DNS_NAME` hiện tại.
 - Trang hiện phiên bản cũ nghĩa là cache vẫn giữ `index.html` trước đó. Hãy chờ invalidation hoàn tất.
-![Kết quả kiểm tra website](/fcj-workshop-ridenow/images/5-Workshop/5.10-Frontend/website-verification-result.png)
+![Kết quả kiểm tra website](/buildrathon-workshop-ridenow/images/5-Workshop/5.10-Frontend/website-verification-result.png)
 
 Trang tiếp theo là 5.11 Cleanup.

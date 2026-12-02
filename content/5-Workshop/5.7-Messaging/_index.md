@@ -36,7 +36,7 @@ Open the AWS console and choose the region **Asia Pacific (Singapore)** `ap-sout
 
 **1.** Open **Amazon SNS**, choose **Topics** in the left menu, and then choose **Create topic**.
 
-![SNS](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/01-01-sns-topics-list.png)
+![SNS](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/01-01-sns-topics-list.png)
 
 **2.** Fill in the form as follows:
 
@@ -45,13 +45,13 @@ Open the AWS console and choose the region **Asia Pacific (Singapore)** `ap-sout
 - **Encryption**: leave it **off**
 - **Access policy**: keep the default
 
-![SNS](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/01-02-sns-create-form_1.png)
+![SNS](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/01-02-sns-create-form_1.png)
 
 We choose `Standard` because the consumers do not need strict ordering, and they need high throughput. Encryption must stay off, because the default key `aws/sns` does not allow SNS to send messages to SQS. If you turn it on, the queues receive nothing, and the console shows no error.
 
 **3.** Choose **Create topic**. The detail page shows the **ARN**, which looks like `arn:aws:sns:ap-southeast-1:123456789012:ridenow-prod-events`.
 
-![SNS](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/01-03-sns-topic-created.png)
+![SNS](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/01-03-sns-topic-created.png)
 
 ### 2. Create three dead-letter queues
 
@@ -59,7 +59,7 @@ We create the DLQs first, because in step 3 each work queue must pick its DLQ fr
 
 **1.** Open **Amazon SQS**, choose **Queues**, and then choose **Create queue**.
 
-![SQS](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-01-sqs-queues-list.png)
+![SQS](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-01-sqs-queues-list.png)
 
 **2.** Fill in **Details** and **Configuration**:
 
@@ -68,7 +68,7 @@ We create the DLQs first, because in step 3 each work queue must pick its DLQ fr
 - **Visibility timeout**: `30` **Seconds** (default)
 - **Message retention period**: `14` **Days**
 
-![DLQ](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-02-dlq-notifications.png)
+![DLQ](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-02-dlq-notifications.png)
 
 By default, SQS keeps messages for only 4 days. For a DLQ, we increase this to the maximum of 14 days, so we have enough time to investigate the failed messages before they are deleted.
 
@@ -76,18 +76,18 @@ By default, SQS keeps messages for only 4 days. For a DLQ, we increase this to t
 
 **3.** In **Encryption**, set **Server-side encryption** to `Enabled` and **Encryption key type** to `Amazon SQS key (SSE-SQS)`.
 
-![DLQ](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-03-dlq-encryption.png)
+![DLQ](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-03-dlq-encryption.png)
 
 SSE-SQS encrypts the messages at rest with a key that SQS manages. It costs nothing extra and needs no KMS permissions.
 
 **4.** Keep **Access policy** as `Basic`, set **Dead-letter queue** to `Disabled`, and then choose **Create queue**. A DLQ does not need another DLQ.
 
-![DLQ](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-04-dlq-created_1.png)
-![DLQ](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-04-dlq-created_2.png)
+![DLQ](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-04-dlq-created_1.png)
+![DLQ](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-04-dlq-created_2.png)
 
 **5.** Repeat steps 1 to 4 two more times, with the names `ridenow-prod-matching-dlq` and `ridenow-prod-payment-dlq`. The **Queues** list now shows three DLQs:
 
-![DLQ](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-05-dlq-list.png)
+![DLQ](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/02-05-dlq-list.png)
 
 ### 3. Create three work queues
 
@@ -100,7 +100,7 @@ Work queues are where the services read the events. Each queue needs an **access
 - **Visibility timeout**: `1` **Minutes**
 - **Message retention period**: `4` **Days** (default)
 
-![queue](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-01-queue-configuration.png)
+![queue](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-01-queue-configuration.png)
 
 A visibility timeout of 60 seconds is the time that a message stays hidden from the other consumers while one consumer processes it. If the consumer does not finish in 60 seconds, the message becomes visible again and SQS tries it again.
 
@@ -124,19 +124,19 @@ A visibility timeout of 60 seconds is the time that a message stays hidden from 
 }
 ```
 
-![queue](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-02-queue-access-policy.png)
+![queue](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-02-queue-access-policy.png)
 
 > **Note:** the `Resource` line in the policy must end with the exact name of the queue that you are creating. If you paste the policy of another queue, the console still creates the queue and shows no error, but SNS cannot send messages to this queue.
 
 **4.** In **Dead-letter queue**, set it to `Enabled`, choose `ridenow-prod-matching-dlq` in **Choose queue**, and set **Maximum receives** to `5`.
 
-![queue](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-03-queue-dlq-setting.png)
+![queue](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-03-queue-dlq-setting.png)
 
 With this setting, if a message is received 5 times and is still not deleted (that is, it failed 5 times), SQS automatically moves it to `ridenow-prod-matching-dlq`.
 
 **5.** Choose **Create queue**.
 
-![queue](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-04-queue-created.png)
+![queue](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-04-queue-created.png)
 
 **6.** Repeat step 2 to step 6 for the other two queues. Each queue uses its own policy and its own DLQ:
 
@@ -147,7 +147,7 @@ With this setting, if a message is received 5 times and is still not deleted (th
 
 The **Queues** list now shows all six queues:
 
-![queue](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-05-queue-list.png)
+![queue](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/03-05-queue-list.png)
 
 ### 4. Create three subscriptions
 
@@ -163,7 +163,7 @@ done
 
 **2.** Open **Amazon SNS**, choose **Topics**, choose `ridenow-prod-events`, open the **Subscriptions** tab, and then choose **Create subscription**.
 
-![topic](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-01-topic-subscription-click-create.png)
+![topic](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-01-topic-subscription-click-create.png)
 
 **3.** Fill in the form for the **matching** subscription:
 
@@ -179,14 +179,14 @@ done
 }
 ```
 
-![topic](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-01-topic-subscriptions-settings.png)
-![topic](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-02-matching-sub-form.png)
+![topic](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-01-topic-subscriptions-settings.png)
+![topic](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-02-matching-sub-form.png)
 
 **Raw message delivery** makes the message body in SQS exactly the JSON of the event, without the SNS envelope, so the service can read it directly. **Filter policy scope** must be `Message body`, because the filter compares the `type` field in the body. If you keep the default `Message attributes`, the filter looks in the attributes (which the publisher does not send), and the queue never receives any message.
 
 **4.** Keep **Redrive policy (dead-letter queue)** off, and then choose **Create subscription**. The **Status** of the subscription must be `Confirmed`.
 
-![topic](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-03-matching-sub-created.png)
+![topic](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-03-matching-sub-created.png)
 
 **5.** Repeat step 2 to step 4 for the **payment** subscription. Set **Endpoint** to the ARN of `ridenow-prod-payment`, and use the filter below (the scope is still `Message body`):
 
@@ -200,7 +200,7 @@ done
 
 The **Subscriptions** tab now shows three rows, and all of them have the status `Confirmed`:
 
-![topic](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-04-topic-subscriptions.png)
+![topic](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/04-04-topic-subscriptions.png)
 
 If a subscription shows `Pending confirmation`, check the access policy of that queue in step 3.
 
@@ -210,7 +210,7 @@ A subnet group tells ElastiCache which subnets it can use for the Valkey nodes. 
 
 **1.** Open **Amazon ElastiCache**, choose **Subnet groups**, and then choose **Create subnet group**.
 
-![subnet](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/05-01-subnet-groups-list.png)
+![subnet](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/05-01-subnet-groups-list.png)
 
 **2.** Fill in the form as follows:
 
@@ -219,13 +219,13 @@ A subnet group tells ElastiCache which subnets it can use for the Valkey nodes. 
 - **VPC ID**: `ridenow-prod-vpc`
 - **Selected subnets**: choose **Manage**, and keep only `ridenow-prod-private-1` (`ap-southeast-1a`) and `ridenow-prod-private-2` (`ap-southeast-1b`)
 
-![topic](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/05-02-subnet-group-form.png)
+![topic](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/05-02-subnet-group-form.png)
 
 The console may select every subnet in the VPC for you. Remove the public subnets if there are any, because Valkey must not be reachable from the internet.
 
 **3.** Choose **Create**.
 
-![topic](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/05-03-subnet-group-created.png)
+![topic](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/05-03-subnet-group-created.png)
 
 ### 6. Create the security group for Valkey
 
@@ -248,17 +248,17 @@ This security group works as a firewall for Valkey. It opens port `6379` only to
 
 Keep **Outbound rules** at the default (`All traffic`, `0.0.0.0/0`).
 
-![security](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/06-01-redis-sg-form_1.png)
+![security](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/06-01-redis-sg-form_1.png)
 
 **4.** In **Tags**, choose **Add new tag**, and set **Key** to `Name` and **Value** to `ridenow-prod-redis-sg`. The lookup block for the variables finds the security group by this tag.
 
-![security](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/06-01-redis-sg-form_2.png)
+![security](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/06-01-redis-sg-form_2.png)
 
 We use **a security group** as the source instead of a CIDR range such as `10.30.0.0/16`. In this way, only resources that have `ridenow-prod-cluster-sg` can connect, and not every machine in the VPC.
 
 **5.** Choose **Create security group**.
 
-![security](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/06-02-redis-sg-created.png)
+![security](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/06-02-redis-sg-created.png)
 
 ### 7. Create the Valkey replication group
 
@@ -266,7 +266,7 @@ We use **a security group** as the source instead of a CIDR range such as `10.30
 
 **1.** Open **Amazon ElastiCache**, choose **Valkey caches**, and then choose **Create Valkey cache**.
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-01-valkey-caches-list.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-01-valkey-caches-list.png)
 
 **2.** Choose the deployment type:
 
@@ -275,7 +275,7 @@ We use **a security group** as the source instead of a CIDR range such as `10.30
 - **Creation method**: `Cluster cache` (do not choose `Easy create`)
 - **Cluster mode**: `Disabled`
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-02-valkey-deployment-options.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-02-valkey-deployment-options.png)
 
 We turn cluster mode off because the RideNow data is small, one shard is enough, and the clients do not need to support cluster mode.
 
@@ -287,8 +287,8 @@ We turn cluster mode off because the RideNow data is small, one shard is enough,
 - **Multi-AZ**: `Enable`
 - **Auto-failover**: check that it is turned on
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-03-valkey-cluster-info.png)
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-03-valkey-cluster-settings-locations.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-03-valkey-cluster-info.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-03-valkey-cluster-settings-locations.png)
 
 Multi-AZ requires auto-failover, so the console turns on **Auto-failover** for you and may lock it. This option can be turned on only when there is at least one replica. If the option is grey and turned off, set **Number of replicas** in the next step first, and then come back to check it.
 
@@ -300,13 +300,13 @@ Multi-AZ requires auto-failover, so the console turns on **Auto-failover** for y
 - **Node type**: `cache.t4g.small`
 - **Number of replicas**: `1`
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-03-valkey-cluster-settings-cache.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-03-valkey-cluster-settings-cache.png)
 
 With one replica, we have two nodes: the primary in one Availability Zone and the replica in the other one. If the primary fails, the replica is promoted to primary automatically.
 
 **5.** In **Connectivity**, choose **Choose existing subnet group**, choose `ridenow-prod-redis-subnets`, and keep **Availability Zone placements** at `No preference`.
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-04-valkey-connectivity.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-04-valkey-connectivity.png)
 
 **6.** Fill in **Security**:
 
@@ -316,26 +316,26 @@ With one replica, we have two nodes: the primary in one Availability Zone and th
 - **Access control**: `No access control`
 - **Selected security groups**: choose **Manage**, select `ridenow-prod-redis-sg`, and clear `default`
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security.png)
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-manage.png)
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-choose.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-manage.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-choose.png)
 
 When you turn on **Encryption in transit**, every client must connect with TLS. The RideNow services are already configured for this in 5.9.
 
 **7.** In **Backup**, clear **Enable automatic backups**. The data in Valkey is temporary state that is written again all the time, so we do not need a backup. Keep the **Maintenance** section at the default.
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-backup.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-backup.png)
 
 **8.** In **Tags**, choose **Add new tag**, and set **Key** to `Environment` and **Value** to `prod`.
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-tag.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-05-valkey-security-tag.png)
 
 **9.** Review the summary page, and then choose **Create**.
 
 **10.** Wait about 10 to 15 minutes until **Status** changes from `Creating` to `Available`.
 
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-07-valkey-creating.png)
-![valkey](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-08-valkey-available.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-07-valkey-creating.png)
+![valkey](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/07-08-valkey-available.png)
 
 ### 8. Check the event flow
 
@@ -347,8 +347,8 @@ Before we move to the next section, we publish two test events to make sure that
 {"type":"trip.requested","tripId":"test-001"}
 ```
 
-![check](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/check.png)
-![check](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/check-message-body.png)
+![check](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/check.png)
+![check](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/check-message-body.png)
 
 **2.** Choose **Publish message**. Then repeat step 1 with a second event:
 
@@ -356,7 +356,7 @@ Before we move to the next section, we publish two test events to make sure that
 {"type":"trip.completed","tripId":"test-001"}
 ```
 
-![check](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/check-message-body-2.png)
+![check](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/check-message-body-2.png)
 
 **3.** Open **Amazon SQS**, choose **Queues**, and look at the **Messages available** column (choose the refresh button if the numbers do not update):
 
@@ -367,7 +367,7 @@ Before we move to the next section, we publish two test events to make sure that
 | `ridenow-prod-notifications` | `2` | it receives every event |
 | Three DLQs | `0` | no message has failed yet |
 
-![check](/fcj-workshop-ridenow/images/5-Workshop/5.7-Messaging/check-queue-message-available.png)
+![check](/buildrathon-workshop-ridenow/images/5-Workshop/5.7-Messaging/check-queue-message-available.png)
 
 This result shows that each queue receives only the type of event that its service handles. If `ridenow-prod-matching` or `ridenow-prod-payment` shows `0`, check that **Filter policy scope** is `Message body`. If all three queues show `0`, check the access policy in step 3 and the Encryption of the topic in step 1.
 
