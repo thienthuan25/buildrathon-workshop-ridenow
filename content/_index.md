@@ -8,17 +8,17 @@ chapter: false
 # Internship Report
 
 ### Student Information
-&emsp; **Full Name:** Nguyen Thi Phuong Anh
+&emsp; **Full Name:** Nguyen Thien Thuan
 
-&emsp; **Phone Number:** 0987092395
+&emsp; **Phone Number:** 0376875259
 
-&emsp; **Email:** alixblu3011@gmail.com
+&emsp; **Email:** thienthuan0205@gmail.com
 
 &emsp; **University:** Saigon University
 
 &emsp; **Major:** Information Technology
 
-&emsp; **Class:** DCT1225
+&emsp; **Class:** DCT1223
 
 &emsp; **Internship Company:** Amazon Web Services Vietnam Company Limited
 
@@ -26,7 +26,7 @@ chapter: false
 
 &emsp; **Internship Duration:** From 12/10/2026 to 05/12/2026
 
-![Phuong Anh's profile picture](/buildrathon-workshop-ridenow/images/phuonganh_avatar.jpg)
+![Thien Thuan](/buildrathon-workshop-ridenow/images/thienthuan-avatar.png)
 
 ### Report Content
 

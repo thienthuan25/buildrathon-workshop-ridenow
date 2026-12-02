@@ -7,17 +7,17 @@ chapter: false
 
 # Báo cáo thực tập
 ### Thông tin sinh viên:
-&emsp; **Họ và tên:** Nguyễn Thị Phương Anh
+&emsp; **Họ và tên:** Nguyễn Thiên Thuận
 
-&emsp; **Số điện thoại:** 0987092395
+&emsp; **Số điện thoại:** 0376875259
 
-&emsp; **Email:** alixblu3011@gmail.com
+&emsp; **Email:** thienthuan0205@gmail.com
 
 &emsp; **Trường:** Đại học Sài Gòn
 
 &emsp; **Ngành:** Công nghệ thông tin
 
-&emsp; **Lớp:** DCT1225
+&emsp; **Lớp:** DCT1223
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 
@@ -25,7 +25,7 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 12/10/2026 đến ngày 05/12/2026
 
-![Ảnh đại diện của Phương Anh](/buildrathon-workshop-ridenow/images/phuonganh_avatar.jpg)
+![Thiên Thuận](/buildrathon-workshop-ridenow/images/thienthuan-avatar.png)
 
 ### Nội dung báo cáo
 
