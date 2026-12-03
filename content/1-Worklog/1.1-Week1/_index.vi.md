@@ -8,33 +8,28 @@ pre: " <b> 1.1. </b> "
 
 ### Mục tiêu tuần 1:
 
-* Làm quen với team, các mentor và cách vận hành của kỳ thực tập.
-* Có tài khoản AWS dùng được, bật MFA, tạo IAM user và cảnh báo ngân sách để không bị bất ngờ về hóa đơn.
-* Nắm các khái niệm cốt lõi: Region, Availability Zone, VPC, IAM và việc chạy container trên AWS nghĩa là gì.
-* Cùng team bàn ý tưởng và chốt một dự án để làm trong tám tuần.
+* Họp nhóm đầu tiên, thống nhất cách làm việc chung (kênh trao đổi, repository, lịch họp) và rà lại thể lệ, lịch trình, tiêu chí đánh giá của chương trình Buildrathon.
+* Brainstorm và chốt ý tưởng dự án có thể hoàn thành trong 8 tuần và tận dụng được nhiều dịch vụ AWS.
+* Phác thảo phạm vi và các tính năng chính của dự án đã chọn.
+* Chuẩn bị môi trường làm việc chung: tài khoản AWS của nhóm, quyền truy cập và các công cụ phát triển.
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+### Các công việc cần triển khai trong tuần này:
+
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | :-: | :--- | :----------: | :-------------: | :--- |
-| 2 | - Buổi gặp đầu tiên với mentor và bốn bạn trong nhóm (Thuận, Đào, Hào, Nhi). <br> - Nghe phổ biến quy định thực tập, lịch trình đến 05/12 và cách báo cáo tiến độ. <br> - Tạo nhóm chat và repository chung của team. | 12/10/2026 | 12/10/2026 | [FCJ - Explore AWS Services](https://cloudjourney.awsstudygroup.com/1-explore/) |
-| 3 | - Tạo tài khoản AWS, bật MFA cho root user và tạo một IAM user admin để dùng hằng ngày. <br> - Thiết lập AWS Budgets và billing alarm. <br> - Đọc về Region và Availability Zone. | 13/10/2026 | 13/10/2026 | [Create Your First AWS Account](https://000001.awsstudygroup.com/) |
-| 4 | - Học căn bản về VPC: subnet, route table, internet gateway, NAT gateway. <br> - Tự bấm tạo một VPC đầu tiên trên console để xem các phần ghép với nhau thế nào. | 14/10/2026 | 14/10/2026 | [Amazon VPC User Guide](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html) |
-| 5 | - Học IAM cho đàng hoàng: user, role, policy và vì sao dùng role tốt hơn access key. <br> - Mỗi thành viên ghi ra hai, ba ý tưởng dự án. | 15/10/2026 | 15/10/2026 | [IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) |
-| 6 | - Cả nhóm brainstorm: so sánh ý tưởng theo tiêu chí "có làm xong trong tám tuần không" và "có dùng đủ nhiều dịch vụ AWS không". <br> - Chốt làm nền tảng gọi xe và đặt tên là RideNow. <br> - Thống nhất mình làm trưởng nhóm và phụ trách phần cloud. | 16/10/2026 | 16/10/2026 | |
+| 2 | - Họp nhóm đầu tiên của năm thành viên (Phương Anh, Thuận, Đào, Hào, Nhi): <br>&emsp; + Rà lại thể lệ, lịch trình 8 tuần và các mốc báo cáo <br>&emsp; + Tìm hiểu tiêu chí đánh giá sản phẩm và tài liệu cần nộp (proposal, workshop, demo) <br> - Tạo nhóm chat và thống nhất lịch họp nhóm hằng tuần. | 12/10/2026 | 12/10/2026 | |
+| 3 | - Họp nhóm brainstorm ý tưởng: <br>&emsp; + Mỗi thành viên đưa ra hai, ba ý tưởng <br>&emsp; + Phân tích ưu, nhược điểm của từng ý tưởng <br> - Tham khảo các kiến trúc tham chiếu trên AWS cho ứng dụng microservices và hệ thống hướng sự kiện. | 13/10/2026 | 13/10/2026 | - [AWS Architecture Center](https://aws.amazon.com/architecture/) |
+| 4 | - Chấm điểm các ý tưởng theo tiêu chí: <br>&emsp; + Có hoàn thành được trong 8 tuần không <br>&emsp; + Có áp dụng được nhiều dịch vụ AWS một cách hợp lý không <br>&emsp; + Có thể demo trực quan không <br> - Chốt ý tưởng nền tảng gọi xe và đặt tên **RideNow**. | 14/10/2026 | 14/10/2026 | |
+| 5 | - Phác thảo phạm vi của RideNow: <br>&emsp; + Các vai trò người dùng: hành khách, tài xế <br>&emsp; + Luồng chính: đặt chuyến, ghép tài xế, theo dõi chuyến đi theo thời gian thực, thanh toán, thông báo <br> - Liệt kê sơ bộ các nhóm dịch vụ AWS có thể dùng: container (EKS), cơ sở dữ liệu, messaging, giám sát. | 15/10/2026 | 15/10/2026 | - [Microservices on AWS](https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html) |
+| 6 | - Chuẩn bị môi trường làm việc chung: <br>&emsp; + Tham gia repository chung trên GitHub <br>&emsp; + Nhận quyền truy cập vào tài khoản AWS của nhóm, cấu hình AWS CLI với profile riêng <br>&emsp; + Cài đặt các công cụ: Docker, kubectl, Java, Node.js <br> - Họp nhóm tổng kết tuần 1 và thống nhất việc cần làm ở tuần 2. | 16/10/2026 | 16/10/2026 | - [AWS CLI User Guide](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html) |
 
-### Kết quả tuần 1:
+### Kết quả đạt được tuần 1:
 
-&emsp;◉ Thứ Hai:
-<br>&emsp;&emsp;○ Gặp mọi người, dựng repository và nhóm chat.
-
-&emsp;◉ Thứ Ba:
-<br>&emsp;&emsp;○ Tài khoản, MFA, admin user và cảnh báo ngân sách đã xong trước khi đụng tới bất kỳ dịch vụ nào khác.
-
-&emsp;◉ Thứ Tư:
-<br>&emsp;&emsp;○ Mình chỉ thật sự hiểu VPC sau khi vẽ ra giấy rồi tự dựng bằng tay một lần.
-
-&emsp;◉ Thứ Năm:
-<br>&emsp;&emsp;○ Hiểu vì sao không bao giờ để access key trong code, và điều này về sau định hình cách cả dự án xử lý thông tin xác thực.
-
-&emsp;◉ Thứ Sáu:
-<br>&emsp;&emsp;○ Nhóm chọn RideNow. Gọi xe hợp vì cần nhiều dịch vụ nói chuyện với nhau, một lý do tốt để dùng AWS cho nghiêm túc.
-<br>&emsp;&emsp;○ Mình nhận vai trò trưởng nhóm. Hơi run nên mình ghi sẵn những việc cần quyết định trong tuần sau.
+* Nắm được thể lệ, lịch trình 8 tuần, các mốc báo cáo và tiêu chí đánh giá của chương trình Buildrathon.
+* Thống nhất kênh trao đổi, repository chung và lịch họp hằng tuần của nhóm năm thành viên.
+* Cùng nhóm chốt ý tưởng dự án **RideNow**, một nền tảng gọi xe theo kiến trúc microservices:
+  * Có nhiều service giao tiếp với nhau, phù hợp để áp dụng messaging và tracing
+  * Có luồng nghiệp vụ rõ ràng, dễ demo trực quan
+  * Đủ quy mô để dùng nhiều dịch vụ AWS nhưng vẫn hoàn thành được trong 8 tuần
+* Phác thảo được phạm vi dự án: các vai trò người dùng, các luồng chính (đặt chuyến, ghép tài xế, theo dõi thời gian thực, thanh toán, thông báo) và các nhóm dịch vụ AWS dự kiến sử dụng.
+* Chuẩn bị xong môi trường làm việc: có quyền truy cập repository và tài khoản AWS của nhóm, cấu hình AWS CLI và cài đặt đủ công cụ phát triển.
