@@ -6,9 +6,9 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Đây là nhật ký công việc được ghi chép trong suốt 8 tuần, xây dựng dự án cho chương trình **Buildrathon** tại **First Cloud AI Journey**, từ ngày 12/10/2026 đến ngày 05/12/2026. Dự án tên là **RideNow** (nền tảng gọi xe theo kiến trúc microservices trên AWS) và nội dung các tuần như sau:
+Đây là nhật ký công việc được ghi chép trong suốt 8 tuần, xây dựng dự án cho chương trình **Buildrathon 2026 Session 1** tại **First Cloud AI Journey**, từ ngày 12/10/2026 đến ngày 05/12/2026. Dự án tên là **RideNow** (nền tảng gọi xe theo kiến trúc microservices trên AWS) và nội dung các tuần như sau:
 
-**Tuần 1:** [Làm quen với nhóm, tìm hiểu các dịch vụ AWS cơ bản (IAM, VPC, EC2) và chọn ý tưởng dự án](1.1-week1/)
+**Tuần 1:** [Kickoff chương trình Buildrathon, lập nhóm, brainstorm và chốt ý tưởng RideNow](1.1-week1/)
 
 **Tuần 2:** [Tìm hiểu kiến trúc microservices của RideNow, họp nhóm phân chia công việc và nhận phần Messaging & Tracing](1.2-week2/)
 
@@ -22,4 +22,4 @@ pre: " <b> 1. </b> "
 
 **Tuần 7:** [Viết workshop phần Messaging (5.7) và Tracing với X-Ray (5.12), bản tiếng Việt và tiếng Anh](1.7-week7/)
 
-**Tuần 8:** [Kiểm thử end-to-end, review và hợp nhất workshop, deploy GitHub Pages và tổng kết thực tập](1.8-week8/)
+**Tuần 8:** [Kiểm thử end-to-end, review và hợp nhất workshop, deploy GitHub Pages và tổng kết project](1.8-week8/)
