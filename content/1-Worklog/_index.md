@@ -8,7 +8,7 @@ pre: " <b> 1. </b> "
 
 This is the worklog I kept over the 8 weeks of building a project for the **Buildrathon 2026 Session 1** program at **First Cloud AI Journey**, from 12 October 2026 to 5 December 2026. The project is called **RideNow** (a ride-hailing platform built as microservices on AWS), and the weeks are as follows:
 
-**Week 1:** [Buildrathon kickoff, forming the team, brainstorming and choosing the RideNow idea](1.1-week1/)
+**Week 1:** [Team meetings, brainstorming and choosing the RideNow idea](1.1-week1/)
 
 **Week 2:** [Understanding the RideNow microservices architecture, team meetings to split the work and taking on Messaging & Tracing](1.2-week2/)
 

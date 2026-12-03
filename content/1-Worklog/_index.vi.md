@@ -8,7 +8,7 @@ pre: " <b> 1. </b> "
 
 Đây là nhật ký công việc được ghi chép trong suốt 8 tuần, xây dựng dự án cho chương trình **Buildrathon 2026 Session 1** tại **First Cloud AI Journey**, từ ngày 12/10/2026 đến ngày 05/12/2026. Dự án tên là **RideNow** (nền tảng gọi xe theo kiến trúc microservices trên AWS) và nội dung các tuần như sau:
 
-**Tuần 1:** [Kickoff chương trình Buildrathon, lập nhóm, brainstorm và chốt ý tưởng RideNow](1.1-week1/)
+**Tuần 1:** [Họp nhóm, brainstorm và chốt ý tưởng RideNow](1.1-week1/)
 
 **Tuần 2:** [Tìm hiểu kiến trúc microservices của RideNow, họp nhóm phân chia công việc và nhận phần Messaging & Tracing](1.2-week2/)
 
