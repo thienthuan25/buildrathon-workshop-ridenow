@@ -8,31 +8,30 @@ pre: " <b> 1.7. </b> "
 
 ### Week 7 Objectives:
 
-* Host the frontend on S3 and CloudFront and set up its deployment.
-* Make the environment easy to delete and rebuild.
-* Turn what I built into step-by-step console guides and hand the pieces to the team.
+* Hold a team meeting to agree on the workshop structure, the order of the modules and shared writing conventions for the whole team.
+* Get familiar with Hugo and the workshop theme to write and preview content locally.
+* Write module **5.7 Messaging & Cache: SNS, SQS and Valkey** in Vietnamese and English, as a step-by-step guide with screenshots.
+* Start writing module **5.12 Tracing with X-Ray**: build the outline and write the tracing deployment part.
+* Redo the workshop steps on the AWS account myself to make sure readers can follow them.
+
+### Tasks to be carried out this week:
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | :-: | :--- | :----------: | :-------------: | :--- |
-| 2 | - Create the private S3 bucket, origin access control and CloudFront distribution. <br> - Route `/api/*` and `/live*` to the load balancer. | 23/11/2026 | 23/11/2026 | [Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html) |
-| 3 | - Set up the publish workflow with an IAM OIDC identity provider and a trust policy scoped to the prod environment. <br> - Configure the role so publishing needs no access keys. <br> - Test a publish and a rollback. | 24/11/2026 | 24/11/2026 | [IAM OIDC identity providers](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html) |
-| 4 | - Write the teardown order and test it on a full environment. <br> - Rebuild everything from scratch to prove the steps are repeatable. | 25/11/2026 | 25/11/2026 | |
-| 5 | - Write the eight console guides, one per layer, from my CloudFormation templates. <br> - Hand out the guides: Nhi takes IAM, network and ECR, Hào takes data, Thuận takes messaging, Đào takes the EKS cluster and add-ons. | 26/11/2026 | 26/11/2026 | [AWS CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html) |
-| 6 | - Write a checking script for the guides so mistakes show up early. <br> - Answer the first questions from teammates who started their pages. | 27/11/2026 | 27/11/2026 | |
+| 2 | - Team meeting to plan the workshop: <br>&emsp; + Agree on the module list from 5.1 to 5.13 and the owner of each module <br>&emsp; + Agree on conventions: the structure of each page (Overview, steps, Values to record, Verify the result), image naming, and resource naming `ridenow-prod-...` <br>&emsp; + I took module 5.7 Messaging and 5.12 Tracing <br> - Install Hugo, clone the workshop repository and run `hugo server` to preview locally. | 23/11/2026 | 23/11/2026 | - [Hugo Documentation](https://gohugo.io/documentation/) <br> - [Hugo Theme Learn](https://learn.netlify.app/en/) |
+| 3 | - Outline module 5.7: <br>&emsp; + Overview: the SNS → SQS event flow, the role of the DLQs and Valkey <br>&emsp; + List the steps: SNS topic, three DLQs, three work queues, three subscriptions, subnet group, security group, Valkey replication group <br> - **Hands-on:** <br>&emsp; + Redo each step in the console and take a screenshot for each one | 24/11/2026 | 24/11/2026 | - [Amazon SNS](https://docs.aws.amazon.com/sns/latest/dg/welcome.html) <br> - [Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html) <br> - [Amazon ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html) |
+| 4 | - Write the Vietnamese version of module 5.7: <br>&emsp; + Step-by-step instructions with screenshots <br>&emsp; + An event flow check: publish a test event and see the message land in the right queue <br>&emsp; + A "Values to record" section (topic ARN, queue URLs, Valkey endpoint) for the later modules <br>&emsp; + A "Verify the result" section | 25/11/2026 | 25/11/2026 | |
+| 5 | - Translate module 5.7 into English, keeping the same structure and images. <br> - Rename the modules to generic terminology and renumber them with the team. <br> - Fix the image paths to match the new module names. | 26/11/2026 | 26/11/2026 | |
+| 6 | - Start module 5.12 Tracing with X-Ray: <br>&emsp; + Outline two parts: Part A deploying tracing, Part B using X-Ray in the console <br>&emsp; + Write Part A: create the IAM policy and IAM role for the ADOT Collector, deploy the collector, send a request and find the first trace <br> - Send module 5.7 to the team for review. | 27/11/2026 | 27/11/2026 | - [AWS X-Ray Developer Guide](https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html) <br> - [AWS Distro for OpenTelemetry](https://aws-otel.github.io/docs/introduction) |
 
 ### Week 7 Achievements:
 
-&emsp;◉ Monday:
-<br>&emsp;&emsp;○ The site opened through CloudFront on the first try after I fixed the origin path.
-
-&emsp;◉ Tuesday:
-<br>&emsp;&emsp;○ The publish workflow authenticates with the IAM OIDC identity provider and assumes the role scoped to the prod environment. No keys needed. I liked how clean that felt.
-
-&emsp;◉ Wednesday:
-<br>&emsp;&emsp;○ The first teardown left a load balancer behind, which blocked deleting the VPC. I fixed the order and wrote it down in bold.
-
-&emsp;◉ Thursday:
-<br>&emsp;&emsp;○ Everyone got a clear piece of the guides. Splitting by layer made it easy to say who owns what.
-
-&emsp;◉ Friday:
-<br>&emsp;&emsp;○ The script already caught a few missing names in the first drafts.
+* The team agreed on the workshop structure, the owner of each module and shared writing conventions, so all pages follow the same layout.
+* Ran the workshop locally with Hugo to preview content before pushing.
+* Finished module **5.7 Messaging & Cache: SNS, SQS and Valkey** in both Vietnamese and English:
+  * Step-by-step instructions to create the SNS topic, three DLQs, three work queues, three subscriptions and the Valkey replication group
+  * A screenshot for every step, named by the shared convention
+  * An event flow check and a list of values to record for the later modules
+* Redid the whole module on the AWS account myself, found the unclear steps and fixed them.
+* Finished the outline of module **5.12 Tracing with X-Ray** and wrote Part A: the IAM policy, the IAM role for the ADOT Collector, deploying the collector and finding the first trace.
+* Sent module 5.7 to the team for review, to be revised the following week.
