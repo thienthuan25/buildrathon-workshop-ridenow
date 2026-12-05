@@ -9,7 +9,7 @@ pre: " <b> 4.2. </b> "
 # Bài thu hoạch "Prove It Day 02: Investigate"
 
 - Thời gian: ngày 12/09/2026, gồm các phần Learn (35 phút), Keynote (25 phút), Practice (30 phút) và mini game cuối chương trình. Phần Share (20 phút) theo kế hoạch ban đầu đã bị lược bỏ do chương trình bị trễ so với timeline.
-- Hình thức: trực tiếp tại TP. Hồ Chí Minh (Hà Nội và Đà Nẵng tham gia online).
+- Địa điểm: tổ chức trực tiếp tại Tầng 26, Tòa nhà Bitexco, đường Hải Triều, Phường Sài Gòn, TP. Hồ Chí Minh (Hà Nội và Đà Nẵng tham gia online).
 - Đơn vị tổ chức: **CloudThinker** phối hợp cùng **First Cloud AI Journey (FCAJ)**.
 
 ### Mục Đích Của Sự Kiện

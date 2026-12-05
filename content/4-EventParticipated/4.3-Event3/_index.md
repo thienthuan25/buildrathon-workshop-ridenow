@@ -9,7 +9,7 @@ pre: " <b> 4.3. </b> "
 # Report on "Prove It Day 03: Prove It Arena"
 
 - Date: 19/09/2026, about 150 minutes long.
-- Format: in person in Ho Chi Minh City (Hanoi and Da Nang joined online).
+- Location: held in person on the 26th Floor, Bitexco Tower, Hai Trieu Street, Saigon Ward, Ho Chi Minh City (Hanoi and Da Nang joined online).
 - Organizers: **CloudThinker** together with **First Cloud AI Journey (FCAJ)**.
 - Team result: **2nd Runner-up**.
 

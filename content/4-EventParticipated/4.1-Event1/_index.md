@@ -9,7 +9,7 @@ pre: " <b> 4.1. </b> "
 # Report on "Prove It Day 01: Govern"
 
 - Date: 05/09/2026, made up of two parts: Learn (35 minutes) and Practice (95 minutes). The Share part (20 minutes) in the original plan was dropped because the program ran behind its timeline.
-- Format: in person in Ho Chi Minh City (Hanoi and Da Nang joined online).
+- Location: held in person on the 26th Floor, Bitexco Tower, Hai Trieu Street, Saigon Ward, Ho Chi Minh City (Hanoi and Da Nang joined online).
 - Organizers: **CloudThinker** together with **First Cloud AI Journey (FCAJ)**.
 
 ### Purpose of the Event

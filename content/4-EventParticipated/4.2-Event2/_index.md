@@ -9,7 +9,7 @@ pre: " <b> 4.2. </b> "
 # Report on "Prove It Day 02: Investigate"
 
 - Date: 12/09/2026, made up of Learn (35 minutes), Keynote (25 minutes), Practice (30 minutes) and a mini game at the end of the program. The Share part (20 minutes) in the original plan was dropped because the program ran behind its timeline.
-- Format: in person in Ho Chi Minh City (Hanoi and Da Nang joined online).
+- Location: held in person on the 26th Floor, Bitexco Tower, Hai Trieu Street, Saigon Ward, Ho Chi Minh City (Hanoi and Da Nang joined online).
 - Organizers: **CloudThinker** together with **First Cloud AI Journey (FCAJ)**.
 
 ### Purpose of the Event

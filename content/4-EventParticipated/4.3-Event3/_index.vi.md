@@ -9,7 +9,7 @@ pre: " <b> 4.3. </b> "
 # Bài thu hoạch "Prove It Day 03: Prove It Arena"
 
 - Thời gian: ngày 19/09/2026, thời lượng khoảng 150 phút.
-- Hình thức: trực tiếp tại TP. Hồ Chí Minh (Hà Nội và Đà Nẵng tham gia online).
+- Địa điểm: tổ chức trực tiếp tại Tầng 26, Tòa nhà Bitexco, đường Hải Triều, Phường Sài Gòn, TP. Hồ Chí Minh (Hà Nội và Đà Nẵng tham gia online).
 - Đơn vị tổ chức: **CloudThinker** phối hợp cùng **First Cloud AI Journey (FCAJ)**.
 - Kết quả của đội: **2nd Runner-up**.
 

@@ -9,7 +9,7 @@ pre: " <b> 4.1. </b> "
 # Bài thu hoạch "Prove It Day 01: Govern"
 
 - Thời gian: ngày 05/09/2026, gồm hai phần Learn (35 phút) và Practice (95 phút). Phần Share (20 phút) theo kế hoạch ban đầu đã bị lược bỏ do chương trình bị trễ so với timeline.
-- Hình thức: trực tiếp tại TP. Hồ Chí Minh (Hà Nội và Đà Nẵng tham gia online).
+- Địa điểm: tổ chức trực tiếp tại Tầng 26, Tòa nhà Bitexco, đường Hải Triều, Phường Sài Gòn, TP. Hồ Chí Minh (Hà Nội và Đà Nẵng tham gia online).
 - Đơn vị tổ chức: **CloudThinker** phối hợp cùng **First Cloud AI Journey (FCAJ)**.
 
 ### Mục Đích Của Sự Kiện
