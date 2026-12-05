@@ -1,145 +1,171 @@
 ---
-title: "FCAJ Community Day"
-date: 2026-10-31
+title: "Prove It Day 02: Investigate"
+date: 2026-09-12
 weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-**Ngày tổ chức:** 31/10/2026
+# Bài thu hoạch "Prove It Day 02: Investigate"
 
-### Mục tiêu của sự kiện
+- Thời gian: ngày 12/09/2026, gồm các phần Learn (35 phút), Keynote (25 phút), Practice (30 phút) và mini game cuối chương trình. Phần Share (20 phút) theo kế hoạch ban đầu đã bị lược bỏ do chương trình bị trễ so với timeline.
+- Hình thức: trực tiếp tại TP. Hồ Chí Minh (Hà Nội và Đà Nẵng tham gia online).
+- Đơn vị tổ chức: **CloudThinker** phối hợp cùng **First Cloud AI Journey (FCAJ)**.
 
-FCAJ Community Day là sự kiện được tổ chức nhằm tạo không gian học hỏi, chia sẻ kiến thức và kết nối giữa các chuyên gia, sinh viên, lập trình viên và những người quan tâm đến công nghệ điện toán đám mây. Thông qua các phiên chia sẻ chuyên đề và kinh nghiệm thực tiễn từ diễn giả, sự kiện hướng đến những mục tiêu sau:
+### Mục Đích Của Sự Kiện
 
-- Tiếp cận những kinh nghiệm thực tế trong việc thiết kế, xây dựng và vận hành hệ thống phần mềm quy mô lớn.
-- Cập nhật các công nghệ và tính năng mới của AWS.
-- Nâng cao hiểu biết về kiến trúc bất đồng bộ và khả năng ứng dụng Amazon SQS trong các hệ thống phân tán.
-- Tìm hiểu những kỹ năng cần thiết và định hướng phát triển nghề nghiệp trong lĩnh vực điện toán đám mây.
-- Khuyến khích tinh thần học hỏi liên tục và đóng góp vào các dự án mã nguồn mở.
-- Mở rộng mạng lưới kết nối, giao lưu và trao đổi kinh nghiệm với các thành viên trong cộng đồng AWS tại Việt Nam.
-- 
-### Nội dung nổi bật
+Ngày 2 là buổi thứ hai trong chuỗi workshop **Prove It**. Nếu ngày 1 trả lời câu hỏi *"trong tài khoản có những gì?"* thì ngày 2 trả lời câu hỏi khó hơn: *"điều gì đã gây ra sự cố này, ngay lúc này?"*. Quy tắc truy cập vẫn giữ nguyên: thông tin xác thực ở lại với chủ sở hữu và agent không được thay đổi bất cứ thứ gì.
 
-**1. Lessons Learned from Building Software Factories (9:00 - 9:25)**
+Chủ đề của ngày 2 là **Investigate**, với mục tiêu: lọc bớt nhiễu cảnh báo để chỉ giữ lại những gì đáng điều tra, kết nối một agent chỉ đọc vào cụm **Kubernetes**, đưa ra ít nhất hai giả thuyết cho một sự cố đang diễn ra, chạy truy vấn để loại bỏ một giả thuyết và nộp một bản báo cáo sự cố cho mỗi đội.
 
-- Chia sẻ những bài học và kinh nghiệm thực tiễn trong quá trình xây dựng mô hình Software Factory quy mô lớn.
-- Phân tích những thách thức thường gặp trong quá trình phát triển phần mềm và các giải pháp khắc phục hiệu quả.
-- Tìm hiểu vai trò của tự động hóa và chuẩn hóa quy trình trong việc nâng cao năng suất và chất lượng sản phẩm.
+### Vai Trò Tham Gia
 
-**2. Education - Preparing Cloud Talent (9:30 - 9:55)**
+Mình tham gia sự kiện với vai trò là **thí sinh**, cùng đội thực hiện bài lab. Trong phần Learn và Keynote, mình lắng nghe và đặt câu hỏi cho diễn giả. Trong phần Practice, mình cùng đội kết nối cụm Kubernetes ở chế độ chỉ đọc, làm việc với agent của CloudThinker để điều tra sự cố, kiểm chứng các giả thuyết và viết báo cáo sự cố. Cuối chương trình, mình tham gia mini game cùng mọi người.
 
-- Chia sẻ góc nhìn từ lĩnh vực giáo dục về việc đào tạo và phát triển nguồn nhân lực điện toán đám mây.
-- Xác định những kiến thức, kỹ năng chuyên môn và kỹ năng thực hành mà sinh viên cần trang bị trước khi gia nhập thị trường lao động.
-- Tìm hiểu các phương pháp thu hẹp khoảng cách giữa chương trình đào tạo tại trường đại học và nhu cầu thực tế của doanh nghiệp.
+### Danh Sách Diễn Giả
 
-**3. AWS Lambda Web Functions (10:00 - 10:25)**
+- **Henry (Đức Bùi)** - Head of Engineering tại CloudThinker. Ở ngày 2, anh giới thiệu nội dung của buổi, trình bày phần lý thuyết và giải đáp thắc mắc của mọi người trước khi các đội bắt đầu làm lab.
+- **Nguyễn Anh Thư** - Account Manager tại CloudThinker, đại diện CloudThinker đồng hành cùng chương trình.
 
-- Giới thiệu kiến trúc ứng dụng web Serverless với khả năng hỗ trợ HTTP trực tiếp (Native HTTP Support) và xử lý đồng thời nhiều yêu cầu (Multi-concurrency).
-- Tìm hiểu cơ chế Active CPU Billing và khả năng tối ưu chi phí vận hành thông qua việc giảm chi phí xử lý trung gian của adapter.
-- Phân tích và so sánh hiệu năng, chi phí giữa kiến trúc Serverless và mô hình triển khai ứng dụng Docker trên Amazon EC2/ECS.
+### Nội Dung
 
-**4. Amazon SQS: Building Asynchronous Systems (10:30 - 11:00)**
+Buổi workshop gồm các phần: **Learn** (35 phút), **Keynote** (25 phút), **Practice** (30 phút, không nghỉ giữa giờ) và **mini game** cuối chương trình. Phần **Share** có trong thiết kế của chương trình nhưng không diễn ra do bị cháy timeline. Quy tắc của buổi lab:
 
-- Tìm hiểu vai trò và tầm quan trọng của cơ chế xử lý bất đồng bộ trong các hệ thống hiện đại.
-- Khám phá cách sử dụng Amazon SQS để giảm sự phụ thuộc giữa các thành phần, nâng cao khả năng mở rộng và độ tin cậy của hệ thống.
-- Tiếp cận các mẫu thiết kế (Design Patterns) và phương pháp triển khai hàng đợi thông điệp trong thực tế.
+- Cụm Kubernetes chỉ được kết nối ở chế độ **read-only**, ưu tiên môi trường staging. Agent được xem nhưng không được restart, scale, deploy, chỉnh sửa và không được đọc **Secret**.
+- Chủ sở hữu cụm tự kết nối trên màn hình của mình bằng một **kubeconfig chỉ đọc** (chỉ có quyền `get`, `list`, `watch`).
+- **Agent đề xuất, con người quyết định**: không áp dụng bất kỳ bản sửa lỗi nào trong buổi lab.
+- **Che thông tin nhạy cảm** (account ID, ARN, endpoint, hostname, dữ liệu khách hàng) trước khi chia sẻ báo cáo.
+- Mỗi đội nộp **một file báo cáo** khi kết thúc phần Practice.
 
-**5. My 3-Month AWS Internship Journey (11:00 - 11:25)**
+#### Phần 1: Learn - Từ nhiễu cảnh báo đến nguyên nhân gốc
 
-- Chia sẻ hành trình học tập, làm việc và tích lũy kinh nghiệm trong ba tháng thực tập.
-- Tìm hiểu quá trình vận dụng kiến thức và các dịch vụ AWS vào việc xây dựng, triển khai dự án thực tế.
-- Đúc kết những bài học, kỹ năng cần thiết và lời khuyên dành cho sinh viên đang chuẩn bị bước vào kỳ thực tập trong lĩnh vực điện toán đám mây.
+Ngày 1 đặt ranh giới cho agent, còn ngày 2 bắt đầu sớm hơn: tín hiệu nào thật sự đáng để chú ý. Phần Learn gồm tám ý tưởng, bốn ý đầu là nền tảng về nhiễu cảnh báo, bốn ý sau được dùng trực tiếp trong lab.
 
-**6. Start & Maintain Consistency with Open Source Contributing (11:30 - 12:00)**
+**1. Không thể điều tra nếu không biết xếp hạng**
 
-- Hướng dẫn cách tiếp cận các dự án mã nguồn mở và thực hiện Pull Request đầu tiên.
-- Chia sẻ phương pháp xây dựng thói quen đóng góp thường xuyên, duy trì động lực và tinh thần học hỏi liên tục.
-- Làm rõ những lợi ích của việc đóng góp vào cộng đồng mã nguồn mở đối với sự phát triển kỹ năng chuyên môn, khả năng làm việc nhóm và định hướng nghề nghiệp lâu dài.
+Một đêm trực sự cố không mang đến một sự cố duy nhất mà là cả một dòng cảnh báo: cảnh báo truy cập trên role production, hàng loạt dòng `AccessDenied` trong audit log, ba cảnh báo gần giống nhau từ ba service, năm lần gọi trực cho cùng một vấn đề. Phần khó nhất là chọn cái gì để điều tra. Những cách xử lý quen thuộc như tuyển thêm người trực, nâng ngưỡng cảnh báo, tắt kênh ồn ào hay thêm dashboard đều có cái giá riêng, vì mỗi cách là một quyết định ngầm về việc chấp nhận bỏ sót điều gì.
 
-### Những kiến thức rút ra
+**2. Nhiễu được loại bỏ theo các lớp có thứ tự**
 
-**1. Kiến trúc Serverless và tối ưu hóa hiệu năng**
+Pipeline xử lý tín hiệu gồm: thu nhận, loại bỏ, gom nhóm, rồi phân loại và định tuyến. Các lớp loại bỏ được xét theo thứ tự cố định và lớp nào khớp trước thì quyết định, *"thứ tự chính là chính sách"*:
 
-- Hiểu được cách AWS Lambda Web Functions hỗ trợ HTTP trực tiếp (Native HTTP Support), giúp giảm các bước xử lý trung gian, cải thiện độ trễ và tối ưu chi phí vận hành.
-- Nắm bắt cơ chế Active CPU Billing và cách tiếp cận tối ưu chi phí dựa trên mức độ sử dụng tài nguyên CPU.
-- Hiểu rõ hơn về khả năng xử lý đồng thời nhiều yêu cầu (Multi-concurrency) và những thay đổi trong phương pháp thiết kế ứng dụng Serverless để đáp ứng lưu lượng truy cập lớn.
+| Lớp | Loại bỏ gì |
+| :--- | :--- |
+| **Deduplication** | Các cảnh báo lặp lại y hệt |
+| **Rate limit** | Bùng phát vượt ngưỡng từ cùng một nguồn |
+| **Snooze** | Tín hiệu được người dùng chủ động tạm tắt |
+| **Prior verdict** | Mẫu đã từng được kết luận là nhiễu |
+| **Flapping** | Metric dao động qua lại quanh ngưỡng |
+| **Cascade** | Hệ quả phía sau của một tín hiệu gốc đã biết |
 
-**2. Kiến trúc bất đồng bộ với Amazon SQS**
+Trong CloudThinker, pipeline này là **Signals**, chạy bốn bước dedup, rate limit, snooze, verdict rồi mới phân loại các tín hiệu còn lại.
 
-- Nhận thức được tầm quan trọng của việc giảm sự phụ thuộc giữa các thành phần (Decoupling) trong thiết kế hệ thống có khả năng mở rộng.
-- Hiểu được vai trò của Amazon SQS không chỉ trong việc quản lý hàng đợi thông điệp mà còn trong việc nâng cao độ tin cậy và khả năng chịu lỗi của hệ thống.
-- Tích lũy kiến thức về các mẫu thiết kế như Fan-out, Priority Queue và Dead-Letter Queue (DLQ), từ đó hiểu rõ hơn cách giải quyết các bài toán xử lý bất đồng bộ trong thực tế.
+**3. Mọi quy tắc loại bỏ cần một lối thoát**
 
-**3. Software Factory và quy trình phát triển phần mềm**
+Một mẫu được xác nhận là nhiễu sẽ bị tắt trong 6 giờ, nếu xác nhận lại thì 24 giờ, rồi 7 ngày. Cảnh báo mức **critical** và **high** luôn vượt qua bước rate limit và verdict. Một quy tắc không có lối thoát sớm muộn sẽ che mất chính sự cố mà nó được viết ra để phát hiện.
 
-- Hiểu được vai trò của tự động hóa (Automation) và chuẩn hóa (Standardization) trong việc nâng cao năng suất, chất lượng phần mềm và khả năng mở rộng đội ngũ phát triển.
-- Nhận thức được sự cần thiết của việc cân bằng giữa tính linh hoạt và tính nhất quán khi xây dựng quy trình phát triển phần mềm.
-- Học hỏi tư duy phát hiện vấn đề sớm (Fail Fast), chủ động tiếp nhận phản hồi và rút kinh nghiệm từ những sai sót để liên tục cải tiến quy trình.
+**4. Giảm nhiễu giúp agent có chi phí hợp lý**
 
-**4. Định hướng và phát triển nghề nghiệp**
+Nếu mỗi lần một cảnh báo dao động lại mở một cuộc điều tra RCA mới thì chi phí sẽ rất lớn. Một nhóm tín hiệu chỉ đáng điều tra khi có ít nhất một tín hiệu cần hành động, có điều gì đó mới chứ không chỉ lặp lại, và chưa có cuộc điều tra gần đây cho cùng nhóm đó. CloudThinker gom các cảnh báo liên quan vào một **incident cha** với một cuộc điều tra duy nhất.
 
-- Nhận thức được tầm quan trọng của kinh nghiệm thực hành và khả năng vận dụng kiến thức vào các dự án thực tế, bên cạnh việc học tập và sở hữu chứng chỉ chuyên môn.
-- Hiểu được giá trị của việc đóng góp vào các dự án mã nguồn mở trong quá trình nâng cao kỹ năng lập trình, tích lũy kinh nghiệm và xây dựng hồ sơ năng lực cá nhân.
-- Nhận thấy vai trò của việc xây dựng mạng lưới kết nối trong cộng đồng công nghệ, từ đó mở rộng cơ hội học hỏi, hợp tác và phát triển nghề nghiệp.
-- Hình thành tư duy học tập liên tục, chủ động cập nhật kiến thức và thích nghi với sự thay đổi nhanh chóng của lĩnh vực điện toán đám mây.
+**5. Chia nhỏ câu hỏi, không chia nhỏ công việc**
 
-### Áp dụng vào công việc
+Thu thập ngữ cảnh, sau đó tách thành các **giả thuyết** đủ cụ thể để một truy vấn có thể bác bỏ. Kỹ năng quan trọng nhất là tìm ra *"truy vấn cho kết quả khác nhau tùy theo giả thuyết nào đúng"*, vì mọi truy vấn khác chỉ xác nhận điều mình đã tin sẵn. CloudThinker có thể giao các bước kiểm tra cho subagent tạm thời và gắn nhãn mỗi bước là **Found**, **Suspect**, **Ruled out** hoặc **No data** trong **Resolve → Issues**.
 
-**1. Ứng dụng AWS Lambda Web Functions**
+**6. Xảy ra trước không có nghĩa là nguyên nhân**
 
-- Đánh giá kiến trúc hiện tại sử dụng Amazon API Gateway kết hợp với AWS Lambda để xác định khả năng áp dụng Lambda Web Functions vào các dự án phù hợp.
-- Thực hiện kiểm thử và đo lường hiệu năng (Benchmark) nhằm so sánh thời gian phản hồi, khả năng xử lý đồng thời và chi phí vận hành giữa các phương án triển khai.
-- Nghiên cứu các phương pháp tối ưu hóa độ trễ, giảm ảnh hưởng của Cold Start và tận dụng khả năng xử lý đồng thời để nâng cao hiệu quả hoạt động của ứng dụng Serverless.
+Ba dạng timeline không chứng minh được gì: *xảy ra sau không có nghĩa là do* (deploy lúc 10:02, độ trễ tăng lúc 10:05 nhưng không có đường nối), *cả hai đều là triệu chứng* (hai metric cùng tăng vì một thứ phía trên thay đổi) và *tác nhân đã biến mất* (lưu lượng đã hết mà hệ thống vẫn chưa hồi phục). *"Nếu không vẽ được đường nối, đó là trùng hợp, không phải nguyên nhân."* Ví dụ về database failover: failover chỉ mất 30 giây nhưng mọi client cùng mất kết nối và retry cùng lúc, đến 10:30 hệ thống vẫn chậm vì chính các lần retry đã trở thành tải.
 
-**2. Triển khai kiến trúc xử lý bất đồng bộ với Amazon SQS**
+**7. Nguyên nhân gốc là tài nguyên đã thay đổi**
 
-- Xác định các nghiệp vụ phù hợp để áp dụng cơ chế xử lý bất đồng bộ, chẳng hạn như xử lý tác vụ nền, xử lý đơn hàng và gửi thông báo.
-- Xây dựng cơ chế xử lý lỗi, thực hiện lại tác vụ (Retry) và sử dụng Dead-Letter Queue (DLQ) để quản lý các thông điệp không được xử lý thành công.
-- Kết hợp Amazon CloudWatch để giám sát số lượng thông điệp trong hàng đợi, thời gian xử lý và thiết lập cảnh báo khi hệ thống có dấu hiệu bất thường.
-- Vận dụng nguyên tắc Decoupling nhằm giảm sự phụ thuộc giữa các thành phần, nâng cao khả năng mở rộng và độ tin cậy của hệ thống.
+Đồ thị nhân quả gồm năm loại nút:
 
-**3. Cải thiện quy trình phát triển phần mềm**
+| Loại | Ý nghĩa |
+| :--- | :--- |
+| **Trigger** | Sự kiện khởi phát, có thể đã kết thúc |
+| **Root cause** | Tài nguyên có cấu hình lệch khỏi baseline, phiên bản trước hoặc các bản tương tự |
+| **Contributing factor** | Điều kiện không chứng minh được là đã thay đổi |
+| **Impact** | Những gì khách hàng bị mất, theo cách khách hàng mô tả |
+| **Recovery** | Điều gì đã giúp hệ thống hồi phục, nếu có |
 
-- Vận dụng những phương pháp thực tiễn từ mô hình Software Factory vào việc xây dựng và cải tiến quy trình CI/CD.
-- Chuẩn hóa quy ước lập trình, cấu trúc mã nguồn và các mẫu thiết kế kiến trúc nhằm đảm bảo tính nhất quán, khả năng bảo trì và mở rộng của dự án.
-- Tăng cường tự động hóa các công đoạn kiểm thử, xây dựng và triển khai ứng dụng để giảm thiểu sai sót trong quá trình phát triển.
-- Ghi chép những kinh nghiệm tích lũy được, xây dựng tài liệu kỹ thuật và chủ động chia sẻ kiến thức với các thành viên trong nhóm.
+Việc xác định nguyên nhân gốc phải dựa vào **thời điểm thay đổi** (creation timestamp, revision history, last-applied configuration), *"không bao giờ dựa vào tài nguyên nào trông bất thường nhất lúc này"*. Tài nguyên có triệu chứng nặng nhất thường chỉ là nạn nhân.
 
-**4. Duy trì học tập và phát triển năng lực chuyên môn**
+**8. Hệ thống tự chấm điểm chính nó thì không chứng minh được gì**
 
-- Chủ động tìm hiểu và tham gia đóng góp vào các dự án mã nguồn mở liên quan đến AWS và công nghệ điện toán đám mây.
-- Thường xuyên tham gia các hội thảo, buổi chia sẻ kỹ thuật và sự kiện cộng đồng để cập nhật kiến thức, xu hướng công nghệ mới.
-- Tăng cường thực hành thông qua các bài Hands-on Lab, Workshop và dự án thực tế nhằm củng cố kiến thức chuyên môn.
-- Chủ động trao đổi, hỗ trợ và chia sẻ những kiến thức đã tích lũy với các thành viên trong nhóm và cộng đồng.
-- Xây dựng kế hoạch học tập dài hạn, từng bước hoàn thiện kỹ năng chuyên môn và định hướng phát triển nghề nghiệp trong lĩnh vực điện toán đám mây.
+Mỗi khẳng định cần bằng chứng tương ứng: "cái này gây ra cái kia" cần đường nối từ thay đổi đến tác động lên khách hàng, "bản sửa đã có hiệu quả" cần một lần kiểm tra lại thật sự, "tôi tự tin" cần một giả thuyết đối lập đã được kiểm tra và bị loại, "chính xác" cần kết luận do con người viết. Nhãn bằng chứng của CloudThinker (**Strong evidence**, **Probable**, **Possible**) tương ứng với **Verified**, **Inferred**, **Assumed** của ngày 1.
 
-### Trải nghiệm tại sự kiện
+#### Phần 2: Keynote - "The Integration Problem Was a Context Problem"
 
-FCAJ Community Day mang đến cho tôi cơ hội học hỏi, tiếp cận những kiến thức công nghệ mới và giao lưu với các thành viên trong cộng đồng AWS. Sự kiện được tổ chức tại Bitexco Financial Tower với không gian chuyên nghiệp, cởi mở và thân thiện, tạo điều kiện thuận lợi để người tham gia trao đổi kiến thức và chia sẻ kinh nghiệm thực tế.
+Phần keynote giải thích vì sao một agent chỉ điều tra tốt khi nó tiếp cận được dữ liệu cần thiết. Vấn đề tích hợp thực chất là vấn đề về ngữ cảnh.
 
-**Điểm nổi bật:**
+#### Phần 3: Practice - Điều tra sự cố trên cụm Kubernetes
 
-- Các diễn giả có nhiều kinh nghiệm thực tiễn, mang đến những góc nhìn đa dạng về công nghệ, kiến trúc hệ thống và quy trình phát triển phần mềm.
-- Các phiên hỏi đáp (Q&A) diễn ra sôi nổi, giúp người tham gia hiểu sâu hơn về nội dung được trình bày và cách giải quyết những vấn đề trong thực tế.
-- Tinh thần chủ động học hỏi, nhiệt tình chia sẻ và hỗ trợ lẫn nhau của các thành viên trong cộng đồng AWS tại Việt Nam.
-- Cơ hội gặp gỡ, trao đổi trực tiếp với các chuyên gia, kỹ sư công nghệ và những người có cùng định hướng phát triển trong lĩnh vực điện toán đám mây.
+Tất cả các đội cùng xử lý một sự cố có tiêu đề **"Hotel Search Degradation After Traffic Recovery"**. Lời nhắc của ban tổ chức: *dashboard sẽ không khớp với những gì người dùng gặp phải, vì vậy hãy bắt đầu từ những gì khách hàng bị mất*. Agent được đọc deployment, pod, event, log, cấu hình và telemetry lưu lượng, nhưng không được restart, scale, deploy, chỉnh sửa hay đọc Secret.
 
-**Kết nối cộng đồng:**
+**Kết nối cụm Kubernetes:**
 
-Bên cạnh các phiên chia sẻ kiến thức chuyên môn, hoạt động giao lưu và kết nối cũng là một phần đáng nhớ của sự kiện. Thông qua những cuộc trao đổi với diễn giả và các thành viên tham dự, tôi có cơ hội:
+- Tạo service account chỉ đọc bằng manifest `cloudthinker-reader` gồm namespace, ServiceAccount, ClusterRole chỉ có quyền `get`, `list`, `watch` (không có `secrets`) và ClusterRoleBinding.
+- Tạo file `cloudthinker-kubeconfig.yaml` dùng token của service account, kiểm tra bằng `kubectl --kubeconfig cloudthinker-kubeconfig.yaml get nodes`.
+- Vào **Settings → Workspace → Connections**, chọn **Kubernetes**, tải file lên ô **KUBECONFIG** và bấm **Connect**.
 
-- Tìm hiểu cách các doanh nghiệp ứng dụng dịch vụ AWS để giải quyết những bài toán thực tế.
-- Trao đổi về những khó khăn kỹ thuật trong quá trình học tập và triển khai dự án.
-- Mở rộng mạng lưới kết nối với các chuyên gia và những người có cùng niềm đam mê công nghệ.
-- Tiếp cận những góc nhìn mới về định hướng nghề nghiệp, cơ hội học tập và hợp tác trong tương lai.
+**Tiến độ 30 phút:**
 
-Phiên chia sẻ cuối cùng về đóng góp cho các dự án mã nguồn mở (Open Source Contributing) để lại cho tôi nhiều ấn tượng. Nội dung này không chỉ đề cập đến việc nâng cao kỹ năng chuyên môn mà còn nhấn mạnh giá trị của sự kiên trì, tinh thần chủ động học hỏi và trách nhiệm đóng góp cho cộng đồng.
+| Mốc | Bước | Hoàn thành khi |
+| :--- | :--- | :--- |
+| T+00 | Kết nối và đọc triệu chứng | Đã mở chat trên cụm |
+| T+05 | Viết câu hỏi sự cố | Có một dòng: cái gì hỏng, với ai, từ khi nào |
+| T+10 | Đưa ra ít nhất hai giả thuyết | Cả hai đều phù hợp với bằng chứng hiện có |
+| T+18 | Tìm truy vấn loại bỏ một giả thuyết | Có output thô của truy vấn đó |
+| T+25 | Hoàn thành báo cáo | Đã nộp file |
 
-Nhìn chung, FCAJ Community Day không chỉ giúp tôi củng cố kiến thức về AWS mà còn tạo thêm động lực để tiếp tục học tập, phát triển bản thân và tích cực tham gia các hoạt động cộng đồng. Những trải nghiệm tại sự kiện đã giúp tôi hiểu rõ hơn giá trị của tinh thần **Learn, Share, Grow Together – Cùng học hỏi, chia sẻ và phát triển**.
+**Các câu hỏi đặt cho agent theo thứ tự:**
 
-### Hình ảnh sự kiện
+1. "Something is degraded in this cluster. Describe the symptom in terms of what a user would notice, and tell me what your role could not read."
+2. "Give me at least two different explanations for this symptom that are both consistent with the evidence so far."
+3. "Which single query would come out differently depending on which of those explanations is true? Run it and show me the raw output."
+4. "Which resource here can you show actually changed, with a timestamp? Which ones are you only assuming changed?"
 
-![FCAJ Community Day Group Photo](/buildrathon-workshop-ridenow/images/4-EventParticipated/4.1-Event1/1.png)
+Báo cáo không có mẫu cố định, nhưng tối thiểu có năm phần:
 
-Cảm ơn ban tổ chức FCAJ và toàn bộ speakers đã mang đến một buổi sáng thật bổ ích và đầy cảm hứng!
+- **01: Incident question and scope** - cái gì hỏng, với ai, từ khi nào và những gì role không đọc được.
+- **02: At least two hypotheses, one ruled out** - bằng chứng cho từng giả thuyết và truy vấn đã loại bỏ giả thuyết sai.
+- **03: Key evidence** - nguồn, phạm vi và thời điểm của từng bằng chứng.
+- **04: Your mechanism** - cái gì gây ra cái gì, và mắt xích nào chưa chứng minh được.
+- **05: Root cause vs contributing factors** - cái nào xác định được thời điểm thay đổi, cái nào không.
+
+#### Phần 4: Mini game
+
+Cuối chương trình, ban tổ chức tổ chức một mini game để mọi người giao lưu và ôn lại các kiến thức của buổi workshop, giúp không khí sau phần lab căng thẳng trở nên thoải mái hơn.
+
+### Những Gì Học Được
+
+- Hiểu cách giảm nhiễu cảnh báo bằng các lớp loại bỏ có thứ tự (**deduplication, rate limit, snooze, prior verdict, flapping, cascade**) và vì sao mọi quy tắc loại bỏ đều cần lối thoát cho cảnh báo nghiêm trọng.
+- Biết cách điều tra theo hướng **giả thuyết**: luôn giữ ít nhất hai giả thuyết và tìm truy vấn có thể phân biệt chúng, thay vì chấp nhận ngay câu trả lời đầu tiên của agent.
+- Phân biệt rõ **trigger**, **root cause**, **contributing factor**, **impact** và **recovery**, đặc biệt là nguyên nhân gốc phải là tài nguyên có thay đổi được xác định thời điểm.
+- Hiểu rằng thứ tự thời gian không phải là bằng chứng nhân quả, và tài nguyên có triệu chứng nặng nhất thường chỉ là nạn nhân.
+- Biết cách kết nối an toàn một cụm Kubernetes cho agent bằng service account chỉ đọc, RBAC giới hạn ở `get`, `list`, `watch` và không cấp quyền đọc Secret.
+- Hiểu rằng một báo cáo ghi rõ "chưa đủ bằng chứng" kèm log vẫn là một báo cáo hoàn chỉnh, còn một kết luận tự tin mà không có đường nối thì ít giá trị hơn.
+
+### Ứng Dụng Vào Công Việc
+
+Những kiến thức từ ngày 2 gắn trực tiếp với phần việc tracing và messaging của mình trong project RideNow:
+
+- Khi điều tra sự cố trên EKS, bắt đầu từ triệu chứng người dùng gặp phải, sau đó dùng service map và trace trên **AWS X-Ray** để vẽ được đường nối từ thay đổi đến tác động, thay vì chỉ dựa vào thứ tự thời gian.
+- Ví dụ database failover và retry không giới hạn rất giống với rủi ro của luồng SNS/SQS: consumer retry liên tục có thể tự tạo tải, vì vậy cần giới hạn `maxReceiveCount`, có DLQ và consumer idempotent.
+- Lọc span nhiễu trong ADOT Collector (SQS `ReceiveMessage` rỗng, health check) chính là một dạng giảm nhiễu tín hiệu để trace list chỉ còn những gì đáng xem.
+- Khi cấp quyền cho công cụ giám sát hoặc agent vào cụm Kubernetes, chỉ cấp RBAC chỉ đọc và không cấp quyền đọc Secret.
+- Áp dụng cấu trúc báo cáo năm phần cho các báo cáo sự cố của nhóm, ghi rõ giả thuyết đã bị loại và lý do.
+
+### Trải Nghiệm Trong Sự Kiện
+
+So với ngày 1, ngày 2 có thời gian thực hành ngắn hơn và áp lực hơn, vì chỉ có 30 phút để đi từ triệu chứng đến nguyên nhân gốc. Điều này buộc cả đội phải làm việc có phương pháp: viết câu hỏi sự cố trước, giữ hai giả thuyết và tập trung tìm đúng truy vấn có thể phân biệt chúng.
+
+Điều mình ấn tượng nhất là cách phân biệt giữa nguyên nhân gốc và tài nguyên "trông bất thường nhất". Trước đây mình thường nhìn vào chỗ có lỗi rõ nhất để kết luận, nhưng qua buổi này mình hiểu rằng chỗ đó thường chỉ là nạn nhân. Mini game cuối chương trình giúp mọi người thư giãn và ôn lại kiến thức sau một buổi lab nhiều thử thách.
+
+### Hình Ảnh Minh Chứng Tham Gia Sự Kiện
+
+![Prove It Day 02](/buildrathon-workshop-ridenow/images/4-EventParticipated/4.2-Event2/day2.1.png)
+
+![Prove It Day 02](/buildrathon-workshop-ridenow/images/4-EventParticipated/4.2-Event2/day2.2.png)
+
+![Prove It Day 02](/buildrathon-workshop-ridenow/images/4-EventParticipated/4.2-Event2/day2.3.png)
