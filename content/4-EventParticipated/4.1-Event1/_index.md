@@ -1,181 +1,123 @@
 ---
-title: "AWS Cloud & AI Day 2026: HCMC Watch Party"
-date: 2026-09-29
+title: "Prove It Day 01: Govern"
+date: 2026-09-05
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-**Date:** September 29, 2026
+# Report on "Prove It Day 01: Govern"
 
-### Event Objectives
+- Date: 05/09/2026, made up of two parts: Learn (35 minutes) and Practice (95 minutes). The Share part (20 minutes) in the original plan was dropped because the program ran behind its timeline.
+- Format: in person in Ho Chi Minh City (Hanoi and Da Nang joined online).
+- Organizers: **CloudThinker** together with **First Cloud AI Journey (FCAJ)**.
 
-AWS Cloud & AI Day 2026 – HCMC Watch Party served as a bridge between the technology community in Ho Chi Minh City and the main event in Hanoi. Through insightful presentations and interactive discussions, the event provided Cloud & AI Builders with valuable opportunities to expand their technical knowledge, explore emerging technology trends, and exchange practical implementation experiences.
+### Purpose of the Event
 
-The key objectives of the event included:
+**Prove It** is a three-day hands-on workshop series organized by CloudThinker and FCAJ. On each day, participants give an AI agent **read-only** access to a cloud environment, use the agent to investigate, and then check every claim themselves before putting their name on a report. The three days of the series are:
 
-- Gaining insights into Cloud and AI development strategies from AWS leaders and industry experts through the keynote sessions in Hanoi.
-- Exploring emerging Agentic AI trends and their potential applications in real-world business scenarios.
-- Developing a deeper understanding of modern data foundations to support the development of AI-powered solutions.
-- Exploring strategies for modernizing applications and infrastructure on the cloud.
-- Exchanging practical experiences and discussing technical challenges with Solution Architects, Developers, and the AWS Builder community.
-- Expanding professional networks, sharing knowledge, and exploring collaboration opportunities with more than 300 members of the technology community in Ho Chi Minh City.
+- **Day 01: Govern** - set the agent's boundaries before it touches a cloud account, then run a read-only review of an AWS account.
+- **Day 02: Investigate** - investigate a live incident on a Kubernetes cluster and find the real root cause.
+- **Day 03: Prove It Arena** - the official competition: review an unfamiliar environment and trace an incident to its cause, with reports scored by an AI judge.
 
-### Event Highlights
+Day 1 has the theme **Govern**. Its goal is to connect a read-only agent to an AWS account, ask the agent what to optimize, label every claim by how well it is backed by evidence, and hand in one optimization report per team. The main message of the day is that a code repository is a folder you can undo, while a cloud account is a live system. An agent can pass every test in your repo and still be wrong about your account, so you must set the controls and demand evidence first.
 
-**1. Keynote from Hanoi – Cloud & AI Strategic Direction**
+### My Role
 
-- Attended the live-streamed keynote sessions featuring insights from AWS leaders and industry experts.
-- Gained an understanding of the vision, strategies, and future direction of Cloud and AI technologies in the Vietnamese market.
-- Explored recent innovations, services, and features within the AWS ecosystem.
+I took part in the event as a **contestant**, doing the lab together with my team. In the Learn part, I listened to the introduction and asked the speaker questions. In the Practice part, my team and I connected the AWS account, worked with the CloudThinker agent, labelled the claims and wrote the optimization report to hand in when the lab time ended.
 
-**2. Agentic AI – The Next Generation of Autonomous AI**
+### Speakers
 
-- Explored the fundamental principles and architecture of Agentic AI, including its ability to reason, plan, and execute tasks autonomously.
-- Examined the differences between Agentic AI, Generative AI, and Predictive AI.
-- Discovered practical use cases, including intelligent assistants, workflow automation, and decision-support systems.
-- Learned how Amazon Bedrock, AWS Lambda, and AWS Step Functions can be combined to build AI agent solutions.
-- Examined the challenges involved in transitioning AI solutions from Proof of Concept (PoC) to production environments.
+- **Henry (Duc Bui)** - Head of Engineering at CloudThinker. He is the speaker for all three days. On day 1, he introduced the content of the whole Prove It series, presented the theory part and answered everyone's questions before the teams started the lab.
+- **Nguyen Anh Thu** - Account Manager at CloudThinker, representing CloudThinker throughout the program.
 
-**3. Data Foundation – Building a Modern Data Platform**
+### Content
 
-- Gained a deeper understanding of the importance of data foundations in developing effective and reliable AI solutions.
-- Explored Data Lake and Data Warehouse architectures on AWS.
-- Learned best practices for data governance, security, and compliance.
-- Explored approaches to optimizing large-scale data storage, querying, and processing costs using Amazon S3, AWS Glue, and Amazon Athena.
-- Understood the importance of establishing high-quality data foundations to support AI model training and inference.
+The workshop has two parts: **Learn** (35 minutes) and **Practice** (95 minutes). The **Share** part (presenting and voting) was part of the program design but did not take place because the timeline ran out. Before starting, the organizers laid out the rules of the lab:
 
-**4. Cloud Modernization – Strategies for Modernizing IT Infrastructure**
+- The AWS account is connected in **read-only** mode only, preferably a staging or sandbox account.
+- **Credentials stay with the owner**: the account owner connects the account on their own screen with a read-only IAM role and turns off **Allow writes**.
+- **The agent recommends, people decide**: no change is applied during the lab.
+- **Redact sensitive information** (account IDs, ARNs, endpoints, hostnames, customer data) before sharing a report.
+- Each team hands in **one report file** when the Practice part ends.
 
-- Explored approaches to migrating on-premises workloads to the cloud using the 7 Rs migration strategies.
-- Learned how legacy applications can be modernized through container-based and serverless architectures.
-- Examined strategies for optimizing resource utilization, operational costs, and system performance on AWS.
-- Understood the importance of maintaining security and compliance throughout the modernization process.
-- Gained practical insights from real-world implementations and digital transformation experiences shared by Vietnamese enterprises.
+#### Part 1: Learn - Five ideas that become five rules in the lab
 
-**5. Interactive Discussions – Practical Knowledge and Experience Sharing**
+**1. An agent = a model + an environment**
 
-- Participated in in-depth discussions about the challenges of deploying AI solutions in production environments.
-- Learned practical approaches to AWS resource management and cost optimization from experienced practitioners.
-- Discussed technical challenges and explored potential solutions with AWS Solution Architects.
-- Exchanged technical knowledge, implementation experiences, and different perspectives with fellow AWS Builders.
-- Expanded learning opportunities through real-world challenges and practical solutions shared during the event.
+An agent has a goal, context, a model, tools and an environment, and works in a loop: act, observe, act again, check, stop. The model decides which tool to call and how to read the result, while the environment decides which tools exist, what each call is allowed to do and whether it can be undone. *"A better model makes better choices, but it cannot do anything you did not give it."*
 
-### Key Learnings
+**2. The cloud has no single workspace boundary**
 
-**1. Agentic AI – The Next Evolution of Artificial Intelligence**
+Unlike a repo (one folder, where a mistake is easy to spot and undo), the cloud is made of many accounts, regions and roles, and a mistake affects real users right away and sometimes cannot be undone. The point people miss is **visibility**: if the agent says nothing about a resource, it does not mean the resource does not exist, the role may simply not be allowed to look. In CloudThinker, the boundary sits outside the agent in two places: the **IAM role** of the AWS connection and the **Approvals** settings.
 
-- Agentic AI extends beyond content generation by enabling AI systems to reason, plan, and autonomously execute tasks to achieve specific objectives.
-- Building an effective AI agent system requires the integration of multiple components, including Large Language Models (LLMs), memory systems, external tools, and orchestration mechanisms.
-- Reliability, hallucination mitigation, cost management, and system monitoring are critical considerations when deploying AI agents in real-world environments.
-- Amazon Bedrock Agents simplifies the development, integration, and deployment of AI agent solutions on AWS.
+**3. Auto-approve needs a stated intent**
 
-**2. Data Foundation – A Critical Enabler of AI Success**
+When nobody is prompting (for example an alert starts the agent at 3 a.m.), the automatic reviewer has only its defaults. So the intent has to be written down, made up of: **Runbook** (what to do), **Boundary** (how far), **Permission** (what is possible at all), **Human approval** (who signs off before the irreversible step) and **Audit log** (what happened). In CloudThinker, **Approvals** does this job: the Rules are checked first, then the workspace's **Manual** or **Auto** mode decides which actions still need a person.
 
-- Data quality is one of the most important factors influencing the accuracy, reliability, and effectiveness of AI solutions.
-- A modern data foundation should provide scalable storage, flexible data processing capabilities, and robust data governance.
-- Data catalogs and metadata management play essential roles in improving data discoverability, accessibility, and reusability.
-- Real-time data pipelines are becoming increasingly important for AI applications that require continuously updated information.
+**4. One tool call passes through many layers**
 
-**3. Cloud Modernization – A Continuous Journey of Improvement**
+A call passes through these layers: agent → sandbox → permission mode (Approvals) → IAM role → AWS resource. Each layer can only block some things and cannot see others. The key line of this part: *"A sandbox protects a laptop. Only IAM protects your account."* That is why the role in the lab is read-only at the IAM layer, not just by instruction in the prompt.
 
-- Cloud migration is only the beginning of the modernization journey. Long-term value comes from continuous optimization, innovation, and operational improvements.
-- Organizations must balance migration speed, architectural quality, and resource efficiency to ensure long-term sustainability.
-- People, operational processes, and organizational capabilities are just as important as technical solutions.
-- Differences between cloud and on-premises cost models require organizations to rethink resource management, proactively monitor spending, and continuously optimize costs.
+**5. Every cloud claim needs a source, scope and time**
 
-**4. Community Learning – Professional Growth Through Knowledge Sharing**
+For every line the agent returns, ask three questions: **Source** (which call produced it?), **Scope** (which account, region and role?) and **Time** (when was it true?). Then give it one of four labels:
 
-- Learning from real-world implementation experiences helps identify potential risks, avoid common mistakes, and improve problem-solving capabilities.
-- Exposure to diverse perspectives from Solution Architects, Developers, Architects, and Managers contributes to a more comprehensive understanding of technology.
-- Networking creates opportunities for professional collaboration, knowledge exchange, and mutual support throughout career development.
-- Actively sharing knowledge with the community is an effective way to reinforce personal understanding, strengthen technical capabilities, and contribute to the growth of the AWS Builder ecosystem.
+| Label | Meaning | What you do |
+| :--- | :--- | :--- |
+| **Verified** | Raw output proves it | Act on it |
+| **Inferred** | Reasoned from a verified fact | Check it before you use it |
+| **Assumed** | Nothing backs it yet | Test it, or leave it out |
+| **Blocked** | The role could not look | Write it down; this is still a valid result |
 
-### Application to Work
+*"A finding is only as strong as its weakest step"*, and "not enough evidence" is also a valid answer.
 
-**1. Exploring and Implementing Agentic AI Solutions**
+#### Part 2: Practice - Reviewing an AWS account with a read-only agent
 
-- Identify business processes and repetitive tasks that could benefit from AI-powered automation.
-- Develop Proof of Concept (PoC) solutions using Amazon Bedrock Agents to evaluate their potential for intelligent chatbots and workflow automation.
-- Establish appropriate guardrails, monitoring mechanisms, and reliability assessments before deploying AI agents into production environments.
-- Evaluate Return on Investment (ROI) using multiple criteria, including cost savings, processing time, productivity, and work quality improvements.
+The task: **"What would you optimize in this AWS account?"** Each team uses one read-only agent and hands in one report. The steps were:
 
-**2. Assessing and Improving Data Infrastructure**
+- **Set up the workspace and scope (10 minutes):** sign in to CloudThinker, invite the members into the same workspace through **Settings → Workspace → Members**, and write the question and the stop point for the agent at the top of the report.
+- **Connect the AWS account (10 minutes):** go to **Settings → Workspace → Connections**, choose **Amazon Web Services** with the **Role-Based** method, run the script in **AWS CloudShell** to create the role `CloudThinkerAccessRole` with only the `ReadOnlyAccess` policy attached (its trust policy is conditioned on `sts:ExternalId`), paste the Role ARN and click **Connect**. Then turn off **Allow writes** so that CloudThinker refuses any change even before it reaches AWS.
+- **Explore with the agent (25 minutes):** ask questions and have the agent give evidence instead of a generic list of best practices, for example:
+  - "Give me an overview of this AWS account: regions in use, main services, and what your role could not read."
+  - "What would you optimize in this account for cost? For each item, show the call you made and the raw output."
+  - "Which of these findings can you prove from the output you already have, and which are inferences?"
+- **Label the claims and write the report (40 minutes):** open each call in the chat to get the raw output, label every claim and put the output in the appendix together with the time it was copied.
 
-- Review existing data architectures, focusing on storage capabilities, processing efficiency, and data governance.
-- Implement data catalogs to improve data discoverability, accessibility, and reusability across different systems.
-- Establish data quality validation and monitoring mechanisms to ensure accuracy, consistency, and reliability.
-- Explore real-time data pipelines based on business requirements and the specific needs of AI applications.
+The report has no fixed template, but it has at least three parts:
 
-**3. Developing a Cloud Modernization Roadmap**
+- **01: What you looked at** - the account, regions, role and what the role could not see.
+- **02: What you'd optimize** - each finding with its source, scope, time and label, with the biggest impact first.
+- **03: What happens next** - which changes need a person to approve, and which findings were dropped and why.
 
-- Assess existing workloads and identify limitations within on-premises infrastructure and legacy cloud applications.
-- Prioritize modernization initiatives based on business value, technical feasibility, and available implementation resources.
-- Conduct pilot implementations on selected applications to evaluate effectiveness, identify risks, and refine modernization processes.
-- Document implementation experiences and develop reusable architectural patterns and practices for future projects.
+### What I Learned
 
-**4. Maintaining a Continuous AWS Cost Optimization Strategy**
+- Understood the structure of an AI agent and the difference between the **model** (which makes choices) and the **environment** (which limits what can be done).
+- Understood why the safety boundary must sit in the environment, namely the **IAM role** and **Approvals**, and not only in the prompt.
+- Learned how to give an agent a safe AWS connection with a read-only IAM role, an **External ID** and the `ReadOnlyAccess` policy, with every agent call recorded in **CloudTrail**.
+- Learned the **least privilege** principle and the idea of a **bounded task** (a goal, a scope, allowed tools and a stop point).
+- Learned how to judge the agent's claims with the three questions **Source - Scope - Time** and the four labels **Verified, Inferred, Assumed, Blocked**.
+- Understood that dropped findings and blocked checks are both valid results; the real failure is keeping a claim with no evidence as if it were true.
+- Practiced writing a short report based on evidence: *"A short report with strong evidence beats a long list of best practices."*
 
-- Establish a resource tagging strategy to categorize, monitor, and manage AWS costs across different projects and teams.
-- Utilize AWS Cost Explorer and AWS Trusted Advisor to analyze spending, identify underutilized resources, and discover optimization opportunities.
-- Perform regular right-sizing assessments based on actual resource utilization and operational requirements.
-- Consider AWS Savings Plans and Reserved Instances for workloads with stable and predictable usage patterns.
-- Develop a proactive cost management mindset that balances performance, reliability, and investment efficiency.
+### Applying This to My Work
 
-**5. Strengthening Connections Within the AWS Community**
+The knowledge from day 1 can be applied directly to the RideNow project and to future work:
 
-- Actively participate in AWS User Groups, workshops, meetups, and technology events to stay updated with industry developments.
-- Share accumulated knowledge and practical implementation experiences through technical articles, documentation, and presentations.
-- Explore collaboration opportunities with fellow AWS Builders through practical projects and open-source initiatives.
-- Support and mentor new community members by sharing knowledge and practical experiences.
-- Maintain a commitment to continuous learning, professional development, and meaningful contributions to the AWS community in Vietnam.
+- When using AI agents or automation tools with the project's AWS account, always grant access through a read-only IAM role and widen it only when really needed.
+- Apply least privilege to the services' IAM roles, such as the IRSA roles for each service and the ADOT Collector role that can only write to X-Ray in RideNow.
+- When reviewing cost and security, state the source, scope and time of every finding instead of giving a generic list of recommendations.
+- Any change that could lose data must be approved by a person first, and an audit trail must be kept for later checks.
+- Use the three-part report format (what was looked at, what to optimize, what happens next) for the team's technical reports.
 
-### Event Experience
+### Experience at the Event
 
-AWS Cloud & AI Day 2026 – HCMC Watch Party was a memorable and rewarding experience, not only because of the valuable technical knowledge shared throughout the event but also because of the enthusiasm and strong sense of connection within the AWS Builder community in southern Vietnam.
+The workshop was hands-on: the theory was short and every idea was turned into a rule that we applied right away in the lab. Henry's introduction and Q&A helped me understand the goal of the whole Prove It series before I started working.
 
-Hosted at the AWS office in Ho Chi Minh City, the event offered a modern, professional, and welcoming environment that encouraged learning, knowledge sharing, and professional networking.
+What impressed me most was the "demand evidence" approach when working with an AI agent. Instead of trusting the agent's answer right away, I had to open each call, read the raw output and label every claim myself. This helped me see that many answers sound very reasonable but are really just inference or assumption. It was a useful workshop that gave me a more careful and responsible way of bringing AI into running cloud systems.
 
-**Event Experience Highlights:**
+### Photos of Participation in the Event
 
-**High-Quality Event Organization and Livestream Experience**
+![Prove It Day 01](/buildrathon-workshop-ridenow/images/4-EventParticipated/4.1-Event1/day1.png)
 
-- The well-prepared presentation and audio systems ensured a smooth experience when following the keynote sessions from Hanoi.
-- The Watch Party format created an engaging experience, allowing participants to feel connected to the main event despite the geographical distance.
-- Professional event organization enabled knowledge-sharing activities and interactive discussions to take place seamlessly.
-
-**Interactive Engagement and In-Depth Discussions**
-
-- Beyond watching the keynote sessions, participants had opportunities to engage in direct discussions on various technology topics.
-- Q&A sessions with AWS Solution Architects helped clarify technical concepts and address real-world implementation challenges.
-- Informal conversations during breaks provided fresh perspectives on system architecture, AI applications, and AWS solution optimization.
-- Community members openly shared their experiences, challenges, and problem-solving approaches from real-world projects.
-
-**Professional Networking Opportunities**
-
-- The event brought together more than 300 Builders, Architects, Developers, and technology leaders, creating a diverse and dynamic networking environment.
-- Participants had opportunities to connect with like-minded professionals who shared a passion for Cloud and AI technologies.
-- Meaningful professional relationships were established, opening opportunities for future collaboration.
-- The event provided valuable insights into how different organizations and engineering teams leverage AWS to solve real-world business challenges.
-
-**Strong AWS Community Spirit**
-
-- The enthusiasm, openness, and willingness of community members to support one another were evident throughout the event.
-- Every question and perspective was respected, encouraging open communication and constructive discussions.
-- A shared passion for technology and continuous learning was reflected in every interaction.
-- The experience strengthened my sense of belonging and motivation to grow within the AWS Builder community in Vietnam.
-
-**Practical Takeaways and Personal Reflections**
-
-What I valued most about the event was not only the technical knowledge delivered through keynote sessions and technical discussions but also the opportunity to learn from the practical experiences of fellow AWS Builders.
-
-Their insights into implementation challenges, lessons learned from mistakes, and effective problem-solving approaches helped broaden my perspective, reinforce my technical understanding, and develop more effective approaches for future projects.
-
-The event also reinforced my belief that professional growth in technology is driven not only by individual effort but also by the collective strength of a supportive community.
-
-Connecting with people who share the same passion for technology and are willing to exchange knowledge and support one another provides strong motivation to continue learning, strengthen my technical capabilities, and explore new opportunities in Cloud and AI.
-
-### Event Photos
-
-![AWS Cloud & AI Day Watch Party](/buildrathon-workshop-ridenow/images/4-EventParticipated/4.2-Event2/1.png)
-
+![Prove It Day 01](/buildrathon-workshop-ridenow/images/4-EventParticipated/4.1-Event1/day1.1.png)
