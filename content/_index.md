@@ -1,11 +1,11 @@
 ---
-title: "Internship Report"
+title: "Buildrathon Report"
 date: 2024-01-01
 weight: 1
 chapter: false
 ---
     
-# Internship Report
+# RideNow Project Report - Buildrathon
 
 ### Student Information
 &emsp; **Full Name:** Nguyen Thien Thuan
@@ -18,13 +18,13 @@ chapter: false
 
 &emsp; **Major:** Information Technology
 
-&emsp; **Class:** DCT1223
+&emsp; **Program:** Buildrathon - First Cloud AI Journey
 
-&emsp; **Internship Company:** Amazon Web Services Vietnam Company Limited
+&emsp; **Project:** RideNow
 
-&emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
+&emsp; **Role:** Team member
 
-&emsp; **Internship Duration:** From 12/10/2026 to 05/12/2026
+&emsp; **Participation Period:** From 12/10/2026 to 05/12/2026
 
 ![Thien Thuan](/buildrathon-workshop-ridenow/images/thienthuan-avatar.png)
 

@@ -1,11 +1,11 @@
 ---
-title: "Báo cáo thực tập"
+title: "Báo cáo Buildrathon"
 date: 2024-01-01
 weight: 1
 chapter: false
 ---
 
-# Báo cáo thực tập
+# Báo cáo dự án RideNow - Buildrathon
 ### Thông tin sinh viên:
 &emsp; **Họ và tên:** Nguyễn Thiên Thuận
 
@@ -17,13 +17,13 @@ chapter: false
 
 &emsp; **Ngành:** Công nghệ thông tin
 
-&emsp; **Lớp:** DCT1223
+&emsp; **Chương trình:** Buildrathon - First Cloud AI Journey
 
-&emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
+&emsp; **Dự án:** RideNow
 
-&emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
+&emsp; **Vai trò:** Thành viên nhóm
 
-&emsp; **Thời gian thực tập:** Từ ngày 12/10/2026 đến ngày 05/12/2026
+&emsp; **Thời gian tham gia:** Từ ngày 12/10/2026 đến ngày 05/12/2026
 
 ![Thiên Thuận](/buildrathon-workshop-ridenow/images/thienthuan-avatar.png)
 
